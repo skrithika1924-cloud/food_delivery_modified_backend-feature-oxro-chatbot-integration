@@ -1,0 +1,219 @@
+[
+  {
+    "id": "coupon-oxro50",
+    "code": "OXRO50",
+    "title": "50% OFF up to ₹150",
+    "description": "Get 50% OFF on your order. Maximum discount ₹150.",
+    "discountType": "percentage",
+    "discountValue": 50,
+    "minOrderAmount": 199,
+    "maxDiscountAmount": 150,
+    "startDate": "2026-01-01T00:00:00.000Z",
+    "expiryDate": "2028-12-31T00:00:00.000Z",
+    "totalUsageLimit": 5000,
+    "perCustomerUsageLimit": 5,
+    "usedCount": 0,
+    "customerUsage": {},
+    "applicableRestaurants": [],
+    "firstOrderOnly": false,
+    "applicablePaymentMethods": [
+      "all"
+    ],
+    "isActive": true,
+    "terms": [
+      "Get 50% discount on orders above ₹199.",
+      "Maximum savings capped at ₹150 per order.",
+      "Usable across online and wallet payment modes."
+    ]
+  },
+  {
+    "id": "coupon-welcome50",
+    "code": "WELCOME50",
+    "title": "50% OFF up to ₹100",
+    "description": "Get 50% OFF on your first order. Maximum discount ₹100.",
+    "discountType": "percentage",
+    "discountValue": 50,
+    "minOrderAmount": 199,
+    "maxDiscountAmount": 100,
+    "startDate": "2026-01-01T00:00:00.000Z",
+    "expiryDate": "2028-12-31T00:00:00.000Z",
+    "totalUsageLimit": 10000,
+    "perCustomerUsageLimit": 1,
+    "usedCount": 142,
+    "customerUsage": {},
+    "applicableRestaurants": [],
+    "firstOrderOnly": true,
+    "applicablePaymentMethods": [
+      "all"
+    ],
+    "isActive": true,
+    "terms": [
+      "Offer valid only on first order per user account.",
+      "Minimum item subtotal of ₹199 required.",
+      "Maximum discount capped at ₹100.",
+      "Applicable on all partner restaurants across all cuisines."
+    ]
+  },
+  {
+    "id": "coupon-oxro100",
+    "code": "OXRO100",
+    "title": "Flat ₹100 OFF",
+    "description": "Get ₹100 OFF on orders above ₹499.",
+    "discountType": "fixed",
+    "discountValue": 100,
+    "minOrderAmount": 499,
+    "maxDiscountAmount": 100,
+    "startDate": "2026-01-01T00:00:00.000Z",
+    "expiryDate": "2028-12-31T00:00:00.000Z",
+    "totalUsageLimit": 5000,
+    "perCustomerUsageLimit": 3,
+    "usedCount": 389,
+    "customerUsage": {},
+    "applicableRestaurants": [],
+    "firstOrderOnly": false,
+    "applicablePaymentMethods": [
+      "all"
+    ],
+    "isActive": true,
+    "terms": [
+      "Flat ₹100 discount applied on minimum order value of ₹499.",
+      "Can be used up to 3 times per customer.",
+      "Valid across all online payment modes and COD."
+    ]
+  },
+  {
+    "id": "coupon-save20",
+    "code": "SAVE20",
+    "title": "20% OFF up to ₹75",
+    "description": "Get 20% OFF on your order. Maximum discount ₹75.",
+    "discountType": "percentage",
+    "discountValue": 20,
+    "minOrderAmount": 249,
+    "maxDiscountAmount": 75,
+    "startDate": "2026-01-01T00:00:00.000Z",
+    "expiryDate": "2028-12-31T00:00:00.000Z",
+    "totalUsageLimit": 8000,
+    "perCustomerUsageLimit": 5,
+    "usedCount": 512,
+    "customerUsage": {},
+    "applicableRestaurants": [],
+    "firstOrderOnly": false,
+    "applicablePaymentMethods": [
+      "all"
+    ],
+    "isActive": true,
+    "terms": [
+      "Get 20% discount on order above ₹249.",
+      "Maximum savings capped at ₹75 per order.",
+      "Usable up to 5 times per user."
+    ]
+  },
+  {
+    "id": "coupon-freedel",
+    "code": "FREEDEL",
+    "title": "Free Delivery",
+    "description": "Enjoy free delivery on eligible orders.",
+    "discountType": "fixed",
+    "discountValue": 35,
+    "minOrderAmount": 149,
+    "maxDiscountAmount": 35,
+    "startDate": "2026-01-01T00:00:00.000Z",
+    "expiryDate": "2028-12-31T00:00:00.000Z",
+    "totalUsageLimit": 12000,
+    "perCustomerUsageLimit": 10,
+    "usedCount": 780,
+    "customerUsage": {},
+    "applicableRestaurants": [],
+    "firstOrderOnly": false,
+    "applicablePaymentMethods": [
+      "all"
+    ],
+    "isActive": true,
+    "terms": [
+      "Waives delivery fee up to ₹35 on orders above ₹149.",
+      "Unlimited validity across all express delivery zones."
+    ]
+  },
+  {
+    "id": "coupon-1793352523714",
+    "code": "RESTRICT-1793352523714",
+    "title": "Restaurant Only Promo",
+    "description": "Applicable to specific outlet only",
+    "discountType": "fixed",
+    "discountValue": 30,
+    "minOrderAmount": 50,
+    "maxDiscountAmount": null,
+    "startDate": "2026-10-30T09:28:43.714Z",
+    "expiryDate": "2027-10-30T09:28:43.714Z",
+    "totalUsageLimit": null,
+    "perCustomerUsageLimit": 1,
+    "usedCount": 0,
+    "customerUsage": {},
+    "applicableRestaurants": [
+      "res-burger-barn-exclusive"
+    ],
+    "firstOrderOnly": false,
+    "applicablePaymentMethods": [
+      "all"
+    ],
+    "isActive": true,
+    "terms": [
+      "Valid on minimum order of ₹50.",
+      "Cannot be combined with other promotional coupons."
+    ]
+  },
+  {
+    "id": "coupon-1793352523710",
+    "code": "EXP-1793352523710",
+    "title": "Expired Promo",
+    "description": "Expired test",
+    "discountType": "fixed",
+    "discountValue": 40,
+    "minOrderAmount": 50,
+    "maxDiscountAmount": null,
+    "startDate": "2026-10-30T09:28:43.710Z",
+    "expiryDate": "2020-01-01T00:00:00.000Z",
+    "totalUsageLimit": null,
+    "perCustomerUsageLimit": 1,
+    "usedCount": 0,
+    "customerUsage": {},
+    "applicableRestaurants": [],
+    "firstOrderOnly": false,
+    "applicablePaymentMethods": [
+      "all"
+    ],
+    "isActive": true,
+    "terms": [
+      "Valid on minimum order of ₹50.",
+      "Cannot be combined with other promotional coupons."
+    ]
+  },
+  {
+    "id": "coupon-1793352523694",
+    "code": "ONEUSE-1793352523693",
+    "title": "Single Use Offer",
+    "description": "Single use test coupon",
+    "discountType": "fixed",
+    "discountValue": 50,
+    "minOrderAmount": 100,
+    "maxDiscountAmount": null,
+    "startDate": "2026-10-30T09:28:43.694Z",
+    "expiryDate": "2027-10-30T09:28:43.694Z",
+    "totalUsageLimit": null,
+    "perCustomerUsageLimit": 1,
+    "usedCount": 1,
+    "customerUsage": {
+      "test-user-1793352523689": 1
+    },
+    "applicableRestaurants": [],
+    "firstOrderOnly": false,
+    "applicablePaymentMethods": [
+      "all"
+    ],
+    "isActive": true,
+    "terms": [
+      "Valid on minimum order of ₹100.",
+      "Cannot be combined with other promotional coupons."
+    ]
+  }
+]

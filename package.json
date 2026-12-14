@@ -1,0 +1,15 @@
+{
+  "name": "food_delivery",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "npm --prefix frontend run dev",
+    "dev:backend": "npm --prefix backend run dev",
+    "frontend": "npm --prefix frontend run dev",
+    "backend": "npm --prefix backend run dev",
+    "build": "npm --prefix frontend run build",
+    "test": "npm --prefix backend run test:all",
+    "install:all": "npm --prefix frontend install && npm --prefix backend install"
+  }
+}

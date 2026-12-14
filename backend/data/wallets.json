@@ -1,0 +1,86 @@
+{
+  "test-user-1793268704064": {
+    "userId": "test-user-1793268704064",
+    "userName": "Test User",
+    "balance": 17000,
+    "promoBalance": 0,
+    "currency": "INR",
+    "totalAdded": 50000,
+    "totalSpent": 40000,
+    "totalCashback": 2000,
+    "isActive": true,
+    "updatedAt": "2026-10-29T10:11:44.643Z"
+  },
+  "guest": {
+    "userId": "guest",
+    "userName": "Valued Customer",
+    "balance": 11900,
+    "promoBalance": 0,
+    "currency": "INR",
+    "totalAdded": 0,
+    "totalSpent": 0,
+    "totalCashback": 11900,
+    "isActive": true,
+    "updatedAt": "2026-11-04T05:03:49.061Z"
+  },
+  "test-user-live": {
+    "userId": "test-user-live",
+    "userName": "Live Tester",
+    "balance": 50000,
+    "promoBalance": 0,
+    "currency": "INR",
+    "totalAdded": 50000,
+    "totalSpent": 0,
+    "totalCashback": 0,
+    "isActive": true,
+    "updatedAt": "2026-10-29T10:17:25.218Z"
+  },
+  "user-demo-001": {
+    "userId": "user-demo-001",
+    "userName": "Priya Sharma",
+    "balance": 0,
+    "promoBalance": 0,
+    "currency": "INR",
+    "totalAdded": 0,
+    "totalSpent": 0,
+    "totalCashback": 0,
+    "isActive": true,
+    "updatedAt": "2026-10-29T10:19:49.937Z"
+  },
+  "test-user-1793269749648": {
+    "userId": "test-user-1793269749648",
+    "userName": "Test User",
+    "balance": 17000,
+    "promoBalance": 0,
+    "currency": "INR",
+    "totalAdded": 50000,
+    "totalSpent": 40000,
+    "totalCashback": 2000,
+    "isActive": true,
+    "updatedAt": "2026-10-29T10:29:10.604Z"
+  },
+  "test-user-1793682337647": {
+    "userId": "test-user-1793682337647",
+    "userName": "Test User",
+    "balance": 17000,
+    "promoBalance": 0,
+    "currency": "INR",
+    "totalAdded": 50000,
+    "totalSpent": 40000,
+    "totalCashback": 2000,
+    "isActive": true,
+    "updatedAt": "2026-11-03T05:05:38.109Z"
+  },
+  "test-user-1793682492593": {
+    "userId": "test-user-1793682492593",
+    "userName": "Test User",
+    "balance": 17000,
+    "promoBalance": 0,
+    "currency": "INR",
+    "totalAdded": 50000,
+    "totalSpent": 40000,
+    "totalCashback": 2000,
+    "isActive": true,
+    "updatedAt": "2026-11-03T05:08:13.157Z"
+  }
+}

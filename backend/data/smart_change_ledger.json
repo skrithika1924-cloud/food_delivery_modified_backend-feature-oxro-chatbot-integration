@@ -1,0 +1,595 @@
+[
+  {
+    "transactionId": "TXN-CB-1793768629156-563",
+    "idempotencyKey": "cb-OXRO-277139",
+    "userId": "guest",
+    "userName": "Valued Customer",
+    "type": "CASHBACK",
+    "direction": "credit",
+    "amount": 2900,
+    "currency": "INR",
+    "balanceAfter": 11900,
+    "status": "successful",
+    "orderId": "OXRO-277139",
+    "referenceId": "OXRO-277139",
+    "description": "Promotional 5% Cashback on Order #OXRO-277139",
+    "metadata": {
+      "percentage": 5,
+      "orderAmount": 587
+    },
+    "createdAt": "2026-11-04T05:03:49.156Z"
+  },
+  {
+    "transactionId": "TXN-CB-1793701406862-181",
+    "idempotencyKey": "cb-OXRO-199634",
+    "userId": "guest",
+    "userName": "Valued Customer",
+    "type": "CASHBACK",
+    "direction": "credit",
+    "amount": 2000,
+    "currency": "INR",
+    "balanceAfter": 9000,
+    "status": "successful",
+    "orderId": "OXRO-199634",
+    "referenceId": "OXRO-199634",
+    "description": "Promotional 5% Cashback on Order #OXRO-199634",
+    "metadata": {
+      "percentage": 5,
+      "orderAmount": 400
+    },
+    "createdAt": "2026-11-03T10:23:26.862Z"
+  },
+  {
+    "transactionId": "TXN-PAY-1793682493173-960",
+    "idempotencyKey": "order-pay-RACE-1-1793682493157-1793682493173",
+    "userId": "test-user-1793682492593",
+    "userName": "Test User",
+    "type": "ORDER_PAYMENT",
+    "direction": "debit",
+    "amount": 40000,
+    "currency": "INR",
+    "balanceAfter": 17000,
+    "status": "successful",
+    "orderId": "RACE-1-1793682493157",
+    "referenceId": "RACE-1-1793682493157",
+    "description": "Paid for Order #RACE-1-1793682493157 using OXRO Wallet",
+    "metadata": {
+      "notes": "Order payment with OXRO Wallet"
+    },
+    "createdAt": "2026-11-03T05:08:13.173Z"
+  },
+  {
+    "transactionId": "TXN-ADJ-1793682493144-308",
+    "idempotencyKey": "adj-1793682493144",
+    "userId": "test-user-1793682492593",
+    "userName": "Test User",
+    "type": "ADMIN_ADJUSTMENT",
+    "direction": "credit",
+    "amount": 5000,
+    "currency": "INR",
+    "balanceAfter": 57000,
+    "status": "successful",
+    "referenceId": "ADJ-admin-support-01",
+    "description": "Admin adjustment (CREDIT): Customer goodwill compensation for delivery delay",
+    "metadata": {
+      "adminId": "admin-support-01",
+      "reason": "Customer goodwill compensation for delivery delay"
+    },
+    "createdAt": "2026-11-03T05:08:13.144Z"
+  },
+  {
+    "transactionId": "TXN-REF-1793682493129-549",
+    "idempotencyKey": "ref-OXRO-TEST-1793682493102",
+    "userId": "test-user-1793682492593",
+    "userName": "Test User",
+    "type": "REFUND",
+    "direction": "credit",
+    "amount": 20000,
+    "currency": "INR",
+    "balanceAfter": 52000,
+    "status": "successful",
+    "orderId": "OXRO-TEST-1793682493102",
+    "referenceId": "OXRO-TEST-1793682493102",
+    "description": "Refund of ₹200 for Order #OXRO-TEST-1793682493102: Restaurant out of stock",
+    "metadata": {
+      "reason": "Restaurant out of stock",
+      "processedBy": "OXRO Automated Refund System"
+    },
+    "createdAt": "2026-11-03T05:08:13.129Z"
+  },
+  {
+    "transactionId": "TXN-CB-1793682493123-881",
+    "idempotencyKey": "cb-OXRO-TEST-1793682493102",
+    "userId": "test-user-1793682492593",
+    "userName": "Test User",
+    "type": "CASHBACK",
+    "direction": "credit",
+    "amount": 2000,
+    "currency": "INR",
+    "balanceAfter": 32000,
+    "status": "successful",
+    "orderId": "OXRO-TEST-1793682493102",
+    "referenceId": "OXRO-TEST-1793682493102",
+    "description": "Promotional 10% Cashback on Order #OXRO-TEST-1793682493102",
+    "metadata": {
+      "percentage": 10,
+      "orderAmount": 200
+    },
+    "createdAt": "2026-11-03T05:08:13.123Z"
+  },
+  {
+    "transactionId": "TXN-PAY-1793682493111-742",
+    "idempotencyKey": "order-pay-OXRO-TEST-1793682493102-1793682493112",
+    "userId": "test-user-1793682492593",
+    "userName": "Test User",
+    "type": "ORDER_PAYMENT",
+    "direction": "debit",
+    "amount": 20000,
+    "currency": "INR",
+    "balanceAfter": 30000,
+    "status": "successful",
+    "orderId": "OXRO-TEST-1793682493102",
+    "referenceId": "OXRO-TEST-1793682493102",
+    "description": "Paid for Order #OXRO-TEST-1793682493102 using OXRO Wallet",
+    "metadata": {
+      "notes": "Paid for Pizza & Garlic Bread"
+    },
+    "createdAt": "2026-11-03T05:08:13.112Z"
+  },
+  {
+    "transactionId": "TXN-TOPUP-1793682493095-854",
+    "idempotencyKey": "topup-pay_test_1793682493079",
+    "userId": "test-user-1793682492593",
+    "userName": "Test User",
+    "type": "TOPUP",
+    "direction": "credit",
+    "amount": 50000,
+    "currency": "INR",
+    "balanceAfter": 50000,
+    "status": "successful",
+    "referenceId": "pay_test_1793682493079",
+    "razorpayOrderId": "order_Tva7MO2FAeOpVr",
+    "razorpayPaymentId": "pay_test_1793682493079",
+    "description": "Added ₹500 to OXRO Wallet via Razorpay",
+    "metadata": {
+      "gateway": "Razorpay",
+      "paymentId": "pay_test_1793682493079"
+    },
+    "createdAt": "2026-11-03T05:08:13.096Z"
+  },
+  {
+    "transactionId": "TXN-PAY-1793682338111-823",
+    "idempotencyKey": "order-pay-RACE-1-1793682338109-1793682338111",
+    "userId": "test-user-1793682337647",
+    "userName": "Test User",
+    "type": "ORDER_PAYMENT",
+    "direction": "debit",
+    "amount": 40000,
+    "currency": "INR",
+    "balanceAfter": 17000,
+    "status": "successful",
+    "orderId": "RACE-1-1793682338109",
+    "referenceId": "RACE-1-1793682338109",
+    "description": "Paid for Order #RACE-1-1793682338109 using OXRO Wallet",
+    "metadata": {
+      "notes": "Order payment with OXRO Wallet"
+    },
+    "createdAt": "2026-11-03T05:05:38.111Z"
+  },
+  {
+    "transactionId": "TXN-ADJ-1793682338107-698",
+    "idempotencyKey": "adj-1793682338107",
+    "userId": "test-user-1793682337647",
+    "userName": "Test User",
+    "type": "ADMIN_ADJUSTMENT",
+    "direction": "credit",
+    "amount": 5000,
+    "currency": "INR",
+    "balanceAfter": 57000,
+    "status": "successful",
+    "referenceId": "ADJ-admin-support-01",
+    "description": "Admin adjustment (CREDIT): Customer goodwill compensation for delivery delay",
+    "metadata": {
+      "adminId": "admin-support-01",
+      "reason": "Customer goodwill compensation for delivery delay"
+    },
+    "createdAt": "2026-11-03T05:05:38.107Z"
+  },
+  {
+    "transactionId": "TXN-REF-1793682338103-374",
+    "idempotencyKey": "ref-OXRO-TEST-1793682338091",
+    "userId": "test-user-1793682337647",
+    "userName": "Test User",
+    "type": "REFUND",
+    "direction": "credit",
+    "amount": 20000,
+    "currency": "INR",
+    "balanceAfter": 52000,
+    "status": "successful",
+    "orderId": "OXRO-TEST-1793682338091",
+    "referenceId": "OXRO-TEST-1793682338091",
+    "description": "Refund of ₹200 for Order #OXRO-TEST-1793682338091: Restaurant out of stock",
+    "metadata": {
+      "reason": "Restaurant out of stock",
+      "processedBy": "OXRO Automated Refund System"
+    },
+    "createdAt": "2026-11-03T05:05:38.103Z"
+  },
+  {
+    "transactionId": "TXN-CB-1793682338097-121",
+    "idempotencyKey": "cb-OXRO-TEST-1793682338091",
+    "userId": "test-user-1793682337647",
+    "userName": "Test User",
+    "type": "CASHBACK",
+    "direction": "credit",
+    "amount": 2000,
+    "currency": "INR",
+    "balanceAfter": 32000,
+    "status": "successful",
+    "orderId": "OXRO-TEST-1793682338091",
+    "referenceId": "OXRO-TEST-1793682338091",
+    "description": "Promotional 10% Cashback on Order #OXRO-TEST-1793682338091",
+    "metadata": {
+      "percentage": 10,
+      "orderAmount": 200
+    },
+    "createdAt": "2026-11-03T05:05:38.097Z"
+  },
+  {
+    "transactionId": "TXN-PAY-1793682338092-988",
+    "idempotencyKey": "order-pay-OXRO-TEST-1793682338091-1793682338092",
+    "userId": "test-user-1793682337647",
+    "userName": "Test User",
+    "type": "ORDER_PAYMENT",
+    "direction": "debit",
+    "amount": 20000,
+    "currency": "INR",
+    "balanceAfter": 30000,
+    "status": "successful",
+    "orderId": "OXRO-TEST-1793682338091",
+    "referenceId": "OXRO-TEST-1793682338091",
+    "description": "Paid for Order #OXRO-TEST-1793682338091 using OXRO Wallet",
+    "metadata": {
+      "notes": "Paid for Pizza & Garlic Bread"
+    },
+    "createdAt": "2026-11-03T05:05:38.093Z"
+  },
+  {
+    "transactionId": "TXN-TOPUP-1793682338089-180",
+    "idempotencyKey": "topup-pay_test_1793682338085",
+    "userId": "test-user-1793682337647",
+    "userName": "Test User",
+    "type": "TOPUP",
+    "direction": "credit",
+    "amount": 50000,
+    "currency": "INR",
+    "balanceAfter": 50000,
+    "status": "successful",
+    "referenceId": "pay_test_1793682338085",
+    "razorpayOrderId": "order_Tva4dG4snWumtX",
+    "razorpayPaymentId": "pay_test_1793682338085",
+    "description": "Added ₹500 to OXRO Wallet via Razorpay",
+    "metadata": {
+      "gateway": "Razorpay",
+      "paymentId": "pay_test_1793682338085"
+    },
+    "createdAt": "2026-11-03T05:05:38.089Z"
+  },
+  {
+    "transactionId": "TXN-CB-1793352592720-729",
+    "idempotencyKey": "cb-OXRO-465032",
+    "userId": "guest",
+    "userName": "Valued Customer",
+    "type": "CASHBACK",
+    "direction": "credit",
+    "amount": 1000,
+    "currency": "INR",
+    "balanceAfter": 7000,
+    "status": "successful",
+    "orderId": "OXRO-465032",
+    "referenceId": "OXRO-465032",
+    "description": "Promotional 5% Cashback on Order #OXRO-465032",
+    "metadata": {
+      "percentage": 5,
+      "orderAmount": 201
+    },
+    "createdAt": "2026-10-30T09:29:52.720Z"
+  },
+  {
+    "transactionId": "TXN-CB-1793269754520-650",
+    "idempotencyKey": "cb-OXRO-515196",
+    "userId": "guest",
+    "userName": "Valued Customer",
+    "type": "CASHBACK",
+    "direction": "credit",
+    "amount": 3000,
+    "currency": "INR",
+    "balanceAfter": 6000,
+    "status": "successful",
+    "orderId": "OXRO-515196",
+    "referenceId": "OXRO-515196",
+    "description": "Promotional 5% Cashback on Order #OXRO-515196",
+    "metadata": {
+      "percentage": 5,
+      "orderAmount": 594
+    },
+    "createdAt": "2026-10-29T10:29:14.520Z"
+  },
+  {
+    "transactionId": "TXN-PAY-1793269750632-118",
+    "idempotencyKey": "order-pay-RACE-1-1793269750604-1793269750632",
+    "userId": "test-user-1793269749648",
+    "userName": "Test User",
+    "type": "ORDER_PAYMENT",
+    "direction": "debit",
+    "amount": 40000,
+    "currency": "INR",
+    "balanceAfter": 17000,
+    "status": "successful",
+    "orderId": "RACE-1-1793269750604",
+    "referenceId": "RACE-1-1793269750604",
+    "description": "Paid for Order #RACE-1-1793269750604 using OXRO Wallet",
+    "metadata": {
+      "notes": "Order payment with OXRO Wallet"
+    },
+    "createdAt": "2026-10-29T10:29:10.632Z"
+  },
+  {
+    "transactionId": "TXN-ADJ-1793269750572-646",
+    "idempotencyKey": "adj-1793269750572",
+    "userId": "test-user-1793269749648",
+    "userName": "Test User",
+    "type": "ADMIN_ADJUSTMENT",
+    "direction": "credit",
+    "amount": 5000,
+    "currency": "INR",
+    "balanceAfter": 57000,
+    "status": "successful",
+    "referenceId": "ADJ-admin-support-01",
+    "description": "Admin adjustment (CREDIT): Customer goodwill compensation for delivery delay",
+    "metadata": {
+      "adminId": "admin-support-01",
+      "reason": "Customer goodwill compensation for delivery delay"
+    },
+    "createdAt": "2026-10-29T10:29:10.572Z"
+  },
+  {
+    "transactionId": "TXN-REF-1793269750498-143",
+    "idempotencyKey": "ref-OXRO-TEST-1793269750365",
+    "userId": "test-user-1793269749648",
+    "userName": "Test User",
+    "type": "REFUND",
+    "direction": "credit",
+    "amount": 20000,
+    "currency": "INR",
+    "balanceAfter": 52000,
+    "status": "successful",
+    "orderId": "OXRO-TEST-1793269750365",
+    "referenceId": "OXRO-TEST-1793269750365",
+    "description": "Refund of ₹200 for Order #OXRO-TEST-1793269750365: Restaurant out of stock",
+    "metadata": {
+      "reason": "Restaurant out of stock",
+      "processedBy": "OXRO Automated Refund System"
+    },
+    "createdAt": "2026-10-29T10:29:10.498Z"
+  },
+  {
+    "transactionId": "TXN-CB-1793269750446-265",
+    "idempotencyKey": "cb-OXRO-TEST-1793269750365",
+    "userId": "test-user-1793269749648",
+    "userName": "Test User",
+    "type": "CASHBACK",
+    "direction": "credit",
+    "amount": 2000,
+    "currency": "INR",
+    "balanceAfter": 32000,
+    "status": "successful",
+    "orderId": "OXRO-TEST-1793269750365",
+    "referenceId": "OXRO-TEST-1793269750365",
+    "description": "Promotional 10% Cashback on Order #OXRO-TEST-1793269750365",
+    "metadata": {
+      "percentage": 10,
+      "orderAmount": 200
+    },
+    "createdAt": "2026-10-29T10:29:10.446Z"
+  },
+  {
+    "transactionId": "TXN-PAY-1793269750391-259",
+    "idempotencyKey": "order-pay-OXRO-TEST-1793269750365-1793269750391",
+    "userId": "test-user-1793269749648",
+    "userName": "Test User",
+    "type": "ORDER_PAYMENT",
+    "direction": "debit",
+    "amount": 20000,
+    "currency": "INR",
+    "balanceAfter": 30000,
+    "status": "successful",
+    "orderId": "OXRO-TEST-1793269750365",
+    "referenceId": "OXRO-TEST-1793269750365",
+    "description": "Paid for Order #OXRO-TEST-1793269750365 using OXRO Wallet",
+    "metadata": {
+      "notes": "Paid for Pizza & Garlic Bread"
+    },
+    "createdAt": "2026-10-29T10:29:10.391Z"
+  },
+  {
+    "transactionId": "TXN-TOPUP-1793269750352-977",
+    "idempotencyKey": "topup-pay_test_1793269750304",
+    "userId": "test-user-1793269749648",
+    "userName": "Test User",
+    "type": "TOPUP",
+    "direction": "credit",
+    "amount": 50000,
+    "currency": "INR",
+    "balanceAfter": 50000,
+    "status": "successful",
+    "referenceId": "pay_test_1793269750304",
+    "razorpayOrderId": "order_TtgunRW7wqe3VG",
+    "razorpayPaymentId": "pay_test_1793269750304",
+    "description": "Added ₹500 to OXRO Wallet via Razorpay",
+    "metadata": {
+      "gateway": "Razorpay",
+      "paymentId": "pay_test_1793269750304"
+    },
+    "createdAt": "2026-10-29T10:29:10.352Z"
+  },
+  {
+    "transactionId": "TXN-TOPUP-1793269045234-352",
+    "idempotencyKey": "topup-pay_1793269045210",
+    "userId": "test-user-live",
+    "userName": "Live Tester",
+    "type": "TOPUP",
+    "direction": "credit",
+    "amount": 50000,
+    "currency": "INR",
+    "balanceAfter": 50000,
+    "status": "successful",
+    "referenceId": "pay_1793269045210",
+    "razorpayOrderId": "order_TtgiNq8jKU9rSI",
+    "razorpayPaymentId": "pay_1793269045210",
+    "description": "Added ₹500 to OXRO Wallet via Razorpay",
+    "metadata": {
+      "gateway": "Razorpay",
+      "paymentId": "pay_1793269045210"
+    },
+    "createdAt": "2026-10-29T10:17:25.234Z"
+  },
+  {
+    "transactionId": "TXN-CB-1793268708874-290",
+    "idempotencyKey": "cb-OXRO-470356",
+    "userId": "guest",
+    "userName": "Valued Customer",
+    "type": "CASHBACK",
+    "direction": "credit",
+    "amount": 3000,
+    "currency": "INR",
+    "balanceAfter": 3000,
+    "status": "successful",
+    "orderId": "OXRO-470356",
+    "referenceId": "OXRO-470356",
+    "description": "Promotional 5% Cashback on Order #OXRO-470356",
+    "metadata": {
+      "percentage": 5,
+      "orderAmount": 594
+    },
+    "createdAt": "2026-10-29T10:11:48.874Z"
+  },
+  {
+    "transactionId": "TXN-PAY-1793268704648-904",
+    "idempotencyKey": "order-pay-RACE-1-1793268704643-1793268704648",
+    "userId": "test-user-1793268704064",
+    "userName": "Test User",
+    "type": "ORDER_PAYMENT",
+    "direction": "debit",
+    "amount": 40000,
+    "currency": "INR",
+    "balanceAfter": 17000,
+    "status": "successful",
+    "orderId": "RACE-1-1793268704643",
+    "referenceId": "RACE-1-1793268704643",
+    "description": "Paid for Order #RACE-1-1793268704643 using OXRO Wallet",
+    "metadata": {
+      "notes": "Order payment with OXRO Wallet"
+    },
+    "createdAt": "2026-10-29T10:11:44.648Z"
+  },
+  {
+    "transactionId": "TXN-ADJ-1793268704637-910",
+    "idempotencyKey": "adj-1793268704637",
+    "userId": "test-user-1793268704064",
+    "userName": "Test User",
+    "type": "ADMIN_ADJUSTMENT",
+    "direction": "credit",
+    "amount": 5000,
+    "currency": "INR",
+    "balanceAfter": 57000,
+    "status": "successful",
+    "referenceId": "ADJ-admin-support-01",
+    "description": "Admin adjustment (CREDIT): Customer goodwill compensation for delivery delay",
+    "metadata": {
+      "adminId": "admin-support-01",
+      "reason": "Customer goodwill compensation for delivery delay"
+    },
+    "createdAt": "2026-10-29T10:11:44.637Z"
+  },
+  {
+    "transactionId": "TXN-REF-1793268704626-611",
+    "idempotencyKey": "ref-OXRO-TEST-1793268704596",
+    "userId": "test-user-1793268704064",
+    "userName": "Test User",
+    "type": "REFUND",
+    "direction": "credit",
+    "amount": 20000,
+    "currency": "INR",
+    "balanceAfter": 52000,
+    "status": "successful",
+    "orderId": "OXRO-TEST-1793268704596",
+    "referenceId": "OXRO-TEST-1793268704596",
+    "description": "Refund of ₹200 for Order #OXRO-TEST-1793268704596: Restaurant out of stock",
+    "metadata": {
+      "reason": "Restaurant out of stock",
+      "processedBy": "OXRO Automated Refund System"
+    },
+    "createdAt": "2026-10-29T10:11:44.626Z"
+  },
+  {
+    "transactionId": "TXN-CB-1793268704615-580",
+    "idempotencyKey": "cb-OXRO-TEST-1793268704596",
+    "userId": "test-user-1793268704064",
+    "userName": "Test User",
+    "type": "CASHBACK",
+    "direction": "credit",
+    "amount": 2000,
+    "currency": "INR",
+    "balanceAfter": 32000,
+    "status": "successful",
+    "orderId": "OXRO-TEST-1793268704596",
+    "referenceId": "OXRO-TEST-1793268704596",
+    "description": "Promotional 10% Cashback on Order #OXRO-TEST-1793268704596",
+    "metadata": {
+      "percentage": 10,
+      "orderAmount": 200
+    },
+    "createdAt": "2026-10-29T10:11:44.615Z"
+  },
+  {
+    "transactionId": "TXN-PAY-1793268704603-895",
+    "idempotencyKey": "order-pay-OXRO-TEST-1793268704596-1793268704603",
+    "userId": "test-user-1793268704064",
+    "userName": "Test User",
+    "type": "ORDER_PAYMENT",
+    "direction": "debit",
+    "amount": 20000,
+    "currency": "INR",
+    "balanceAfter": 30000,
+    "status": "successful",
+    "orderId": "OXRO-TEST-1793268704596",
+    "referenceId": "OXRO-TEST-1793268704596",
+    "description": "Paid for Order #OXRO-TEST-1793268704596 using OXRO Wallet",
+    "metadata": {
+      "notes": "Paid for Pizza & Garlic Bread"
+    },
+    "createdAt": "2026-10-29T10:11:44.603Z"
+  },
+  {
+    "transactionId": "TXN-TOPUP-1793268704589-655",
+    "idempotencyKey": "topup-pay_test_1793268704577",
+    "userId": "test-user-1793268704064",
+    "userName": "Test User",
+    "type": "TOPUP",
+    "direction": "credit",
+    "amount": 50000,
+    "currency": "INR",
+    "balanceAfter": 50000,
+    "status": "successful",
+    "referenceId": "pay_test_1793268704577",
+    "razorpayOrderId": "order_TtgcNzPakXTLCH",
+    "razorpayPaymentId": "pay_test_1793268704577",
+    "description": "Added ₹500 to OXRO Wallet via Razorpay",
+    "metadata": {
+      "gateway": "Razorpay",
+      "paymentId": "pay_test_1793268704577"
+    },
+    "createdAt": "2026-10-29T10:11:44.590Z"
+  }
+]

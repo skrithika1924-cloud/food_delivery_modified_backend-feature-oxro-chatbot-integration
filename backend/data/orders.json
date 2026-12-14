@@ -1,0 +1,2366 @@
+[
+  {
+    "orderId": "OXRO-930011",
+    "customerId": "guest",
+    "customerName": "Valued Customer",
+    "customerEmail": "customer@example.com",
+    "customerPhone": "+91 98765 43210",
+    "items": [
+      {
+        "id": "bg-3",
+        "name": "Cheese Burger",
+        "price": 199,
+        "quantity": 1,
+        "image": null
+      },
+      {
+        "id": "bg-2",
+        "name": "Chicken Burger",
+        "price": 179,
+        "quantity": 1,
+        "image": null
+      }
+    ],
+    "subtotal": 378,
+    "discount": 150,
+    "couponCode": "OXRO50",
+    "deliveryFee": 0,
+    "platformFee": 3,
+    "tip": 0,
+    "taxesAndCharges": 0,
+    "totalAmount": 231,
+    "currency": "INR",
+    "deliveryAddress": "14/4 annasalai 1st cross chinnathirupathi salem-8",
+    "paymentMethod": "cod",
+    "paymentStatus": "pending",
+    "status": "confirmed",
+    "razorpayOrderId": null,
+    "razorpayPaymentId": null,
+    "razorpaySignature": null,
+    "estimatedDeliveryMins": 28,
+    "driver": {
+      "name": "Ramesh Kumar",
+      "phone": "+91 98765 12345",
+      "vehicle": "Ather 450X (Electric)"
+    },
+    "codPreference": "exact",
+    "codCashTendered": 231,
+    "codChangeToWallet": false,
+    "codChangeAmount": 0,
+    "createdAt": "2026-11-06T05:26:19.058Z",
+    "updatedAt": "2026-11-06T05:26:19.058Z",
+    "paidAt": null
+  },
+  {
+    "orderId": "OXRO-234845",
+    "customerId": "guest",
+    "customerName": "Valued Customer",
+    "customerEmail": "customer@example.com",
+    "customerPhone": "+91 98765 43210",
+    "items": [
+      {
+        "id": "bg-3",
+        "name": "Cheese Burger",
+        "price": 199,
+        "quantity": 1,
+        "image": null
+      },
+      {
+        "id": "bg-2",
+        "name": "Chicken Burger",
+        "price": 179,
+        "quantity": 1,
+        "image": null
+      }
+    ],
+    "subtotal": 378,
+    "discount": 150,
+    "couponCode": "OXRO50",
+    "deliveryFee": 0,
+    "platformFee": 3,
+    "tip": 0,
+    "taxesAndCharges": 0,
+    "totalAmount": 231,
+    "currency": "INR",
+    "deliveryAddress": "14/4 annasalai 1st cross chinnathirupathi salem-8",
+    "paymentMethod": "cod",
+    "paymentStatus": "pending",
+    "status": "confirmed",
+    "razorpayOrderId": null,
+    "razorpayPaymentId": null,
+    "razorpaySignature": null,
+    "estimatedDeliveryMins": 28,
+    "driver": {
+      "name": "Ramesh Kumar",
+      "phone": "+91 98765 12345",
+      "vehicle": "Ather 450X (Electric)"
+    },
+    "codPreference": "exact",
+    "codCashTendered": 231,
+    "codChangeToWallet": false,
+    "codChangeAmount": 0,
+    "createdAt": "2026-11-06T05:11:13.972Z",
+    "updatedAt": "2026-11-06T05:11:13.972Z",
+    "paidAt": null
+  },
+  {
+    "orderId": "OXRO-572365",
+    "customerId": "guest",
+    "customerName": "Valued Customer",
+    "customerEmail": "customer@example.com",
+    "customerPhone": "+91 98765 43210",
+    "items": [
+      {
+        "id": "bg-3",
+        "name": "Cheese Burger",
+        "price": 199,
+        "quantity": 1,
+        "image": null
+      },
+      {
+        "id": "bg-2",
+        "name": "Chicken Burger",
+        "price": 179,
+        "quantity": 1,
+        "image": null
+      }
+    ],
+    "subtotal": 378,
+    "discount": 150,
+    "couponCode": "OXRO50",
+    "deliveryFee": 0,
+    "platformFee": 3,
+    "tip": 0,
+    "taxesAndCharges": 0,
+    "totalAmount": 231,
+    "currency": "INR",
+    "deliveryAddress": "14/4 annasalai 1st cross chinnathirupathi salem-8",
+    "paymentMethod": "online_razorpay",
+    "paymentStatus": "created",
+    "status": "placed",
+    "razorpayOrderId": "order_TwllY4ldEWmxqO",
+    "razorpayPaymentId": null,
+    "razorpaySignature": null,
+    "estimatedDeliveryMins": 28,
+    "driver": {
+      "name": "Ramesh Kumar",
+      "phone": "+91 98765 12345",
+      "vehicle": "Ather 450X (Electric)"
+    },
+    "codPreference": "exact",
+    "codCashTendered": null,
+    "codChangeToWallet": false,
+    "codChangeAmount": 0,
+    "createdAt": "2026-11-06T05:10:53.337Z",
+    "updatedAt": "2026-11-06T05:10:53.337Z",
+    "paidAt": null
+  },
+  {
+    "orderId": "OXRO-445783",
+    "customerId": "guest",
+    "customerName": "Valued Customer",
+    "customerEmail": "customer@example.com",
+    "customerPhone": "+91 98765 43210",
+    "items": [
+      {
+        "id": "bb-1",
+        "name": "Truffle Bacon & Melted Cheddar Burger",
+        "price": 249,
+        "quantity": 1,
+        "image": null
+      },
+      {
+        "id": "bb-2",
+        "name": "Crispy Peri-Peri Loaded Fries",
+        "price": 129,
+        "quantity": 1,
+        "image": null
+      }
+    ],
+    "subtotal": 378,
+    "discount": 0,
+    "couponCode": null,
+    "deliveryFee": 0,
+    "platformFee": 3,
+    "tip": 0,
+    "taxesAndCharges": 19,
+    "totalAmount": 400,
+    "currency": "INR",
+    "deliveryAddress": "HSR Layout, Bengaluru",
+    "paymentMethod": "online_razorpay",
+    "paymentStatus": "created",
+    "status": "placed",
+    "razorpayOrderId": "order_TvzB5n4y79HgIS",
+    "razorpayPaymentId": null,
+    "razorpaySignature": null,
+    "estimatedDeliveryMins": 28,
+    "driver": {
+      "name": "Ramesh Kumar",
+      "phone": "+91 98765 12345",
+      "vehicle": "Ather 450X (Electric)"
+    },
+    "codPreference": "exact",
+    "codCashTendered": null,
+    "codChangeToWallet": false,
+    "codChangeAmount": 0,
+    "createdAt": "2026-11-04T05:39:05.377Z",
+    "updatedAt": "2026-11-04T05:39:05.377Z",
+    "paidAt": null
+  },
+  {
+    "orderId": "OXRO-539319",
+    "customerId": "guest",
+    "customerName": "Valued Customer",
+    "customerEmail": "customer@example.com",
+    "customerPhone": "+91 98765 43210",
+    "items": [
+      {
+        "id": "ch-2",
+        "name": "Chicken Fried Rice",
+        "price": 219,
+        "quantity": 1,
+        "image": null
+      },
+      {
+        "id": "ch-3",
+        "name": "Veg Fried Rice",
+        "price": 159,
+        "quantity": 1,
+        "image": null
+      }
+    ],
+    "subtotal": 378,
+    "discount": 0,
+    "couponCode": null,
+    "deliveryFee": 0,
+    "platformFee": 3,
+    "tip": 0,
+    "taxesAndCharges": 19,
+    "totalAmount": 400,
+    "currency": "INR",
+    "deliveryAddress": "HSR Layout, Bengaluru",
+    "paymentMethod": "online_razorpay",
+    "paymentStatus": "created",
+    "status": "placed",
+    "razorpayOrderId": "order_Tvz0kWLq0szwuB",
+    "razorpayPaymentId": null,
+    "razorpaySignature": null,
+    "estimatedDeliveryMins": 28,
+    "driver": {
+      "name": "Ramesh Kumar",
+      "phone": "+91 98765 12345",
+      "vehicle": "Ather 450X (Electric)"
+    },
+    "codPreference": "exact",
+    "codCashTendered": null,
+    "codChangeToWallet": false,
+    "codChangeAmount": 0,
+    "createdAt": "2026-11-04T05:29:17.975Z",
+    "updatedAt": "2026-11-04T05:29:17.975Z",
+    "paidAt": null
+  },
+  {
+    "orderId": "OXRO-224321",
+    "customerId": "guest",
+    "customerName": "Valued Customer",
+    "customerEmail": "customer@example.com",
+    "customerPhone": "+91 98765 43210",
+    "items": [
+      {
+        "id": "ch-2",
+        "name": "Chicken Fried Rice",
+        "price": 219,
+        "quantity": 1,
+        "image": null
+      },
+      {
+        "id": "ch-3",
+        "name": "Veg Fried Rice",
+        "price": 159,
+        "quantity": 1,
+        "image": null
+      }
+    ],
+    "subtotal": 378,
+    "discount": 0,
+    "couponCode": null,
+    "deliveryFee": 0,
+    "platformFee": 3,
+    "tip": 0,
+    "taxesAndCharges": 19,
+    "totalAmount": 400,
+    "currency": "INR",
+    "deliveryAddress": "HSR Layout, Bengaluru",
+    "paymentMethod": "online_razorpay",
+    "paymentStatus": "created",
+    "status": "placed",
+    "razorpayOrderId": "order_Tvz0UYEmzENviL",
+    "razorpayPaymentId": null,
+    "razorpaySignature": null,
+    "estimatedDeliveryMins": 28,
+    "driver": {
+      "name": "Ramesh Kumar",
+      "phone": "+91 98765 12345",
+      "vehicle": "Ather 450X (Electric)"
+    },
+    "codPreference": "exact",
+    "codCashTendered": null,
+    "codChangeToWallet": false,
+    "codChangeAmount": 0,
+    "createdAt": "2026-11-04T05:29:03.401Z",
+    "updatedAt": "2026-11-04T05:29:03.401Z",
+    "paidAt": null
+  },
+  {
+    "orderId": "OXRO-819136",
+    "customerId": "guest",
+    "customerName": "Valued Customer",
+    "customerEmail": "customer@example.com",
+    "customerPhone": "+91 98765 43210",
+    "items": [
+      {
+        "id": "dish-1",
+        "name": "Paneer Butter Masala",
+        "price": 280,
+        "quantity": 2,
+        "image": null
+      },
+      {
+        "id": "dish-2",
+        "name": "Garlic Naan",
+        "price": 60,
+        "quantity": 2,
+        "image": null
+      }
+    ],
+    "subtotal": 680,
+    "discount": 150,
+    "couponCode": "OXRO50",
+    "deliveryFee": 0,
+    "platformFee": 3,
+    "tip": 20,
+    "taxesAndCharges": 34,
+    "totalAmount": 587,
+    "currency": "INR",
+    "deliveryAddress": "Flat 101, Palm Meadows, Whitefield, Bengaluru",
+    "paymentMethod": "online_razorpay",
+    "paymentStatus": "created",
+    "status": "placed",
+    "razorpayOrderId": "order_TvyaVH8fsowjJh",
+    "razorpayPaymentId": null,
+    "razorpaySignature": null,
+    "estimatedDeliveryMins": 28,
+    "driver": {
+      "name": "Ramesh Kumar",
+      "phone": "+91 98765 12345",
+      "vehicle": "Ather 450X (Electric)"
+    },
+    "codPreference": "exact",
+    "codCashTendered": null,
+    "codChangeToWallet": false,
+    "codChangeAmount": 0,
+    "createdAt": "2026-11-04T05:04:27.127Z",
+    "updatedAt": "2026-11-04T05:04:27.127Z",
+    "paidAt": null
+  },
+  {
+    "orderId": "OXRO-322287",
+    "customerId": "guest",
+    "customerName": "Valued Customer",
+    "customerEmail": "customer@example.com",
+    "customerPhone": "+91 98765 43210",
+    "items": [
+      {
+        "id": "dish-1",
+        "name": "Burger",
+        "price": 150,
+        "quantity": 1,
+        "image": null
+      }
+    ],
+    "subtotal": 150,
+    "discount": 0,
+    "couponCode": null,
+    "deliveryFee": 0,
+    "platformFee": 3,
+    "tip": 0,
+    "taxesAndCharges": 8,
+    "totalAmount": 161,
+    "currency": "INR",
+    "deliveryAddress": "Koramangala, Bengaluru",
+    "paymentMethod": "cod",
+    "paymentStatus": "pending",
+    "status": "confirmed",
+    "razorpayOrderId": null,
+    "razorpayPaymentId": null,
+    "razorpaySignature": null,
+    "estimatedDeliveryMins": 28,
+    "driver": {
+      "name": "Ramesh Kumar",
+      "phone": "+91 98765 12345",
+      "vehicle": "Ather 450X (Electric)"
+    },
+    "codPreference": "exact",
+    "codCashTendered": 161,
+    "codChangeToWallet": false,
+    "codChangeAmount": 0,
+    "createdAt": "2026-11-04T05:03:51.204Z",
+    "updatedAt": "2026-11-04T05:03:51.204Z",
+    "paidAt": null
+  },
+  {
+    "orderId": "OXRO-277139",
+    "customerId": "guest",
+    "customerName": "Valued Customer",
+    "customerEmail": "customer@example.com",
+    "customerPhone": "+91 98765 43210",
+    "items": [
+      {
+        "id": "dish-1",
+        "name": "Paneer Butter Masala",
+        "price": 280,
+        "quantity": 2,
+        "image": null
+      },
+      {
+        "id": "dish-2",
+        "name": "Garlic Naan",
+        "price": 60,
+        "quantity": 2,
+        "image": null
+      }
+    ],
+    "subtotal": 680,
+    "discount": 150,
+    "couponCode": "OXRO50",
+    "deliveryFee": 0,
+    "platformFee": 3,
+    "tip": 20,
+    "taxesAndCharges": 34,
+    "totalAmount": 587,
+    "currency": "INR",
+    "deliveryAddress": "Flat 101, Palm Meadows, Whitefield, Bengaluru",
+    "paymentMethod": "online_razorpay",
+    "paymentStatus": "paid",
+    "status": "confirmed",
+    "razorpayOrderId": "order_TvyZpGRBfWZJs6",
+    "razorpayPaymentId": "pay_test_1793768628929",
+    "razorpaySignature": "0107b88dc7c15820abb2bbea0e518fbaf2bde0350f07fbcac739c01eb779bafa",
+    "estimatedDeliveryMins": 28,
+    "driver": {
+      "name": "Ramesh Kumar",
+      "phone": "+91 98765 12345",
+      "vehicle": "Ather 450X (Electric)"
+    },
+    "codPreference": "exact",
+    "codCashTendered": null,
+    "codChangeToWallet": false,
+    "codChangeAmount": 0,
+    "createdAt": "2026-11-04T05:03:48.688Z",
+    "updatedAt": "2026-11-04T05:03:48.979Z",
+    "paidAt": "2026-11-04T05:03:48.979Z",
+    "paymentFailureReason": "Cryptographic signature verification failed"
+  },
+  {
+    "orderId": "OXRO-199634",
+    "customerId": "guest",
+    "customerName": "Valued Customer",
+    "customerEmail": "customer@example.com",
+    "customerPhone": "+91 98765 43210",
+    "items": [
+      {
+        "id": "bg-3",
+        "name": "Cheese Burger",
+        "price": 199,
+        "quantity": 1,
+        "image": null
+      },
+      {
+        "id": "bg-2",
+        "name": "Chicken Burger",
+        "price": 179,
+        "quantity": 1,
+        "image": null
+      }
+    ],
+    "subtotal": 378,
+    "discount": 0,
+    "couponCode": null,
+    "deliveryFee": 0,
+    "platformFee": 3,
+    "tip": 0,
+    "taxesAndCharges": 19,
+    "totalAmount": 400,
+    "currency": "INR",
+    "deliveryAddress": "HSR Layout, Bengaluru",
+    "paymentMethod": "online_razorpay",
+    "paymentStatus": "paid",
+    "status": "confirmed",
+    "razorpayOrderId": "order_TvfUGqGwo0k0GM",
+    "razorpayPaymentId": "pay_sim_1793701406790",
+    "razorpaySignature": "240d908761ad585dade0e2f4f285aac1a8178df589ff1f9ca15876dbec60f11a",
+    "estimatedDeliveryMins": 28,
+    "driver": {
+      "name": "Ramesh Kumar",
+      "phone": "+91 98765 12345",
+      "vehicle": "Ather 450X (Electric)"
+    },
+    "codPreference": "exact",
+    "codCashTendered": null,
+    "codChangeToWallet": false,
+    "codChangeAmount": 0,
+    "createdAt": "2026-11-03T10:23:22.045Z",
+    "updatedAt": "2026-11-03T10:23:26.798Z",
+    "paidAt": "2026-11-03T10:23:26.798Z"
+  },
+  {
+    "orderId": "OXRO-592899",
+    "customerId": "guest",
+    "customerName": "Valued Customer",
+    "customerEmail": "customer@example.com",
+    "customerPhone": "+91 98765 43210",
+    "items": [
+      {
+        "id": "bg-3",
+        "name": "Cheese Burger",
+        "price": 199,
+        "quantity": 1,
+        "image": null
+      },
+      {
+        "id": "bg-2",
+        "name": "Chicken Burger",
+        "price": 179,
+        "quantity": 1,
+        "image": null
+      }
+    ],
+    "subtotal": 378,
+    "discount": 0,
+    "couponCode": null,
+    "deliveryFee": 0,
+    "platformFee": 3,
+    "tip": 0,
+    "taxesAndCharges": 19,
+    "totalAmount": 400,
+    "currency": "INR",
+    "deliveryAddress": "HSR Layout, Bengaluru",
+    "paymentMethod": "online_razorpay",
+    "paymentStatus": "created",
+    "status": "placed",
+    "razorpayOrderId": "order_TvfTYvEBElQE5Z",
+    "razorpayPaymentId": null,
+    "razorpaySignature": null,
+    "estimatedDeliveryMins": 28,
+    "driver": {
+      "name": "Ramesh Kumar",
+      "phone": "+91 98765 12345",
+      "vehicle": "Ather 450X (Electric)"
+    },
+    "codPreference": "exact",
+    "codCashTendered": null,
+    "codChangeToWallet": false,
+    "codChangeAmount": 0,
+    "createdAt": "2026-11-03T10:22:41.797Z",
+    "updatedAt": "2026-11-03T10:22:41.797Z",
+    "paidAt": null
+  },
+  {
+    "orderId": "OXRO-261047",
+    "customerId": "guest",
+    "customerName": "Valued Customer",
+    "customerEmail": "customer@example.com",
+    "customerPhone": "+91 98765 43210",
+    "items": [
+      {
+        "id": "ch-3",
+        "name": "Veg Fried Rice",
+        "price": 159,
+        "quantity": 1,
+        "image": null
+      },
+      {
+        "id": "ch-2",
+        "name": "Chicken Fried Rice",
+        "price": 219,
+        "quantity": 1,
+        "image": null
+      }
+    ],
+    "subtotal": 378,
+    "discount": 0,
+    "couponCode": null,
+    "deliveryFee": 0,
+    "platformFee": 3,
+    "tip": 20,
+    "taxesAndCharges": 19,
+    "totalAmount": 420,
+    "currency": "INR",
+    "deliveryAddress": "HSR Layout, Bengaluru",
+    "paymentMethod": "cod",
+    "paymentStatus": "pending",
+    "status": "confirmed",
+    "razorpayOrderId": null,
+    "razorpayPaymentId": null,
+    "razorpaySignature": null,
+    "estimatedDeliveryMins": 28,
+    "driver": {
+      "name": "Ramesh Kumar",
+      "phone": "+91 98765 12345",
+      "vehicle": "Ather 450X (Electric)"
+    },
+    "codPreference": "extra_cash",
+    "codCashTendered": 1000,
+    "codChangeToWallet": true,
+    "codChangeAmount": 580,
+    "createdAt": "2026-11-03T09:37:07.743Z",
+    "updatedAt": "2026-11-03T09:37:07.743Z",
+    "paidAt": null
+  },
+  {
+    "orderId": "OXRO-843882",
+    "customerId": "guest",
+    "customerName": "Valued Customer",
+    "customerEmail": "customer@example.com",
+    "customerPhone": "+91 98765 43210",
+    "items": [
+      {
+        "id": "bg-3",
+        "name": "Cheese Burger",
+        "price": 199,
+        "quantity": 1,
+        "image": null
+      },
+      {
+        "id": "bg-2",
+        "name": "Chicken Burger",
+        "price": 179,
+        "quantity": 1,
+        "image": null
+      }
+    ],
+    "subtotal": 378,
+    "discount": 0,
+    "couponCode": null,
+    "deliveryFee": 0,
+    "platformFee": 3,
+    "tip": 0,
+    "taxesAndCharges": 19,
+    "totalAmount": 400,
+    "currency": "INR",
+    "deliveryAddress": "Indiranagar, Bengaluru",
+    "paymentMethod": "cod",
+    "paymentStatus": "pending",
+    "status": "confirmed",
+    "razorpayOrderId": null,
+    "razorpayPaymentId": null,
+    "razorpaySignature": null,
+    "estimatedDeliveryMins": 28,
+    "driver": {
+      "name": "Ramesh Kumar",
+      "phone": "+91 98765 12345",
+      "vehicle": "Ather 450X (Electric)"
+    },
+    "codPreference": "exact",
+    "codCashTendered": 400,
+    "codChangeToWallet": false,
+    "codChangeAmount": 0,
+    "createdAt": "2026-11-03T06:52:36.590Z",
+    "updatedAt": "2026-11-03T06:52:36.590Z",
+    "paidAt": null
+  },
+  {
+    "orderId": "OXRO-203805",
+    "customerId": "guest",
+    "customerName": "Valued Customer",
+    "customerEmail": "customer@example.com",
+    "customerPhone": "+91 98765 43210",
+    "items": [
+      {
+        "id": "bg-3",
+        "name": "Cheese Burger",
+        "price": 199,
+        "quantity": 1,
+        "image": null
+      },
+      {
+        "id": "bg-2",
+        "name": "Chicken Burger",
+        "price": 179,
+        "quantity": 1,
+        "image": null
+      }
+    ],
+    "subtotal": 378,
+    "discount": 0,
+    "couponCode": null,
+    "deliveryFee": 0,
+    "platformFee": 3,
+    "tip": 0,
+    "taxesAndCharges": 19,
+    "totalAmount": 400,
+    "currency": "INR",
+    "deliveryAddress": "Indiranagar, Bengaluru",
+    "paymentMethod": "online_razorpay",
+    "paymentStatus": "created",
+    "status": "placed",
+    "razorpayOrderId": "order_TvbtQUyocp108d",
+    "razorpayPaymentId": null,
+    "razorpaySignature": null,
+    "estimatedDeliveryMins": 28,
+    "driver": {
+      "name": "Ramesh Kumar",
+      "phone": "+91 98765 12345",
+      "vehicle": "Ather 450X (Electric)"
+    },
+    "codPreference": "exact",
+    "codCashTendered": null,
+    "codChangeToWallet": false,
+    "codChangeAmount": 0,
+    "createdAt": "2026-11-03T06:52:24.816Z",
+    "updatedAt": "2026-11-03T06:52:24.816Z",
+    "paidAt": null
+  },
+  {
+    "orderId": "OXRO-553506",
+    "customerId": "guest",
+    "customerName": "Valued Customer",
+    "customerEmail": "customer@example.com",
+    "customerPhone": "+91 98765 43210",
+    "items": [
+      {
+        "id": "bb-1",
+        "name": "Truffle Bacon & Melted Cheddar Burger",
+        "price": 249,
+        "quantity": 1,
+        "image": null
+      }
+    ],
+    "subtotal": 249,
+    "discount": 0,
+    "couponCode": null,
+    "deliveryFee": 0,
+    "platformFee": 3,
+    "tip": 0,
+    "taxesAndCharges": 12,
+    "totalAmount": 264,
+    "currency": "INR",
+    "deliveryAddress": "HSR Layout, Bengaluru",
+    "paymentMethod": "online_razorpay",
+    "paymentStatus": "created",
+    "status": "placed",
+    "razorpayOrderId": "order_TvZhZRUNJSDcai",
+    "razorpayPaymentId": null,
+    "razorpaySignature": null,
+    "estimatedDeliveryMins": 28,
+    "driver": {
+      "name": "Ramesh Kumar",
+      "phone": "+91 98765 12345",
+      "vehicle": "Ather 450X (Electric)"
+    },
+    "codPreference": "exact",
+    "codCashTendered": null,
+    "codChangeToWallet": false,
+    "codChangeAmount": 0,
+    "createdAt": "2026-11-03T04:43:48.894Z",
+    "updatedAt": "2026-11-03T04:43:48.894Z",
+    "paidAt": null
+  },
+  {
+    "orderId": "OXRO-617093",
+    "customerId": "guest",
+    "customerName": "Valued Customer",
+    "customerEmail": "customer@example.com",
+    "customerPhone": "+91 98765 43210",
+    "items": [
+      {
+        "id": "dish-1",
+        "name": "Burger",
+        "price": 150,
+        "quantity": 1,
+        "image": null
+      }
+    ],
+    "subtotal": 150,
+    "discount": 0,
+    "couponCode": null,
+    "deliveryFee": 35,
+    "platformFee": 10,
+    "tip": 0,
+    "taxesAndCharges": 8,
+    "totalAmount": 203,
+    "currency": "INR",
+    "deliveryAddress": "HSR Layout, Bengaluru",
+    "paymentMethod": "cod",
+    "paymentStatus": "pending",
+    "status": "confirmed",
+    "razorpayOrderId": null,
+    "razorpayPaymentId": null,
+    "razorpaySignature": null,
+    "estimatedDeliveryMins": 28,
+    "driver": {
+      "name": "Ramesh Kumar",
+      "phone": "+91 98765 12345",
+      "vehicle": "Ather 450X (Electric)"
+    },
+    "codPreference": "exact",
+    "codCashTendered": 203,
+    "codChangeToWallet": false,
+    "codChangeAmount": 0,
+    "createdAt": "2026-11-02T11:05:52.682Z",
+    "updatedAt": "2026-11-02T11:05:52.682Z",
+    "paidAt": null
+  },
+  {
+    "orderId": "OXRO-915358",
+    "customerId": "guest",
+    "customerName": "Valued Customer",
+    "customerEmail": "customer@example.com",
+    "customerPhone": "+91 98765 43210",
+    "items": [
+      {
+        "id": "bb-1",
+        "name": "Truffle Bacon & Melted Cheddar Burger",
+        "price": 249,
+        "quantity": 1,
+        "image": null
+      }
+    ],
+    "subtotal": 249,
+    "discount": 0,
+    "couponCode": null,
+    "deliveryFee": 35,
+    "platformFee": 10,
+    "tip": 0,
+    "taxesAndCharges": 12,
+    "totalAmount": 306,
+    "currency": "INR",
+    "deliveryAddress": "HSR Layout, Bengaluru",
+    "paymentMethod": "cod",
+    "paymentStatus": "pending",
+    "status": "confirmed",
+    "razorpayOrderId": null,
+    "razorpayPaymentId": null,
+    "razorpaySignature": null,
+    "estimatedDeliveryMins": 28,
+    "driver": {
+      "name": "Ramesh Kumar",
+      "phone": "+91 98765 12345",
+      "vehicle": "Ather 450X (Electric)"
+    },
+    "codPreference": "extra_cash",
+    "codCashTendered": 350,
+    "codChangeToWallet": true,
+    "codChangeAmount": 44,
+    "createdAt": "2026-11-02T09:47:41.042Z",
+    "updatedAt": "2026-11-02T09:47:41.042Z",
+    "paidAt": null
+  },
+  {
+    "orderId": "OXRO-614092",
+    "customerId": "guest",
+    "customerName": "Valued Customer",
+    "customerEmail": "customer@example.com",
+    "customerPhone": "+91 98765 43210",
+    "items": [
+      {
+        "id": "bb-3",
+        "name": "Creamy Oreo Vanilla Shake",
+        "price": 149,
+        "quantity": 1,
+        "image": null
+      },
+      {
+        "id": "bb-1",
+        "name": "Truffle Bacon & Melted Cheddar Burger",
+        "price": 249,
+        "quantity": 1,
+        "image": null
+      }
+    ],
+    "subtotal": 398,
+    "discount": 0,
+    "couponCode": null,
+    "deliveryFee": 0,
+    "platformFee": 10,
+    "tip": 0,
+    "taxesAndCharges": 20,
+    "totalAmount": 428,
+    "currency": "INR",
+    "deliveryAddress": "HSR Layout, Bengaluru",
+    "paymentMethod": "cod",
+    "paymentStatus": "pending",
+    "status": "confirmed",
+    "razorpayOrderId": null,
+    "razorpayPaymentId": null,
+    "razorpaySignature": null,
+    "estimatedDeliveryMins": 28,
+    "driver": {
+      "name": "Ramesh Kumar",
+      "phone": "+91 98765 12345",
+      "vehicle": "Ather 450X (Electric)"
+    },
+    "createdAt": "2026-10-30T11:40:24.650Z",
+    "updatedAt": "2026-10-30T11:40:24.650Z",
+    "paidAt": null
+  },
+  {
+    "orderId": "OXRO-682994",
+    "customerId": "guest",
+    "customerName": "Valued Customer",
+    "customerEmail": "customer@example.com",
+    "customerPhone": "+91 98765 43210",
+    "items": [
+      {
+        "id": "ch-3",
+        "name": "Veg Fried Rice",
+        "price": 159,
+        "quantity": 1,
+        "image": null
+      },
+      {
+        "id": "ch-2",
+        "name": "Chicken Fried Rice",
+        "price": 219,
+        "quantity": 1,
+        "image": null
+      }
+    ],
+    "subtotal": 378,
+    "discount": 0,
+    "couponCode": null,
+    "deliveryFee": 0,
+    "platformFee": 10,
+    "tip": 0,
+    "taxesAndCharges": 19,
+    "totalAmount": 407,
+    "currency": "INR",
+    "deliveryAddress": "HSR Layout, Bengaluru",
+    "paymentMethod": "cod",
+    "paymentStatus": "pending",
+    "status": "confirmed",
+    "razorpayOrderId": null,
+    "razorpayPaymentId": null,
+    "razorpaySignature": null,
+    "estimatedDeliveryMins": 28,
+    "driver": {
+      "name": "Ramesh Kumar",
+      "phone": "+91 98765 12345",
+      "vehicle": "Ather 450X (Electric)"
+    },
+    "createdAt": "2026-10-30T11:15:18.941Z",
+    "updatedAt": "2026-10-30T11:15:18.941Z",
+    "paidAt": null
+  },
+  {
+    "orderId": "OXRO-465032",
+    "customerId": "guest",
+    "customerName": "Valued Customer",
+    "customerEmail": "customer@example.com",
+    "customerPhone": "+91 98765 43210",
+    "items": [
+      {
+        "id": "bb-3",
+        "name": "Creamy Oreo Vanilla Shake",
+        "price": 149,
+        "quantity": 1,
+        "image": null
+      }
+    ],
+    "subtotal": 149,
+    "discount": 0,
+    "couponCode": null,
+    "deliveryFee": 35,
+    "platformFee": 10,
+    "tip": 0,
+    "taxesAndCharges": 7,
+    "totalAmount": 201,
+    "currency": "INR",
+    "deliveryAddress": "HSR Layout, Bengaluru",
+    "paymentMethod": "online_razorpay",
+    "paymentStatus": "paid",
+    "status": "confirmed",
+    "razorpayOrderId": "order_Tu4QrZCabtj2vb",
+    "razorpayPaymentId": "pay_sim_1793352592688",
+    "razorpaySignature": "6132659832b5e174a863b232e43b65a364da8ee1175c11302e1853f1da6e3378",
+    "estimatedDeliveryMins": 28,
+    "driver": {
+      "name": "Ramesh Kumar",
+      "phone": "+91 98765 12345",
+      "vehicle": "Ather 450X (Electric)"
+    },
+    "createdAt": "2026-10-30T09:29:28.966Z",
+    "updatedAt": "2026-10-30T09:29:52.690Z",
+    "paidAt": "2026-10-30T09:29:52.690Z"
+  },
+  {
+    "orderId": "OXRO-499170",
+    "customerId": "guest",
+    "customerName": "Valued Customer",
+    "customerEmail": "customer@example.com",
+    "customerPhone": "+91 98765 43210",
+    "items": [
+      {
+        "id": "pb-1",
+        "name": "Hyderabadi Chicken Dum Biryani",
+        "price": 299,
+        "quantity": 3,
+        "image": null
+      }
+    ],
+    "subtotal": 897,
+    "discount": 0,
+    "deliveryFee": 0,
+    "platformFee": 10,
+    "tip": 0,
+    "taxesAndCharges": 45,
+    "totalAmount": 952,
+    "currency": "INR",
+    "deliveryAddress": "HSR Layout, Bengaluru",
+    "paymentMethod": "cod",
+    "paymentStatus": "pending",
+    "status": "confirmed",
+    "razorpayOrderId": null,
+    "razorpayPaymentId": null,
+    "razorpaySignature": null,
+    "estimatedDeliveryMins": 28,
+    "driver": {
+      "name": "Ramesh Kumar",
+      "phone": "+91 98765 12345",
+      "vehicle": "Ather 450X (Electric)"
+    },
+    "createdAt": "2026-10-29T11:38:45.252Z",
+    "updatedAt": "2026-10-29T11:38:45.252Z",
+    "paidAt": null
+  },
+  {
+    "orderId": "OXRO-422561",
+    "customerId": "guest",
+    "customerName": "Valued Customer",
+    "customerEmail": "customer@example.com",
+    "customerPhone": "+91 98765 43210",
+    "items": [
+      {
+        "id": "dish-1",
+        "name": "Burger",
+        "price": 150,
+        "quantity": 1,
+        "image": null
+      }
+    ],
+    "subtotal": 150,
+    "discount": 0,
+    "deliveryFee": 35,
+    "platformFee": 10,
+    "tip": 0,
+    "taxesAndCharges": 8,
+    "totalAmount": 203,
+    "currency": "INR",
+    "deliveryAddress": "Koramangala, Bengaluru",
+    "paymentMethod": "cod",
+    "paymentStatus": "pending",
+    "status": "confirmed",
+    "razorpayOrderId": null,
+    "razorpayPaymentId": null,
+    "razorpaySignature": null,
+    "estimatedDeliveryMins": 28,
+    "driver": {
+      "name": "Ramesh Kumar",
+      "phone": "+91 98765 12345",
+      "vehicle": "Ather 450X (Electric)"
+    },
+    "createdAt": "2026-10-29T10:29:14.560Z",
+    "updatedAt": "2026-10-29T10:29:14.560Z",
+    "paidAt": null
+  },
+  {
+    "orderId": "OXRO-515196",
+    "customerId": "guest",
+    "customerName": "Valued Customer",
+    "customerEmail": "customer@example.com",
+    "customerPhone": "+91 98765 43210",
+    "items": [
+      {
+        "id": "dish-1",
+        "name": "Paneer Butter Masala",
+        "price": 280,
+        "quantity": 2,
+        "image": null
+      },
+      {
+        "id": "dish-2",
+        "name": "Garlic Naan",
+        "price": 60,
+        "quantity": 2,
+        "image": null
+      }
+    ],
+    "subtotal": 680,
+    "discount": 150,
+    "deliveryFee": 0,
+    "platformFee": 10,
+    "tip": 20,
+    "taxesAndCharges": 34,
+    "totalAmount": 594,
+    "currency": "INR",
+    "deliveryAddress": "Flat 101, Palm Meadows, Whitefield, Bengaluru",
+    "paymentMethod": "online_razorpay",
+    "paymentStatus": "paid",
+    "status": "confirmed",
+    "razorpayOrderId": "order_Ttgus03rECLjRg",
+    "razorpayPaymentId": "pay_test_1793269754501",
+    "razorpaySignature": "c36116dc63f0fcb620c49895030b2a1251ec127c23aebfbf6983c20c5883e03a",
+    "estimatedDeliveryMins": 28,
+    "driver": {
+      "name": "Ramesh Kumar",
+      "phone": "+91 98765 12345",
+      "vehicle": "Ather 450X (Electric)"
+    },
+    "createdAt": "2026-10-29T10:29:14.478Z",
+    "updatedAt": "2026-10-29T10:29:14.504Z",
+    "paidAt": "2026-10-29T10:29:14.504Z",
+    "paymentFailureReason": "Cryptographic signature verification failed"
+  },
+  {
+    "orderId": "OXRO-595807",
+    "customerId": "guest",
+    "customerName": "Valued Customer",
+    "customerEmail": "customer@example.com",
+    "customerPhone": "+91 98765 43210",
+    "items": [
+      {
+        "id": "dish-1",
+        "name": "Burger",
+        "price": 150,
+        "quantity": 1,
+        "image": null
+      }
+    ],
+    "subtotal": 150,
+    "discount": 0,
+    "deliveryFee": 35,
+    "platformFee": 10,
+    "tip": 0,
+    "taxesAndCharges": 8,
+    "totalAmount": 203,
+    "currency": "INR",
+    "deliveryAddress": "Koramangala, Bengaluru",
+    "paymentMethod": "cod",
+    "paymentStatus": "pending",
+    "status": "confirmed",
+    "razorpayOrderId": null,
+    "razorpayPaymentId": null,
+    "razorpaySignature": null,
+    "estimatedDeliveryMins": 28,
+    "driver": {
+      "name": "Ramesh Kumar",
+      "phone": "+91 98765 12345",
+      "vehicle": "Ather 450X (Electric)"
+    },
+    "createdAt": "2026-10-29T10:11:48.962Z",
+    "updatedAt": "2026-10-29T10:11:48.962Z",
+    "paidAt": null
+  },
+  {
+    "orderId": "OXRO-470356",
+    "customerId": "guest",
+    "customerName": "Valued Customer",
+    "customerEmail": "customer@example.com",
+    "customerPhone": "+91 98765 43210",
+    "items": [
+      {
+        "id": "dish-1",
+        "name": "Paneer Butter Masala",
+        "price": 280,
+        "quantity": 2,
+        "image": null
+      },
+      {
+        "id": "dish-2",
+        "name": "Garlic Naan",
+        "price": 60,
+        "quantity": 2,
+        "image": null
+      }
+    ],
+    "subtotal": 680,
+    "discount": 150,
+    "deliveryFee": 0,
+    "platformFee": 10,
+    "tip": 20,
+    "taxesAndCharges": 34,
+    "totalAmount": 594,
+    "currency": "INR",
+    "deliveryAddress": "Flat 101, Palm Meadows, Whitefield, Bengaluru",
+    "paymentMethod": "online_razorpay",
+    "paymentStatus": "paid",
+    "status": "confirmed",
+    "razorpayOrderId": "order_TtgcSPQXZldYjU",
+    "razorpayPaymentId": "pay_test_1793268708830",
+    "razorpaySignature": "2f272f0bdbb6e2af4cc2f20553b98651080aeda6a2200a2b9e5be8ade27fe58e",
+    "estimatedDeliveryMins": 28,
+    "driver": {
+      "name": "Ramesh Kumar",
+      "phone": "+91 98765 12345",
+      "vehicle": "Ather 450X (Electric)"
+    },
+    "createdAt": "2026-10-29T10:11:48.701Z",
+    "updatedAt": "2026-10-29T10:11:48.836Z",
+    "paidAt": "2026-10-29T10:11:48.836Z",
+    "paymentFailureReason": "Cryptographic signature verification failed"
+  },
+  {
+    "orderId": "OXRO-420174",
+    "customerId": "guest",
+    "customerName": "Valued Customer",
+    "customerEmail": "customer@example.com",
+    "customerPhone": "+91 98765 43210",
+    "items": [
+      {
+        "id": "dish-1",
+        "name": "Burger",
+        "price": 150,
+        "quantity": 1,
+        "image": null
+      }
+    ],
+    "subtotal": 150,
+    "discount": 0,
+    "deliveryFee": 35,
+    "platformFee": 10,
+    "tip": 0,
+    "taxesAndCharges": 8,
+    "totalAmount": 203,
+    "currency": "INR",
+    "deliveryAddress": "Koramangala, Bengaluru",
+    "paymentMethod": "cod",
+    "paymentStatus": "pending",
+    "status": "confirmed",
+    "razorpayOrderId": null,
+    "razorpayPaymentId": null,
+    "razorpaySignature": null,
+    "estimatedDeliveryMins": 28,
+    "driver": {
+      "name": "Ramesh Kumar",
+      "phone": "+91 98765 12345",
+      "vehicle": "Ather 450X (Electric)"
+    },
+    "createdAt": "2026-10-29T09:40:24.221Z",
+    "updatedAt": "2026-10-29T09:40:24.221Z",
+    "paidAt": null
+  },
+  {
+    "orderId": "OXRO-859812",
+    "customerId": "guest",
+    "customerName": "Valued Customer",
+    "customerEmail": "customer@example.com",
+    "customerPhone": "+91 98765 43210",
+    "items": [
+      {
+        "id": "dish-1",
+        "name": "Paneer Butter Masala",
+        "price": 280,
+        "quantity": 2,
+        "image": null
+      },
+      {
+        "id": "dish-2",
+        "name": "Garlic Naan",
+        "price": 60,
+        "quantity": 2,
+        "image": null
+      }
+    ],
+    "subtotal": 680,
+    "discount": 150,
+    "deliveryFee": 0,
+    "platformFee": 10,
+    "tip": 20,
+    "taxesAndCharges": 34,
+    "totalAmount": 594,
+    "currency": "INR",
+    "deliveryAddress": "Flat 101, Palm Meadows, Whitefield, Bengaluru",
+    "paymentMethod": "online_razorpay",
+    "paymentStatus": "paid",
+    "status": "confirmed",
+    "razorpayOrderId": "order_Ttg5HHqMetU1HX",
+    "razorpayPaymentId": "pay_test_1793266824057",
+    "razorpaySignature": "f6a977f7d16640a8e566034583d7c8045a9b202def59441521c3746c9cf71ef9",
+    "estimatedDeliveryMins": 28,
+    "driver": {
+      "name": "Ramesh Kumar",
+      "phone": "+91 98765 12345",
+      "vehicle": "Ather 450X (Electric)"
+    },
+    "createdAt": "2026-10-29T09:40:24.011Z",
+    "updatedAt": "2026-10-29T09:40:24.063Z",
+    "paidAt": "2026-10-29T09:40:24.063Z",
+    "paymentFailureReason": "Cryptographic signature verification failed"
+  },
+  {
+    "orderId": "OXRO-186097",
+    "customerId": "guest",
+    "customerName": "Valued Customer",
+    "customerEmail": "customer@example.com",
+    "customerPhone": "+91 98765 43210",
+    "items": [
+      {
+        "id": "dish-1",
+        "name": "Burger",
+        "price": 150,
+        "quantity": 1,
+        "image": null
+      }
+    ],
+    "subtotal": 150,
+    "discount": 0,
+    "deliveryFee": 35,
+    "platformFee": 10,
+    "tip": 0,
+    "taxesAndCharges": 8,
+    "totalAmount": 203,
+    "currency": "INR",
+    "deliveryAddress": "Koramangala, Bengaluru",
+    "paymentMethod": "cod",
+    "paymentStatus": "pending",
+    "status": "confirmed",
+    "razorpayOrderId": null,
+    "razorpayPaymentId": null,
+    "razorpaySignature": null,
+    "estimatedDeliveryMins": 28,
+    "driver": {
+      "name": "Ramesh Kumar",
+      "phone": "+91 98765 12345",
+      "vehicle": "Ather 450X (Electric)"
+    },
+    "createdAt": "2026-10-29T09:37:03.613Z",
+    "updatedAt": "2026-10-29T09:37:03.613Z",
+    "paidAt": null
+  },
+  {
+    "orderId": "OXRO-661002",
+    "customerId": "guest",
+    "customerName": "Valued Customer",
+    "customerEmail": "customer@example.com",
+    "customerPhone": "+91 98765 43210",
+    "items": [
+      {
+        "id": "dish-1",
+        "name": "Paneer Butter Masala",
+        "price": 280,
+        "quantity": 2,
+        "image": null
+      },
+      {
+        "id": "dish-2",
+        "name": "Garlic Naan",
+        "price": 60,
+        "quantity": 2,
+        "image": null
+      }
+    ],
+    "subtotal": 680,
+    "discount": 150,
+    "deliveryFee": 0,
+    "platformFee": 10,
+    "tip": 20,
+    "taxesAndCharges": 34,
+    "totalAmount": 594,
+    "currency": "INR",
+    "deliveryAddress": "Flat 101, Palm Meadows, Whitefield, Bengaluru",
+    "paymentMethod": "online_razorpay",
+    "paymentStatus": "paid",
+    "status": "confirmed",
+    "razorpayOrderId": "order_Ttg1kTvLQHGwEE",
+    "razorpayPaymentId": "pay_test_1793266623560",
+    "razorpaySignature": "8afcb3fa832ea8950cff913c97bbf6431afe5308a04eed31a926aecd7ab1e245",
+    "estimatedDeliveryMins": 28,
+    "driver": {
+      "name": "Ramesh Kumar",
+      "phone": "+91 98765 12345",
+      "vehicle": "Ather 450X (Electric)"
+    },
+    "createdAt": "2026-10-29T09:37:03.541Z",
+    "updatedAt": "2026-10-29T09:37:03.563Z",
+    "paidAt": "2026-10-29T09:37:03.563Z",
+    "paymentFailureReason": "Cryptographic signature verification failed"
+  },
+  {
+    "orderId": "OXRO-919243",
+    "customerId": "guest",
+    "customerName": "Valued Customer",
+    "customerEmail": "customer@example.com",
+    "customerPhone": "+91 98765 43210",
+    "items": [
+      {
+        "id": "dish-1",
+        "name": "Burger",
+        "price": 150,
+        "quantity": 1,
+        "image": null
+      }
+    ],
+    "subtotal": 150,
+    "discount": 0,
+    "deliveryFee": 35,
+    "platformFee": 10,
+    "tip": 0,
+    "taxesAndCharges": 8,
+    "totalAmount": 203,
+    "currency": "INR",
+    "deliveryAddress": "Koramangala, Bengaluru",
+    "paymentMethod": "cod",
+    "paymentStatus": "pending",
+    "status": "confirmed",
+    "razorpayOrderId": null,
+    "razorpayPaymentId": null,
+    "razorpaySignature": null,
+    "estimatedDeliveryMins": 28,
+    "driver": {
+      "name": "Ramesh Kumar",
+      "phone": "+91 98765 12345",
+      "vehicle": "Ather 450X (Electric)"
+    },
+    "createdAt": "2026-10-29T09:33:20.780Z",
+    "updatedAt": "2026-10-29T09:33:20.780Z",
+    "paidAt": null
+  },
+  {
+    "orderId": "OXRO-332340",
+    "customerId": "guest",
+    "customerName": "Valued Customer",
+    "customerEmail": "customer@example.com",
+    "customerPhone": "+91 98765 43210",
+    "items": [
+      {
+        "id": "dish-1",
+        "name": "Paneer Butter Masala",
+        "price": 280,
+        "quantity": 2,
+        "image": null
+      },
+      {
+        "id": "dish-2",
+        "name": "Garlic Naan",
+        "price": 60,
+        "quantity": 2,
+        "image": null
+      }
+    ],
+    "subtotal": 680,
+    "discount": 150,
+    "deliveryFee": 0,
+    "platformFee": 10,
+    "tip": 20,
+    "taxesAndCharges": 34,
+    "totalAmount": 594,
+    "currency": "INR",
+    "deliveryAddress": "Flat 101, Palm Meadows, Whitefield, Bengaluru",
+    "paymentMethod": "online_razorpay",
+    "paymentStatus": "paid",
+    "status": "confirmed",
+    "razorpayOrderId": "order_TtfxpEBdqQKLlM",
+    "razorpayPaymentId": "pay_test_1793266400732",
+    "razorpaySignature": "c0c64dfe50a9a974a94ca61037995b255c849b330f76f53a985103c2f1efece7",
+    "estimatedDeliveryMins": 28,
+    "driver": {
+      "name": "Ramesh Kumar",
+      "phone": "+91 98765 12345",
+      "vehicle": "Ather 450X (Electric)"
+    },
+    "createdAt": "2026-10-29T09:33:20.716Z",
+    "updatedAt": "2026-10-29T09:33:20.735Z",
+    "paidAt": "2026-10-29T09:33:20.735Z",
+    "paymentFailureReason": "Cryptographic signature verification failed"
+  },
+  {
+    "orderId": "OXRO-341140",
+    "customerId": "guest",
+    "customerName": "Valued Customer",
+    "customerEmail": "customer@example.com",
+    "customerPhone": "+91 98765 43210",
+    "items": [
+      {
+        "id": "dish-1",
+        "name": "Burger",
+        "price": 150,
+        "quantity": 1,
+        "image": null
+      }
+    ],
+    "subtotal": 150,
+    "discount": 0,
+    "deliveryFee": 35,
+    "platformFee": 10,
+    "tip": 0,
+    "taxesAndCharges": 8,
+    "totalAmount": 203,
+    "currency": "INR",
+    "deliveryAddress": "Koramangala, Bengaluru",
+    "paymentMethod": "cod",
+    "paymentStatus": "pending",
+    "status": "confirmed",
+    "razorpayOrderId": null,
+    "razorpayPaymentId": null,
+    "razorpaySignature": null,
+    "estimatedDeliveryMins": 28,
+    "driver": {
+      "name": "Ramesh Kumar",
+      "phone": "+91 98765 12345",
+      "vehicle": "Ather 450X (Electric)"
+    },
+    "createdAt": "2026-10-29T09:30:02.428Z",
+    "updatedAt": "2026-10-29T09:30:02.428Z",
+    "paidAt": null
+  },
+  {
+    "orderId": "OXRO-900584",
+    "customerId": "guest",
+    "customerName": "Valued Customer",
+    "customerEmail": "customer@example.com",
+    "customerPhone": "+91 98765 43210",
+    "items": [
+      {
+        "id": "dish-1",
+        "name": "Paneer Butter Masala",
+        "price": 280,
+        "quantity": 2,
+        "image": null
+      },
+      {
+        "id": "dish-2",
+        "name": "Garlic Naan",
+        "price": 60,
+        "quantity": 2,
+        "image": null
+      }
+    ],
+    "subtotal": 680,
+    "discount": 150,
+    "deliveryFee": 0,
+    "platformFee": 10,
+    "tip": 20,
+    "taxesAndCharges": 34,
+    "totalAmount": 594,
+    "currency": "INR",
+    "deliveryAddress": "Flat 101, Palm Meadows, Whitefield, Bengaluru",
+    "paymentMethod": "online_razorpay",
+    "paymentStatus": "paid",
+    "status": "confirmed",
+    "razorpayOrderId": "order_TtfuKeu1sNaKUt",
+    "razorpayPaymentId": "pay_test_1793266202337",
+    "razorpaySignature": "89ff87c1b0f6239ee08fc3101654e40cc14134a01756a5166a81826a73cad453",
+    "estimatedDeliveryMins": 28,
+    "driver": {
+      "name": "Ramesh Kumar",
+      "phone": "+91 98765 12345",
+      "vehicle": "Ather 450X (Electric)"
+    },
+    "createdAt": "2026-10-29T09:30:02.307Z",
+    "updatedAt": "2026-10-29T09:30:02.343Z",
+    "paidAt": "2026-10-29T09:30:02.343Z",
+    "paymentFailureReason": "Cryptographic signature verification failed"
+  },
+  {
+    "orderId": "OXRO-661983",
+    "customerId": "guest",
+    "customerName": "Valued Customer",
+    "customerEmail": "customer@example.com",
+    "customerPhone": "+91 98765 43210",
+    "items": [
+      {
+        "id": "ch-2",
+        "name": "Chicken Fried Rice",
+        "price": 219,
+        "quantity": 1,
+        "image": null
+      },
+      {
+        "id": "ch-12",
+        "name": "Momos",
+        "price": 149,
+        "quantity": 1,
+        "image": null
+      },
+      {
+        "id": "ch-10",
+        "name": "Chicken Manchurian",
+        "price": 229,
+        "quantity": 1,
+        "image": null
+      },
+      {
+        "id": "ch-7",
+        "name": "Schezwan Noodles",
+        "price": 199,
+        "quantity": 1,
+        "image": null
+      }
+    ],
+    "subtotal": 796,
+    "discount": 0,
+    "deliveryFee": 0,
+    "platformFee": 10,
+    "tip": 78,
+    "taxesAndCharges": 40,
+    "totalAmount": 924,
+    "currency": "INR",
+    "deliveryAddress": "HSR Layout, Bengaluru",
+    "paymentMethod": "cod",
+    "paymentStatus": "pending",
+    "status": "confirmed",
+    "razorpayOrderId": null,
+    "razorpayPaymentId": null,
+    "razorpaySignature": null,
+    "estimatedDeliveryMins": 28,
+    "driver": {
+      "name": "Ramesh Kumar",
+      "phone": "+91 98765 12345",
+      "vehicle": "Ather 450X (Electric)"
+    },
+    "createdAt": "2026-10-29T04:17:17.161Z",
+    "updatedAt": "2026-10-29T04:17:17.161Z",
+    "paidAt": null
+  },
+  {
+    "orderId": "OXRO-482427",
+    "customerId": "guest",
+    "customerName": "Valued Customer",
+    "customerEmail": "customer@example.com",
+    "customerPhone": "+91 98765 43210",
+    "items": [
+      {
+        "id": "bg-3",
+        "name": "Cheese Burger",
+        "price": 199,
+        "quantity": 1,
+        "image": null
+      }
+    ],
+    "subtotal": 199,
+    "discount": 0,
+    "deliveryFee": 35,
+    "platformFee": 10,
+    "tip": 0,
+    "taxesAndCharges": 10,
+    "totalAmount": 254,
+    "currency": "INR",
+    "deliveryAddress": "HSR Layout, Bengaluru",
+    "paymentMethod": "cod",
+    "paymentStatus": "pending",
+    "status": "confirmed",
+    "razorpayOrderId": null,
+    "razorpayPaymentId": null,
+    "razorpaySignature": null,
+    "estimatedDeliveryMins": 28,
+    "driver": {
+      "name": "Ramesh Kumar",
+      "phone": "+91 98765 12345",
+      "vehicle": "Ather 450X (Electric)"
+    },
+    "createdAt": "2026-10-28T12:01:49.146Z",
+    "updatedAt": "2026-10-28T12:01:49.146Z",
+    "paidAt": null
+  },
+  {
+    "orderId": "OXRO-481558",
+    "customerId": "guest",
+    "customerName": "Valued Customer",
+    "customerEmail": "customer@example.com",
+    "customerPhone": "+91 98765 43210",
+    "items": [
+      {
+        "id": "ni-1",
+        "name": "Roti",
+        "price": 25,
+        "quantity": 4,
+        "image": null
+      }
+    ],
+    "subtotal": 100,
+    "discount": 0,
+    "deliveryFee": 35,
+    "platformFee": 10,
+    "tip": 0,
+    "taxesAndCharges": 5,
+    "totalAmount": 150,
+    "currency": "INR",
+    "deliveryAddress": "HSR Layout, Bengaluru",
+    "paymentMethod": "cod",
+    "paymentStatus": "pending",
+    "status": "confirmed",
+    "razorpayOrderId": null,
+    "razorpayPaymentId": null,
+    "razorpaySignature": null,
+    "estimatedDeliveryMins": 28,
+    "driver": {
+      "name": "Ramesh Kumar",
+      "phone": "+91 98765 12345",
+      "vehicle": "Ather 450X (Electric)"
+    },
+    "createdAt": "2026-10-28T10:49:26.826Z",
+    "updatedAt": "2026-10-28T10:49:26.826Z",
+    "paidAt": null
+  },
+  {
+    "orderId": "OXRO-444618",
+    "customerId": "guest",
+    "customerName": "Valued Customer",
+    "customerEmail": "customer@example.com",
+    "customerPhone": "+91 98765 43210",
+    "items": [
+      {
+        "id": "pb-1",
+        "name": "Hyderabadi Chicken Dum Biryani",
+        "price": 299,
+        "quantity": 1,
+        "image": null
+      },
+      {
+        "id": "pb-2",
+        "name": "Paneer Butter Masala",
+        "price": 239,
+        "quantity": 1,
+        "image": null
+      }
+    ],
+    "subtotal": 538,
+    "discount": 0,
+    "deliveryFee": 0,
+    "platformFee": 10,
+    "tip": 0,
+    "taxesAndCharges": 27,
+    "totalAmount": 575,
+    "currency": "INR",
+    "deliveryAddress": "HSR Layout, Bengaluru",
+    "paymentMethod": "online_razorpay",
+    "paymentStatus": "created",
+    "status": "placed",
+    "razorpayOrderId": "order_Tsv0qXYDapAeDG",
+    "razorpayPaymentId": null,
+    "razorpaySignature": null,
+    "estimatedDeliveryMins": 28,
+    "driver": {
+      "name": "Ramesh Kumar",
+      "phone": "+91 98765 12345",
+      "vehicle": "Ather 450X (Electric)"
+    },
+    "createdAt": "2026-10-27T11:37:35.109Z",
+    "updatedAt": "2026-10-27T11:37:35.109Z",
+    "paidAt": null
+  },
+  {
+    "orderId": "OXRO-984995",
+    "customerId": "guest",
+    "customerName": "Valued Customer",
+    "customerEmail": "customer@example.com",
+    "customerPhone": "+91 98765 43210",
+    "items": [
+      {
+        "id": "bir-1",
+        "name": "Chicken Biryani",
+        "price": 289,
+        "quantity": 4,
+        "image": null
+      }
+    ],
+    "subtotal": 1156,
+    "discount": 0,
+    "deliveryFee": 0,
+    "platformFee": 10,
+    "tip": 0,
+    "taxesAndCharges": 58,
+    "totalAmount": 1224,
+    "currency": "INR",
+    "deliveryAddress": "HSR Layout, Bengaluru",
+    "paymentMethod": "cod",
+    "paymentStatus": "pending",
+    "status": "confirmed",
+    "razorpayOrderId": null,
+    "razorpayPaymentId": null,
+    "razorpaySignature": null,
+    "estimatedDeliveryMins": 28,
+    "driver": {
+      "name": "Ramesh Kumar",
+      "phone": "+91 98765 12345",
+      "vehicle": "Ather 450X (Electric)"
+    },
+    "createdAt": "2026-10-27T05:30:27.334Z",
+    "updatedAt": "2026-10-27T05:30:27.334Z",
+    "paidAt": null
+  },
+  {
+    "orderId": "OXRO-128850",
+    "customerId": "guest",
+    "customerName": "Valued Customer",
+    "customerEmail": "customer@example.com",
+    "customerPhone": "+91 98765 43210",
+    "items": [
+      {
+        "id": "bir-1",
+        "name": "Chicken Biryani",
+        "price": 289,
+        "quantity": 4,
+        "image": null
+      }
+    ],
+    "subtotal": 1156,
+    "discount": 0,
+    "deliveryFee": 0,
+    "platformFee": 10,
+    "tip": 0,
+    "taxesAndCharges": 58,
+    "totalAmount": 1224,
+    "currency": "INR",
+    "deliveryAddress": "HSR Layout, Bengaluru",
+    "paymentMethod": "online_razorpay",
+    "paymentStatus": "created",
+    "status": "placed",
+    "razorpayOrderId": "order_Tsok40lizfipaQ",
+    "razorpayPaymentId": null,
+    "razorpaySignature": null,
+    "estimatedDeliveryMins": 28,
+    "driver": {
+      "name": "Ramesh Kumar",
+      "phone": "+91 98765 12345",
+      "vehicle": "Ather 450X (Electric)"
+    },
+    "createdAt": "2026-10-27T05:29:32.644Z",
+    "updatedAt": "2026-10-27T05:29:32.644Z",
+    "paidAt": null
+  },
+  {
+    "orderId": "OXRO-949833",
+    "customerId": "guest",
+    "customerName": "Valued Customer",
+    "customerEmail": "customer@example.com",
+    "customerPhone": "+91 98765 43210",
+    "items": [
+      {
+        "id": "ni-2",
+        "name": "Chapati",
+        "price": 20,
+        "quantity": 1,
+        "image": null
+      },
+      {
+        "id": "ni-4",
+        "name": "Butter Naan",
+        "price": 55,
+        "quantity": 3,
+        "image": null
+      }
+    ],
+    "subtotal": 185,
+    "discount": 0,
+    "deliveryFee": 35,
+    "platformFee": 10,
+    "tip": 0,
+    "taxesAndCharges": 9,
+    "totalAmount": 239,
+    "currency": "INR",
+    "deliveryAddress": "HSR Layout, Bengaluru",
+    "paymentMethod": "online_razorpay",
+    "paymentStatus": "created",
+    "status": "placed",
+    "razorpayOrderId": "order_dd6684ecb0320ca9",
+    "razorpayPaymentId": null,
+    "razorpaySignature": null,
+    "estimatedDeliveryMins": 28,
+    "driver": {
+      "name": "Ramesh Kumar",
+      "phone": "+91 98765 12345",
+      "vehicle": "Ather 450X (Electric)"
+    },
+    "createdAt": "2026-10-26T11:32:02.965Z",
+    "updatedAt": "2026-10-26T11:32:02.965Z",
+    "paidAt": null
+  },
+  {
+    "orderId": "OXRO-815218",
+    "customerId": "guest",
+    "customerName": "Valued Customer",
+    "customerEmail": "customer@example.com",
+    "customerPhone": "+91 98765 43210",
+    "items": [
+      {
+        "id": "ch-2",
+        "name": "Chicken Fried Rice",
+        "price": 219,
+        "quantity": 1,
+        "image": null
+      },
+      {
+        "id": "ch-3",
+        "name": "Veg Fried Rice",
+        "price": 159,
+        "quantity": 1,
+        "image": null
+      }
+    ],
+    "subtotal": 378,
+    "discount": 0,
+    "deliveryFee": 0,
+    "platformFee": 10,
+    "tip": 0,
+    "taxesAndCharges": 19,
+    "totalAmount": 407,
+    "currency": "INR",
+    "deliveryAddress": "HSR Layout, Bengaluru",
+    "paymentMethod": "cod",
+    "paymentStatus": "pending",
+    "status": "confirmed",
+    "razorpayOrderId": null,
+    "razorpayPaymentId": null,
+    "razorpaySignature": null,
+    "estimatedDeliveryMins": 28,
+    "driver": {
+      "name": "Ramesh Kumar",
+      "phone": "+91 98765 12345",
+      "vehicle": "Ather 450X (Electric)"
+    },
+    "createdAt": "2026-10-26T09:30:23.550Z",
+    "updatedAt": "2026-10-26T09:30:23.550Z",
+    "paidAt": null
+  },
+  {
+    "orderId": "OXRO-115438",
+    "customerId": "guest",
+    "customerName": "Valued Customer",
+    "customerEmail": "customer@example.com",
+    "customerPhone": "+91 98765 43210",
+    "items": [
+      {
+        "id": "dish-1",
+        "name": "Burger",
+        "price": 150,
+        "quantity": 1,
+        "image": null
+      }
+    ],
+    "subtotal": 150,
+    "discount": 0,
+    "deliveryFee": 35,
+    "platformFee": 10,
+    "tip": 0,
+    "taxesAndCharges": 8,
+    "totalAmount": 203,
+    "currency": "INR",
+    "deliveryAddress": "Koramangala, Bengaluru",
+    "paymentMethod": "cod",
+    "paymentStatus": "pending",
+    "status": "confirmed",
+    "razorpayOrderId": null,
+    "razorpayPaymentId": null,
+    "razorpaySignature": null,
+    "estimatedDeliveryMins": 28,
+    "driver": {
+      "name": "Ramesh Kumar",
+      "phone": "+91 98765 12345",
+      "vehicle": "Ather 450X (Electric)"
+    },
+    "createdAt": "2026-10-26T08:39:09.349Z",
+    "updatedAt": "2026-10-26T08:39:09.349Z",
+    "paidAt": null
+  },
+  {
+    "orderId": "OXRO-928477",
+    "customerId": "guest",
+    "customerName": "Valued Customer",
+    "customerEmail": "customer@example.com",
+    "customerPhone": "+91 98765 43210",
+    "items": [
+      {
+        "id": "dish-1",
+        "name": "Paneer Butter Masala",
+        "price": 280,
+        "quantity": 2,
+        "image": null
+      },
+      {
+        "id": "dish-2",
+        "name": "Garlic Naan",
+        "price": 60,
+        "quantity": 2,
+        "image": null
+      }
+    ],
+    "subtotal": 680,
+    "discount": 150,
+    "deliveryFee": 0,
+    "platformFee": 10,
+    "tip": 20,
+    "taxesAndCharges": 34,
+    "totalAmount": 594,
+    "currency": "INR",
+    "deliveryAddress": "Flat 101, Palm Meadows, Whitefield, Bengaluru",
+    "paymentMethod": "online_razorpay",
+    "paymentStatus": "paid",
+    "status": "confirmed",
+    "razorpayOrderId": "order_5570f5ee7c47e7a9",
+    "razorpayPaymentId": "pay_test_1793003949312",
+    "razorpaySignature": "bbca6682d6db3b0b77f0f2734707b38da5762e933fcab024ed75b339cf07e091",
+    "estimatedDeliveryMins": 28,
+    "driver": {
+      "name": "Ramesh Kumar",
+      "phone": "+91 98765 12345",
+      "vehicle": "Ather 450X (Electric)"
+    },
+    "createdAt": "2026-10-26T08:39:09.278Z",
+    "updatedAt": "2026-10-26T08:39:09.316Z",
+    "paidAt": "2026-10-26T08:39:09.316Z",
+    "paymentFailureReason": "Cryptographic signature verification failed"
+  },
+  {
+    "orderId": "OXRO-754154",
+    "customerId": "guest",
+    "customerName": "Valued Customer",
+    "customerEmail": "customer@example.com",
+    "customerPhone": "+91 98765 43210",
+    "items": [
+      {
+        "id": "dish-1",
+        "name": "Burger",
+        "price": 150,
+        "quantity": 1,
+        "image": null
+      }
+    ],
+    "subtotal": 150,
+    "discount": 0,
+    "deliveryFee": 35,
+    "platformFee": 10,
+    "tip": 0,
+    "taxesAndCharges": 8,
+    "totalAmount": 203,
+    "currency": "INR",
+    "deliveryAddress": "Koramangala, Bengaluru",
+    "paymentMethod": "cod",
+    "paymentStatus": "pending",
+    "status": "confirmed",
+    "razorpayOrderId": null,
+    "razorpayPaymentId": null,
+    "razorpaySignature": null,
+    "estimatedDeliveryMins": 28,
+    "driver": {
+      "name": "Ramesh Kumar",
+      "phone": "+91 98765 12345",
+      "vehicle": "Ather 450X (Electric)"
+    },
+    "createdAt": "2026-10-26T08:38:09.149Z",
+    "updatedAt": "2026-10-26T08:38:09.149Z",
+    "paidAt": null
+  },
+  {
+    "orderId": "OXRO-147322",
+    "customerId": "guest",
+    "customerName": "Valued Customer",
+    "customerEmail": "customer@example.com",
+    "customerPhone": "+91 98765 43210",
+    "items": [
+      {
+        "id": "dish-1",
+        "name": "Paneer Butter Masala",
+        "price": 280,
+        "quantity": 2,
+        "image": null
+      },
+      {
+        "id": "dish-2",
+        "name": "Garlic Naan",
+        "price": 60,
+        "quantity": 2,
+        "image": null
+      }
+    ],
+    "subtotal": 680,
+    "discount": 150,
+    "deliveryFee": 0,
+    "platformFee": 10,
+    "tip": 20,
+    "taxesAndCharges": 34,
+    "totalAmount": 594,
+    "currency": "INR",
+    "deliveryAddress": "Flat 101, Palm Meadows, Whitefield, Bengaluru",
+    "paymentMethod": "online_razorpay",
+    "paymentStatus": "paid",
+    "status": "confirmed",
+    "razorpayOrderId": "order_b8ea0f8e40ab774c",
+    "razorpayPaymentId": "pay_test_1793003889124",
+    "razorpaySignature": "93ba2f93dfd73283adef6835a005d306757bcf42d2b4142ae1ada1ee10592e35",
+    "estimatedDeliveryMins": 28,
+    "driver": {
+      "name": "Ramesh Kumar",
+      "phone": "+91 98765 12345",
+      "vehicle": "Ather 450X (Electric)"
+    },
+    "createdAt": "2026-10-26T08:38:09.105Z",
+    "updatedAt": "2026-10-26T08:38:09.127Z",
+    "paidAt": "2026-10-26T08:38:09.127Z",
+    "paymentFailureReason": "Cryptographic signature verification failed"
+  },
+  {
+    "orderId": "OXRO-114871",
+    "customerId": "guest",
+    "customerName": "Valued Customer",
+    "customerEmail": "customer@example.com",
+    "customerPhone": "+91 98765 43210",
+    "items": [
+      {
+        "id": "dish-1",
+        "name": "Burger",
+        "price": 150,
+        "quantity": 1,
+        "image": null
+      }
+    ],
+    "subtotal": 150,
+    "discount": 0,
+    "deliveryFee": 35,
+    "platformFee": 10,
+    "tip": 0,
+    "taxesAndCharges": 8,
+    "totalAmount": 203,
+    "currency": "INR",
+    "deliveryAddress": "Koramangala, Bengaluru",
+    "paymentMethod": "cod",
+    "paymentStatus": "pending",
+    "status": "confirmed",
+    "razorpayOrderId": null,
+    "razorpayPaymentId": null,
+    "razorpaySignature": null,
+    "estimatedDeliveryMins": 28,
+    "driver": {
+      "name": "Ramesh Kumar",
+      "phone": "+91 98765 12345",
+      "vehicle": "Ather 450X (Electric)"
+    },
+    "createdAt": "2026-10-26T08:35:13.466Z",
+    "updatedAt": "2026-10-26T08:35:13.466Z",
+    "paidAt": null
+  },
+  {
+    "orderId": "OXRO-389504",
+    "customerId": "guest",
+    "customerName": "Valued Customer",
+    "customerEmail": "customer@example.com",
+    "customerPhone": "+91 98765 43210",
+    "items": [
+      {
+        "id": "dish-1",
+        "name": "Paneer Butter Masala",
+        "price": 280,
+        "quantity": 2,
+        "image": null
+      },
+      {
+        "id": "dish-2",
+        "name": "Garlic Naan",
+        "price": 60,
+        "quantity": 2,
+        "image": null
+      }
+    ],
+    "subtotal": 680,
+    "discount": 150,
+    "deliveryFee": 0,
+    "platformFee": 10,
+    "tip": 20,
+    "taxesAndCharges": 34,
+    "totalAmount": 594,
+    "currency": "INR",
+    "deliveryAddress": "Flat 101, Palm Meadows, Whitefield, Bengaluru",
+    "paymentMethod": "online_razorpay",
+    "paymentStatus": "paid",
+    "status": "confirmed",
+    "razorpayOrderId": "order_d6619dbda6604b3a",
+    "razorpayPaymentId": "pay_test_1793003713442",
+    "razorpaySignature": "78ad1184ad1d1f955b0ba63822dbfdb9e53e87b791f29e4ba89589edaf9b5b9d",
+    "estimatedDeliveryMins": 28,
+    "driver": {
+      "name": "Ramesh Kumar",
+      "phone": "+91 98765 12345",
+      "vehicle": "Ather 450X (Electric)"
+    },
+    "createdAt": "2026-10-26T08:35:13.420Z",
+    "updatedAt": "2026-10-26T08:35:13.445Z",
+    "paidAt": "2026-10-26T08:35:13.445Z",
+    "paymentFailureReason": "Cryptographic signature verification failed"
+  },
+  {
+    "orderId": "OXRO-214400",
+    "customerId": "guest",
+    "customerName": "Valued Customer",
+    "customerEmail": "customer@example.com",
+    "customerPhone": "+91 98765 43210",
+    "items": [
+      {
+        "id": "dish-1",
+        "name": "Burger",
+        "price": 150,
+        "quantity": 1,
+        "image": null
+      }
+    ],
+    "subtotal": 150,
+    "discount": 0,
+    "deliveryFee": 35,
+    "platformFee": 10,
+    "tip": 0,
+    "taxesAndCharges": 8,
+    "totalAmount": 203,
+    "currency": "INR",
+    "deliveryAddress": "Koramangala, Bengaluru",
+    "paymentMethod": "cod",
+    "paymentStatus": "pending",
+    "status": "confirmed",
+    "razorpayOrderId": null,
+    "razorpayPaymentId": null,
+    "razorpaySignature": null,
+    "estimatedDeliveryMins": 28,
+    "driver": {
+      "name": "Ramesh Kumar",
+      "phone": "+91 98765 12345",
+      "vehicle": "Ather 450X (Electric)"
+    },
+    "createdAt": "2026-10-26T06:00:30.716Z",
+    "updatedAt": "2026-10-26T06:00:30.716Z",
+    "paidAt": null
+  },
+  {
+    "orderId": "OXRO-587397",
+    "customerId": "guest",
+    "customerName": "Valued Customer",
+    "customerEmail": "customer@example.com",
+    "customerPhone": "+91 98765 43210",
+    "items": [
+      {
+        "id": "dish-1",
+        "name": "Paneer Butter Masala",
+        "price": 280,
+        "quantity": 2,
+        "image": null
+      },
+      {
+        "id": "dish-2",
+        "name": "Garlic Naan",
+        "price": 60,
+        "quantity": 2,
+        "image": null
+      }
+    ],
+    "subtotal": 680,
+    "discount": 150,
+    "deliveryFee": 0,
+    "platformFee": 10,
+    "tip": 20,
+    "taxesAndCharges": 34,
+    "totalAmount": 594,
+    "currency": "INR",
+    "deliveryAddress": "Flat 101, Palm Meadows, Whitefield, Bengaluru",
+    "paymentMethod": "online_razorpay",
+    "paymentStatus": "paid",
+    "status": "confirmed",
+    "razorpayOrderId": "order_7e7570a9e7b9f77b",
+    "razorpayPaymentId": "pay_test_1792994430682",
+    "razorpaySignature": "dcf0a153642bbbd00f9c768438c8dd5616f5fffaaac3650d513217e33ba2f5a7",
+    "estimatedDeliveryMins": 28,
+    "driver": {
+      "name": "Ramesh Kumar",
+      "phone": "+91 98765 12345",
+      "vehicle": "Ather 450X (Electric)"
+    },
+    "createdAt": "2026-10-26T06:00:30.614Z",
+    "updatedAt": "2026-10-26T06:00:30.685Z",
+    "paidAt": "2026-10-26T06:00:30.685Z",
+    "paymentFailureReason": "Cryptographic signature verification failed"
+  },
+  {
+    "orderId": "OXRO-418335",
+    "customerId": "guest",
+    "customerName": "Valued Customer",
+    "customerEmail": "customer@example.com",
+    "customerPhone": "+91 98765 43210",
+    "items": [
+      {
+        "id": "dish-1",
+        "name": "Burger",
+        "price": 150,
+        "quantity": 1,
+        "image": null
+      }
+    ],
+    "subtotal": 150,
+    "discount": 0,
+    "deliveryFee": 35,
+    "platformFee": 10,
+    "tip": 0,
+    "taxesAndCharges": 8,
+    "totalAmount": 203,
+    "currency": "INR",
+    "deliveryAddress": "Koramangala, Bengaluru",
+    "paymentMethod": "cod",
+    "paymentStatus": "pending",
+    "status": "confirmed",
+    "razorpayOrderId": null,
+    "razorpayPaymentId": null,
+    "razorpaySignature": null,
+    "estimatedDeliveryMins": 28,
+    "driver": {
+      "name": "Ramesh Kumar",
+      "phone": "+91 98765 12345",
+      "vehicle": "Ather 450X (Electric)"
+    },
+    "createdAt": "2026-10-26T05:31:35.968Z",
+    "updatedAt": "2026-10-26T05:31:35.968Z",
+    "paidAt": null
+  },
+  {
+    "orderId": "OXRO-232489",
+    "customerId": "guest",
+    "customerName": "Valued Customer",
+    "customerEmail": "customer@example.com",
+    "customerPhone": "+91 98765 43210",
+    "items": [
+      {
+        "id": "dish-1",
+        "name": "Paneer Butter Masala",
+        "price": 280,
+        "quantity": 2,
+        "image": null
+      },
+      {
+        "id": "dish-2",
+        "name": "Garlic Naan",
+        "price": 60,
+        "quantity": 2,
+        "image": null
+      }
+    ],
+    "subtotal": 680,
+    "discount": 150,
+    "deliveryFee": 0,
+    "platformFee": 10,
+    "tip": 20,
+    "taxesAndCharges": 34,
+    "totalAmount": 594,
+    "currency": "INR",
+    "deliveryAddress": "Flat 101, Palm Meadows, Whitefield, Bengaluru",
+    "paymentMethod": "online_razorpay",
+    "paymentStatus": "paid",
+    "status": "confirmed",
+    "razorpayOrderId": "order_bba1273bda1514ba",
+    "razorpayPaymentId": "pay_test_1792992695934",
+    "razorpaySignature": "00fc1a7170253c99cc4dfd1dfa041cf0e93c3d910c71d8da753950cc46160bfd",
+    "estimatedDeliveryMins": 28,
+    "driver": {
+      "name": "Ramesh Kumar",
+      "phone": "+91 98765 12345",
+      "vehicle": "Ather 450X (Electric)"
+    },
+    "createdAt": "2026-10-26T05:31:35.899Z",
+    "updatedAt": "2026-10-26T05:31:35.938Z",
+    "paidAt": "2026-10-26T05:31:35.938Z",
+    "paymentFailureReason": "Cryptographic signature verification failed"
+  }
+]
