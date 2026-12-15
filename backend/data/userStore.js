@@ -2,6 +2,15 @@ import bcrypt from 'bcryptjs';
 import { initializeDocument, writeDocument } from './supabaseStore.js';
 import { syncCustomerRecord } from './customerSync.js';
 
+export function normalizePhoneNumber(phone) {
+  return String(phone || '').trim();
+}
+
+export function isValidPhoneNumber(phone) {
+  const digits = String(phone || '').replace(/\D/g, '');
+  return digits.length >= 10 && digits.length <= 15;
+}
+
 const DEFAULT_DEMO_USER = {
   id: 'user-demo-001',
   name: 'Priya Sharma',
@@ -114,6 +123,42 @@ export const userStore = {
       emailVerifiedAt: newUser.createdAt
     });
     return newUser;
+  },
+
+  async updateProfile(userId, { name, phone } = {}) {
+    const user = await this.findById(userId);
+    if (!user) {
+      const error = new Error('User account not found.');
+      error.statusCode = 404;
+      throw error;
+    }
+
+    if (phone !== undefined) {
+      const cleanPhone = normalizePhoneNumber(phone);
+      if (!isValidPhoneNumber(cleanPhone)) {
+        const error = new Error('Please enter a valid mobile number (at least 10 digits).');
+        error.statusCode = 400;
+        throw error;
+      }
+      user.phone = cleanPhone;
+    }
+
+    if (typeof name === 'string' && name.trim().length >= 2) {
+      user.name = name.trim();
+    }
+
+    user.updatedAt = new Date().toISOString();
+    await saveUsers();
+    await syncCustomerRecord({
+      email: user.email,
+      name: user.name,
+      phone: user.phone,
+      avatar: user.avatar,
+      emailVerifiedAt: user.createdAt
+    });
+
+    const { passwordHash: _hash, ...safeUser } = user;
+    return safeUser;
   },
 
   async verifyPassword(user, password) {

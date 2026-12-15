@@ -1,6 +1,6 @@
 import express from 'express';
 import jwt from 'jsonwebtoken';
-import { userStore } from '../data/userStore.js';
+import { userStore, isValidPhoneNumber, normalizePhoneNumber } from '../data/userStore.js';
 import { syncCustomerRecord } from '../data/customerSync.js';
 import {
   isValidEmail,
@@ -479,6 +479,62 @@ router.get('/me', async (req, res) => {
     });
   }
 });
+
+/**
+ * 6b. PUT / PATCH /api/auth/profile
+ * Save or update user's profile mobile number (required for placing orders)
+ */
+async function handleProfileUpdate(req, res) {
+  try {
+    const authHeader = req.headers.authorization;
+    if (!authHeader || !authHeader.startsWith('Bearer ')) {
+      return res.status(401).json({
+        success: false,
+        message: 'Please sign in to update your profile.'
+      });
+    }
+
+    const token = authHeader.split(' ')[1];
+    let decoded;
+    try {
+      decoded = jwt.verify(token, JWT_SECRET);
+    } catch {
+      return res.status(401).json({
+        success: false,
+        message: 'Invalid or expired session token.'
+      });
+    }
+
+    const { name, phone } = req.body || {};
+    const cleanPhone = normalizePhoneNumber(phone);
+    if (!isValidPhoneNumber(cleanPhone)) {
+      return res.status(400).json({
+        success: false,
+        message: 'Please enter a valid mobile number (at least 10 digits).'
+      });
+    }
+
+    const updatedUser = await userStore.updateProfile(decoded.id, {
+      ...(name !== undefined ? { name } : {}),
+      phone: cleanPhone
+    });
+
+    return res.status(200).json({
+      success: true,
+      message: 'Mobile number saved to your profile.',
+      user: updatedUser
+    });
+  } catch (error) {
+    console.error('Error in /api/auth/profile:', error.message);
+    return res.status(error.statusCode || 500).json({
+      success: false,
+      message: error.statusCode ? error.message : 'Failed to update profile.'
+    });
+  }
+}
+
+router.put('/profile', handleProfileUpdate);
+router.patch('/profile', handleProfileUpdate);
 
 /**
  * 7. POST /api/auth/google

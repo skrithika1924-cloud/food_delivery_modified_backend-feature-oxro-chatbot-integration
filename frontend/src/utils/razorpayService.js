@@ -5,6 +5,12 @@
  */
 
 import { getStoredToken, getStoredUser } from './authService.js';
+import {
+  calculateDeliveryFeeFromDistance,
+  calculateOrderFees,
+  resolveDistanceKm
+} from './pricing.js';
+import { RESTAURANTS } from '../data/mockData.js';
 
 const API_BASE_URL = (typeof import.meta !== 'undefined' && import.meta?.env?.VITE_API_URL) ||
   (typeof import.meta !== 'undefined' && import.meta?.env?.VITE_API_BASE_URL) ||
@@ -132,15 +138,32 @@ export async function createPaymentOrder(orderPayload) {
       };
     });
 
-    const deliveryFee = 0;
-    const smallCartFee = subtotal === 0 || subtotal >= 99 ? 0 : (subtotal < 50 ? 20 : (subtotal <= 69 ? 15 : 10));
-    const platformFee = subtotal > 0 ? 14.39 : 0;
+    const distanceKm = resolveDistanceKm({
+      items: sanitizedItems,
+      restaurantId: orderPayload.restaurantId,
+      restaurantName: orderPayload.restaurantName,
+      deliveryLat: orderPayload.deliveryLat,
+      deliveryLng: orderPayload.deliveryLng,
+      distanceKm: orderPayload.distanceKm,
+      restaurants: RESTAURANTS
+    });
+    const rawDeliveryFee = calculateDeliveryFeeFromDistance(distanceKm);
+    const baseSmallCartFee = subtotal === 0 || subtotal >= 99 ? 0 : (subtotal < 50 ? 20 : (subtotal <= 69 ? 15 : 10));
+    const {
+      deliveryFee,
+      smallCartFee,
+      platformFee,
+      taxesAndCharges
+    } = calculateOrderFees({
+      subtotal,
+      deliveryFee: rawDeliveryFee,
+      smallCartFee: baseSmallCartFee
+    });
     const cleanTip = Math.max(0, Math.floor(Number(orderPayload.tip) || 0));
     const cleanDonation = Math.max(0, Math.floor(Number(orderPayload.donation) || 0));
     const discount = Math.max(0, Number(orderPayload.appliedDiscount) || 0);
-    const taxesAndCharges = 0;
     const totalAmount = Number(
-      Math.max(0, subtotal - discount + deliveryFee + platformFee + smallCartFee + cleanTip + cleanDonation).toFixed(2)
+      Math.max(0, subtotal - discount + deliveryFee + platformFee + smallCartFee + taxesAndCharges + cleanTip + cleanDonation).toFixed(2)
     );
     const cleanWalletUsed = Math.max(0, Number(orderPayload.walletAmountUsed) || 0);
     const remainingToPay = Number(Math.max(0, totalAmount - cleanWalletUsed).toFixed(2));

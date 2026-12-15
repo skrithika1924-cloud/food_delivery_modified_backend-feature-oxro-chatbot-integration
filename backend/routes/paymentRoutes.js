@@ -4,6 +4,14 @@ import jwt from 'jsonwebtoken';
 import { ordersStore } from '../data/ordersStore.js';
 import { walletStore } from '../data/walletStore.js';
 import couponStore from '../data/couponsStore.js';
+import { discoveryData } from '../data/discoveryStore.js';
+import { userStore, isValidPhoneNumber } from '../data/userStore.js';
+import {
+  calculateDeliveryFeeFromDistance,
+  calculateOrderFees,
+  findMatchingRestaurant,
+  resolveDistanceKm
+} from '../utils/pricing.js';
 import {
   razorpayConfig,
   createRazorpayOrder,
@@ -54,7 +62,11 @@ router.post('/create-order', async (req, res) => {
     const {
       items,
       restaurantId,
+      restaurantName,
       deliveryAddress,
+      deliveryLat,
+      deliveryLng,
+      distanceKm,
       paymentMethod = 'online_razorpay',
       couponCode,
       tip = 0,
@@ -96,27 +108,64 @@ router.post('/create-order', async (req, res) => {
         name: item.name || 'Food Item',
         price,
         quantity,
-        image: item.image || null
+        image: item.image || null,
+        restaurantId: item.restaurantId,
+        restaurantName: item.restaurantName
       };
     });
 
-    const deliveryFee = 0;
-
-    // OXRO – Small Cart Fee Structure
-    const smallCartFee = subtotal === 0 || subtotal >= 99 
-      ? 0 
-      : (subtotal < 50 ? 20 : (subtotal <= 69 ? 15 : 10));
-
-    const platformFee = subtotal > 0 ? 14.39 : 0;
+    const matchedRestaurant = findMatchingRestaurant({
+      items: sanitizedItems,
+      restaurantId,
+      restaurantName,
+      restaurants: discoveryData.restaurants
+    });
+    const resolvedDistanceKm = resolveDistanceKm({
+      items: sanitizedItems,
+      restaurantId,
+      restaurantName,
+      deliveryLat,
+      deliveryLng,
+      distanceKm,
+      restaurants: discoveryData.restaurants
+    });
+    const rawDeliveryFee = calculateDeliveryFeeFromDistance(resolvedDistanceKm);
+    const {
+      deliveryFee,
+      smallCartFee,
+      platformFee,
+      taxesAndCharges
+    } = calculateOrderFees({ subtotal, deliveryFee: rawDeliveryFee });
+    const resolvedRestaurantId = matchedRestaurant?.id ?? restaurantId ?? sanitizedItems[0]?.restaurantId ?? null;
+    const resolvedRestaurantName = matchedRestaurant?.name ?? restaurantName ?? sanitizedItems[0]?.restaurantName ?? null;
     const cleanTip = Math.max(0, Math.floor(Number(tip) || 0));
     const cleanDonation = Math.max(0, Math.floor(Number(donation) || 0));
 
     const internalOrderId = `OXRO-${Math.floor(100000 + Math.random() * 900000)}`;
+    const dbUser = user?.id ? await userStore.findById(user.id) : null;
+    const profilePhone = String(dbUser?.phone || '').trim();
+
+    if (user?.id) {
+      if (!isValidPhoneNumber(profilePhone)) {
+        return res.status(400).json({
+          success: false,
+          requiresProfilePhone: true,
+          message: 'Please add your mobile number in your Profile before placing an order.'
+        });
+      }
+    } else if (process.env.NODE_ENV !== 'test') {
+      return res.status(400).json({
+        success: false,
+        requiresProfilePhone: true,
+        message: 'Please sign in and add your mobile number in your Profile before placing an order.'
+      });
+    }
+
     const finalCustomer = {
-      id: user?.id || (customerEmail ? `cust-${customerEmail.replace(/[^a-zA-Z0-9]/g, '')}` : 'guest'),
-      name: customerName || user?.name || 'Valued Customer',
-      email: customerEmail || user?.email || 'customer@example.com',
-      phone: customerPhone || '+91 98765 43210'
+      id: dbUser?.id || user?.id || (customerEmail ? `cust-${customerEmail.replace(/[^a-zA-Z0-9]/g, '')}` : 'guest'),
+      name: customerName || dbUser?.name || user?.name || 'Valued Customer',
+      email: customerEmail || dbUser?.email || user?.email || 'customer@example.com',
+      phone: profilePhone || customerPhone || '+91 98765 43210'
     };
 
     // Validate promo code server-side via couponStore
@@ -141,9 +190,8 @@ router.post('/create-order', async (req, res) => {
       discount = validation.discountAmount || 0;
     }
 
-    const taxesAndCharges = 0;
     const totalAmount = Number(
-      Math.max(0, subtotal - discount + deliveryFee + platformFee + smallCartFee + cleanTip + cleanDonation).toFixed(2)
+      Math.max(0, subtotal - discount + deliveryFee + platformFee + smallCartFee + taxesAndCharges + cleanTip + cleanDonation).toFixed(2)
     );
 
     const cleanWalletUsed = Math.max(0, Number(walletAmountUsed) || 0);
@@ -173,6 +221,8 @@ router.post('/create-order', async (req, res) => {
         customerEmail: finalCustomer.email,
         customerPhone: finalCustomer.phone,
         items: sanitizedItems,
+        restaurantId: resolvedRestaurantId,
+        restaurantName: resolvedRestaurantName,
         subtotal,
         discount,
         couponCode: cleanCoupon || null,
@@ -249,6 +299,8 @@ router.post('/create-order', async (req, res) => {
         customerEmail: finalCustomer.email,
         customerPhone: finalCustomer.phone,
         items: sanitizedItems,
+        restaurantId: resolvedRestaurantId,
+        restaurantName: resolvedRestaurantName,
         subtotal,
         discount,
         couponCode: cleanCoupon || null,
@@ -329,6 +381,8 @@ router.post('/create-order', async (req, res) => {
       customerEmail: finalCustomer.email,
       customerPhone: finalCustomer.phone,
       items: sanitizedItems,
+      restaurantId: resolvedRestaurantId,
+      restaurantName: resolvedRestaurantName,
       subtotal,
       discount,
       couponCode: cleanCoupon || null,

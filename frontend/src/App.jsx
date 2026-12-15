@@ -717,6 +717,8 @@ export function App() {
         onCheckoutSuccess={handleCheckoutSuccess}
         onProceedToCheckout={handleProceedToCheckout}
         selectedLocation={selectedLocation}
+        locationDetails={locationDetails}
+        restaurants={restaurants}
         onOpenLocationModal={() => {
           setIsCartOpen(false);
           setIsLocationModalOpen(true);
@@ -749,6 +751,13 @@ export function App() {
         onClose={() => setIsCheckoutModalOpen(false)}
         cartItems={checkoutData?.items || cartItems}
         deliveryAddress={checkoutData?.deliveryAddress || selectedLocation}
+        locationDetails={locationDetails}
+        restaurants={restaurants}
+        user={user}
+        onOpenProfile={() => {
+          setIsCheckoutModalOpen(false);
+          handleOpenAuthModal("login");
+        }}
         onOpenLocationModal={() => {
           setIsCheckoutModalOpen(false);
           setIsLocationModalOpen(true);
@@ -795,6 +804,10 @@ export function App() {
         onLogin={(userData) => {
           setUser(userData);
           showToast(`Welcome back, ${userData.name}!`);
+        }}
+        onUserUpdate={(updatedUser) => {
+          setUser(updatedUser);
+          showToast("Mobile number saved to your profile!");
         }}
         onLogout={() => {
           clearAuthSession();

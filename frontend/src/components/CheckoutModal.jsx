@@ -5,6 +5,7 @@ import {
   CreditCard,
   Banknote,
   MapPin,
+  Phone,
   CheckCircle2,
   AlertCircle,
   RotateCcw,
@@ -26,6 +27,13 @@ import {
   simulateOrderPayment
 } from '../utils/razorpayService.js';
 import { calculateSmallCartFee } from '../utils/cartFeeService.js';
+import {
+  calculateDeliveryFeeFromDistance,
+  calculateOrderFees,
+  findMatchingRestaurant,
+  resolveDistanceKm
+} from '../utils/pricing.js';
+import { RESTAURANTS } from '../data/mockData.js';
 import { getStoredUser } from '../utils/authService.js';
 import { getWalletBalance, payWithWallet } from '../utils/walletService.js';
 import { couponService } from '../utils/couponService.js';
@@ -36,6 +44,10 @@ export const CheckoutModal = ({
   onClose,
   cartItems = [],
   deliveryAddress,
+  locationDetails = null,
+  restaurants = [],
+  user = null,
+  onOpenProfile,
   onOpenLocationModal,
   couponCode = '',
   appliedDiscount = 0,
@@ -52,11 +64,13 @@ export const CheckoutModal = ({
   const [isEditingAddress, setIsEditingAddress] = useState(true);
   const [addressError, setAddressError] = useState('');
 
-  // Customer contact info (can be edited if not logged in)
-  const storedUser = getStoredUser();
+  // Customer contact info (synced from logged-in profile)
+  const storedUser = user || getStoredUser();
   const [customerName, setCustomerName] = useState(storedUser?.name || '');
   const [customerEmail, setCustomerEmail] = useState(storedUser?.email || '');
   const [customerPhone, setCustomerPhone] = useState(storedUser?.phone || '');
+  const activeProfilePhone = String(user?.phone || storedUser?.phone || customerPhone || '').trim();
+  const hasProfileMobile = Boolean(user || storedUser) && activeProfilePhone.replace(/\D/g, '').length >= 10;
 
   // UI state machine: 'idle' | 'initiating' | 'processing_verification' | 'success' | 'failed' | 'cancelled'
   const [paymentState, setPaymentState] = useState('idle');
@@ -119,12 +133,17 @@ export const CheckoutModal = ({
 
   // Sync stored user if changed
   useEffect(() => {
-    if (storedUser) {
-      if (!customerName) setCustomerName(storedUser.name || '');
-      if (!customerEmail) setCustomerEmail(storedUser.email || '');
-      if (!customerPhone) setCustomerPhone(storedUser.phone || '');
+    const activeUser = user || getStoredUser();
+    if (activeUser) {
+      setCustomerName(activeUser.name || '');
+      setCustomerEmail(activeUser.email || '');
+      setCustomerPhone(activeUser.phone || '');
+    } else {
+      setCustomerName('');
+      setCustomerEmail('');
+      setCustomerPhone('');
     }
-  }, [isOpen]);
+  }, [isOpen, user]);
 
   // Load public Razorpay config
   useEffect(() => {
@@ -148,12 +167,28 @@ export const CheckoutModal = ({
 
   // Calculation mirroring server-side logic
   const itemTotal = cartItems.reduce((acc, item) => acc + item.price * item.quantity, 0);
-  const deliveryFee = 0;
-  const smallCartFee = calculateSmallCartFee(itemTotal);
-  const platformFee = itemTotal > 0 ? 14.39 : 0;
-  const taxesAndCharges = 0;
+  const restaurantPool = Array.isArray(restaurants) && restaurants.length > 0 ? restaurants : RESTAURANTS;
+  const deliveryLat = locationDetails?.lat ?? 12.9784;
+  const deliveryLng = locationDetails?.lng ?? 77.6408;
+  const matchedRestaurant = findMatchingRestaurant({
+    items: cartItems,
+    restaurants: restaurantPool
+  });
+  const distanceKm = resolveDistanceKm({
+    items: cartItems,
+    deliveryLat,
+    deliveryLng,
+    restaurants: restaurantPool
+  });
+  const rawDeliveryFee = calculateDeliveryFeeFromDistance(distanceKm);
+  const baseSmallCartFee = calculateSmallCartFee(itemTotal);
+  const { deliveryFee, smallCartFee, platformFee, taxesAndCharges } = calculateOrderFees({
+    subtotal: itemTotal,
+    deliveryFee: rawDeliveryFee,
+    smallCartFee: baseSmallCartFee
+  });
   const grandTotal = Number(
-    Math.max(0, itemTotal - checkoutDiscount + deliveryFee + platformFee + smallCartFee + currentTip + donation).toFixed(2)
+    Math.max(0, itemTotal - checkoutDiscount + deliveryFee + platformFee + smallCartFee + taxesAndCharges + currentTip + donation).toFixed(2)
   );
 
   const handleApplyCouponInCheckout = async (codeToApply) => {
@@ -292,6 +327,12 @@ export const CheckoutModal = ({
 
     if (!validateDeliveryAddress()) return;
 
+    if (!hasProfileMobile) {
+      setPaymentState('failed');
+      setErrorMessage('Please add your mobile number in your Profile before placing an order.');
+      return;
+    }
+
     setPaymentState('initiating');
     setErrorMessage('');
 
@@ -310,8 +351,11 @@ export const CheckoutModal = ({
           restaurantId: item.restaurantId,
           restaurantName: item.restaurantName
         })),
-        restaurantId: cartItems[0]?.restaurantId,
+        restaurantId: matchedRestaurant?.id ?? cartItems[0]?.restaurantId,
+        restaurantName: matchedRestaurant?.name ?? cartItems[0]?.restaurantName,
         deliveryAddress: addressInput.trim(),
+        deliveryLat,
+        deliveryLng,
         couponCode: checkoutCouponCode || undefined,
         tip: Number(currentTip) || 0,
         donation: Number(donation) || 0,
@@ -319,7 +363,7 @@ export const CheckoutModal = ({
         walletAmountUsed: effectiveWalletUsed,
         customerName: customerName.trim() || undefined,
         customerEmail: customerEmail.trim() || undefined,
-        customerPhone: customerPhone.trim() || undefined,
+        customerPhone: activeProfilePhone || undefined,
         codPreference: chosenPaymentMethod === 'cod' ? codOption : undefined,
         codCashTendered: chosenPaymentMethod === 'cod'
           ? (codOption === 'extra_cash' ? (Number(codCashTendered) || remainingToPay) : remainingToPay)
@@ -707,6 +751,54 @@ export const CheckoutModal = ({
                   <p className="text-xs font-semibold text-red-600" role="alert">
                     {addressError}
                   </p>
+                )}
+              </div>
+
+              {/* 2. Profile Mobile Number Check (Required to Place Order) */}
+              <div
+                className={`rounded-2xl p-3.5 sm:p-4 border flex items-center justify-between gap-3 ${
+                  hasProfileMobile
+                    ? 'bg-emerald-50/70 border-emerald-200'
+                    : 'bg-amber-50 border-amber-300'
+                }`}
+              >
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <div
+                    className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 ${
+                      hasProfileMobile
+                        ? 'bg-emerald-600 text-white'
+                        : 'bg-amber-500 text-white'
+                    }`}
+                  >
+                    <Phone className="w-4 h-4" />
+                  </div>
+                  <div className="min-w-0">
+                    <span className="text-[10px] font-extrabold uppercase tracking-wider text-gray-700 block">
+                      Profile Mobile Number
+                    </span>
+                    {hasProfileMobile ? (
+                      <p className="text-xs sm:text-sm font-bold text-gray-900 truncate">
+                        {activeProfilePhone}
+                      </p>
+                    ) : (
+                      <p className="text-xs font-bold text-amber-900">
+                        Add your mobile number in Profile to place this order
+                      </p>
+                    )}
+                  </div>
+                </div>
+                {onOpenProfile && (
+                  <button
+                    type="button"
+                    onClick={onOpenProfile}
+                    className={`px-3 py-1.5 rounded-xl text-xs font-bold transition active:scale-95 shrink-0 cursor-pointer ${
+                      hasProfileMobile
+                        ? 'bg-white text-emerald-700 border border-emerald-200 hover:bg-emerald-50'
+                        : 'bg-brand-orange text-white hover:bg-blue-950 shadow-xs'
+                    }`}
+                  >
+                    {hasProfileMobile ? 'Edit in Profile' : (user || storedUser) ? 'Add in Profile' : 'Sign In & Add Mobile'}
+                  </button>
                 )}
               </div>
 
@@ -1204,7 +1296,23 @@ export const CheckoutModal = ({
               />
 
               {/* Place Order & Pay CTA Button */}
-              {isFullyCoveredByWallet ? (
+              {!hasProfileMobile ? (
+                <button
+                  type="button"
+                  onClick={() => onOpenProfile && onOpenProfile()}
+                  className="w-full py-3 px-5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-black text-sm sm:text-base shadow-md flex items-center justify-between transition-all active:scale-[0.98] cursor-pointer"
+                >
+                  <div className="text-left">
+                    <span className="block text-[10px] sm:text-xs uppercase opacity-90 font-bold tracking-wide">
+                      Mobile Required
+                    </span>
+                    <span className="text-sm sm:text-base font-black leading-tight">
+                      {(user || storedUser) ? 'Add Mobile in Profile to Order' : 'Sign In & Add Mobile to Order'}
+                    </span>
+                  </div>
+                  <ArrowRight className="w-4 h-4 shrink-0" />
+                </button>
+              ) : isFullyCoveredByWallet ? (
                 <button
                   id="place-order-and-pay-btn"
                   onClick={handlePlaceOrder}

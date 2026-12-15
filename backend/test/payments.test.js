@@ -123,8 +123,8 @@ async function runTests() {
     assert(Boolean(resCreate.data.orderId), 'Internal orderId generated (e.g. OXRO-XXXXXX)');
     assert(Boolean(resCreate.data.razorpayOrderId), 'Razorpay order ID returned');
     assert(resCreate.data.amount > 0, 'Amount in paise is positive');
-    // Verify math: subtotal=680, discount=150, deliveryFee=0, platformFee=14.39, tip=20, tax=0 -> total=564.39 -> amount=56439 paise
-    assert(resCreate.data.amount === 56439, `Server correctly calculated 56439 paise (₹564.39), got ${resCreate.data.amount}`);
+    // Verify math: subtotal=680, discount=150, deliveryFee=0, platformFee=14.39, gst=2.59 (18% on platform fee), tip=20 -> total=566.98 -> amount=56698 paise
+    assert(resCreate.data.amount === 56698, `Server correctly calculated 56698 paise (₹566.98), got ${resCreate.data.amount}`);
 
     const internalOrderId = resCreate.data.orderId;
     const razorpayOrderId = resCreate.data.razorpayOrderId;
@@ -185,7 +185,64 @@ async function runTests() {
     const resStatus = await request(`/api/orders/${internalOrderId}/payment-status`);
     assert(resStatus.status === 200, 'GET /api/orders/:id/payment-status returns 200');
     assert(resStatus.data.paymentStatus === 'paid', 'Status endpoint returns paid status');
-    assert(resStatus.data.totalAmount === 564.39, 'Status endpoint returns the calculated order total');
+    assert(resStatus.data.totalAmount === 566.98, 'Status endpoint returns the calculated order total');
+
+    // 2.8b Distance-based delivery fee + 5% delivery GST + 18% platform GST
+    const resDistanceOrder = await request('/api/payments/create-order', {
+      method: 'POST',
+      body: JSON.stringify({
+        items: [{ id: 'dish-dist', name: 'Biryani', price: 200, quantity: 1, restaurantId: 1 }],
+        restaurantId: 1,
+        deliveryLat: 13.01,
+        deliveryLng: 77.6408, // ~3.5 km from restaurant #1 (12.9784, 77.6408) -> ₹33 delivery fee
+        deliveryAddress: 'Banaswadi, Bengaluru',
+        paymentMethod: 'cod'
+      })
+    });
+    assert(resDistanceOrder.status === 201, 'Distance-based order returns 201');
+    assert(resDistanceOrder.data.order.deliveryFee === 33, `Distance-based delivery fee is ₹33, got ₹${resDistanceOrder.data.order.deliveryFee}`);
+    assert(resDistanceOrder.data.order.taxesAndCharges === 4.24, `GST (18% platform ₹2.59 + 5% delivery ₹1.65) is ₹4.24, got ₹${resDistanceOrder.data.order.taxesAndCharges}`);
+    assert(resDistanceOrder.data.order.totalAmount === 251.63, `Total with delivery fee & GST is ₹251.63, got ₹${resDistanceOrder.data.order.totalAmount}`);
+
+    // 2.8c Authenticated user must have a mobile number in Profile before placing an order
+    const profileSignup = await request('/api/auth/signup', {
+      method: 'POST',
+      body: JSON.stringify({
+        name: 'Mobile Required User',
+        email: `mobile-req-${Date.now()}@example.com`
+      })
+    });
+    assert(profileSignup.status === 201 && Boolean(profileSignup.data.token), 'Test user created for profile mobile test');
+    const authToken = profileSignup.data.token;
+
+    const resBlockedOrder = await request('/api/payments/create-order', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${authToken}` },
+      body: JSON.stringify({
+        items: [{ id: 'dish-m1', name: 'Masala Dosa', price: 150, quantity: 1 }],
+        deliveryAddress: 'Indiranagar, Bengaluru',
+        paymentMethod: 'cod'
+      })
+    });
+    assert(resBlockedOrder.status === 400 && resBlockedOrder.data.requiresProfilePhone === true, 'Order blocked until mobile number is saved in Profile');
+
+    const resSavePhone = await request('/api/auth/profile', {
+      method: 'PUT',
+      headers: { Authorization: `Bearer ${authToken}` },
+      body: JSON.stringify({ phone: '9876543210' })
+    });
+    assert(resSavePhone.status === 200 && resSavePhone.data.user.phone === '9876543210', 'PUT /api/auth/profile saves mobile number');
+
+    const resAllowedOrder = await request('/api/payments/create-order', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${authToken}` },
+      body: JSON.stringify({
+        items: [{ id: 'dish-m1', name: 'Masala Dosa', price: 150, quantity: 1 }],
+        deliveryAddress: 'Indiranagar, Bengaluru',
+        paymentMethod: 'cod'
+      })
+    });
+    assert(resAllowedOrder.status === 201 && resAllowedOrder.data.order.customerPhone === '9876543210', 'Order succeeds using Profile mobile number');
 
     // 2.9 Cash on Delivery (COD) flow
     const resCod = await request('/api/payments/create-order', {

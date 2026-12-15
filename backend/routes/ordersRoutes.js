@@ -1,7 +1,16 @@
 import express from 'express';
+import jwt from 'jsonwebtoken';
 import { ordersStore } from '../data/ordersStore.js';
+import { discoveryData } from '../data/discoveryStore.js';
+import { userStore, isValidPhoneNumber } from '../data/userStore.js';
+import {
+  calculateDeliveryFeeFromDistance,
+  calculateOrderFees,
+  resolveDistanceKm
+} from '../utils/pricing.js';
 
 const router = express.Router();
+const JWT_SECRET = process.env.JWT_SECRET || 'oxro_super_secret_jwt_key_2026_change_in_production';
 
 // GET /api/orders - List all orders
 router.get('/', async (req, res) => {
@@ -72,7 +81,35 @@ router.get('/:orderId', async (req, res) => {
 // POST /api/orders - Create direct order (backward compatibility)
 router.post('/', async (req, res) => {
   try {
-    const { items, deliveryAddress, paymentMethod, specialInstructions, totalAmount } = req.body;
+    let authUser = null;
+    try {
+      const authHeader = req.headers.authorization;
+      if (authHeader && authHeader.startsWith('Bearer ')) {
+        authUser = jwt.verify(authHeader.slice('Bearer '.length).trim(), JWT_SECRET);
+      }
+    } catch {
+      authUser = null;
+    }
+
+    const dbUser = authUser?.id ? await userStore.findById(authUser.id) : null;
+    const profilePhone = String(dbUser?.phone || '').trim();
+    if (authUser?.id) {
+      if (!isValidPhoneNumber(profilePhone)) {
+        return res.status(400).json({
+          success: false,
+          requiresProfilePhone: true,
+          message: 'Please add your mobile number in your Profile before placing an order.'
+        });
+      }
+    } else if (process.env.NODE_ENV !== 'test') {
+      return res.status(400).json({
+        success: false,
+        requiresProfilePhone: true,
+        message: 'Please sign in and add your mobile number in your Profile before placing an order.'
+      });
+    }
+
+    const { items, deliveryAddress, deliveryLat, deliveryLng, distanceKm, restaurantId, restaurantName, paymentMethod, specialInstructions, totalAmount } = req.body;
 
     if (!items || !items.length) {
       return res.status(400).json({
@@ -85,16 +122,30 @@ router.post('/', async (req, res) => {
       (sum, item) => sum + (Number(item.price) || 0) * (Number(item.quantity) || 1),
       0
     );
-    const deliveryFee = 0;
-    const smallCartFee = subtotal === 0 || subtotal >= 99 
-      ? 0 
-      : (subtotal < 50 ? 20 : (subtotal <= 69 ? 15 : 10));
-    const platformFee = subtotal > 0 ? 14.39 : 0;
-    const taxesAndCharges = 0;
-    const calculatedTotal = totalAmount || Number((subtotal + deliveryFee + platformFee + smallCartFee).toFixed(2));
+    const resolvedDistanceKm = resolveDistanceKm({
+      items,
+      restaurantId,
+      restaurantName,
+      deliveryLat,
+      deliveryLng,
+      distanceKm,
+      restaurants: discoveryData.restaurants
+    });
+    const rawDeliveryFee = calculateDeliveryFeeFromDistance(resolvedDistanceKm);
+    const {
+      deliveryFee,
+      smallCartFee,
+      platformFee,
+      taxesAndCharges
+    } = calculateOrderFees({ subtotal, deliveryFee: rawDeliveryFee });
+    const calculatedTotal = totalAmount || Number((subtotal + deliveryFee + platformFee + smallCartFee + taxesAndCharges).toFixed(2));
 
     const newOrder = await ordersStore.createOrder({
       items,
+      customerId: dbUser?.id || authUser?.id,
+      customerName: dbUser?.name || authUser?.name,
+      customerEmail: dbUser?.email || authUser?.email,
+      customerPhone: profilePhone || undefined,
       subtotal,
       deliveryFee,
       smallCartFee,

@@ -3,6 +3,7 @@ import {
   X,
   Mail,
   User,
+  Phone,
   ArrowRight,
   CheckCircle2,
   AlertCircle,
@@ -15,6 +16,7 @@ import {
   signup,
   login,
   loginWithGoogle,
+  updateProfile,
   clearAuthSession
 } from '../utils/authService';
 import { triggerGoogleSignIn } from '../utils/googleAuthHelper';
@@ -25,6 +27,7 @@ export const AuthModal = ({
   user,
   onLogin,
   onLogout,
+  onUserUpdate,
   initialMode = 'login' // 'login' | 'signup'
 }) => {
   const sanitizeMode = (m) => (m === 'signup' ? 'signup' : 'login');
@@ -33,6 +36,10 @@ export const AuthModal = ({
   // Form Fields (Name & Email only)
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
+  const [profilePhone, setProfilePhone] = useState(user?.phone || '');
+  const [profileSaving, setProfileSaving] = useState(false);
+  const [profileError, setProfileError] = useState('');
+  const [profileSuccess, setProfileSuccess] = useState('');
 
   // UI States
   const [isLoading, setIsLoading] = useState(false);
@@ -45,9 +52,12 @@ export const AuthModal = ({
   useEffect(() => {
     if (isOpen) {
       setMode(sanitizeMode(initialMode));
+      setProfilePhone(user?.phone || '');
+      setProfileError('');
+      setProfileSuccess('');
       resetState();
     }
-  }, [isOpen, initialMode]);
+  }, [isOpen, initialMode, user?.phone]);
 
   const resetState = () => {
     setName('');
@@ -186,7 +196,87 @@ export const AuthModal = ({
               <span>Verified Oxro Member</span>
             </div>
 
-            <div className="mt-6 sm:mt-8 space-y-3">
+            {/* Profile Mobile Number Form (Required for Placing Orders) */}
+            <form
+              onSubmit={async (e) => {
+                e.preventDefault();
+                const digits = profilePhone.replace(/\D/g, '');
+                if (digits.length < 10 || digits.length > 15) {
+                  setProfileError('Please enter a valid 10-digit mobile number.');
+                  setProfileSuccess('');
+                  return;
+                }
+                setProfileSaving(true);
+                setProfileError('');
+                setProfileSuccess('');
+                const res = await updateProfile({ phone: profilePhone.trim() });
+                setProfileSaving(false);
+                if (res.ok && res.success && res.user) {
+                  setProfilePhone(res.user.phone || profilePhone.trim());
+                  setProfileSuccess('Mobile number saved to your profile!');
+                  if (onUserUpdate) {
+                    onUserUpdate(res.user);
+                  } else if (onLogin) {
+                    onLogin(res.user);
+                  }
+                } else {
+                  setProfileError(res.message || 'Could not save mobile number.');
+                }
+              }}
+              className="mt-5 text-left bg-gray-50 border border-gray-200 rounded-2xl p-3.5 space-y-2.5"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <label className="text-xs font-bold text-gray-800 flex items-center gap-1.5">
+                  <Phone className="w-3.5 h-3.5 text-brand-orange" />
+                  <span>Mobile Number</span>
+                </label>
+                {user.phone ? (
+                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">
+                    Saved
+                  </span>
+                ) : (
+                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">
+                    Required to order
+                  </span>
+                )}
+              </div>
+
+              <div className="flex gap-2">
+                <input
+                  type="tel"
+                  value={profilePhone}
+                  onChange={(e) => {
+                    setProfilePhone(e.target.value);
+                    if (profileError) setProfileError('');
+                    if (profileSuccess) setProfileSuccess('');
+                  }}
+                  placeholder="Enter 10-digit mobile number"
+                  className="flex-1 min-w-0 px-3 py-2 text-xs sm:text-sm rounded-xl border border-gray-300 bg-white focus:outline-hidden focus:ring-2 focus:ring-brand-orange font-semibold text-gray-900"
+                />
+                <button
+                  type="submit"
+                  disabled={profileSaving}
+                  className="px-3.5 py-2 rounded-xl bg-brand-orange hover:bg-blue-950 disabled:opacity-60 text-white text-xs font-bold transition active:scale-95 shrink-0 cursor-pointer"
+                >
+                  {profileSaving ? 'Saving...' : user.phone ? 'Update' : 'Save'}
+                </button>
+              </div>
+
+              {profileError && (
+                <p className="text-[11px] font-semibold text-red-600 flex items-center gap-1">
+                  <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                  <span>{profileError}</span>
+                </p>
+              )}
+              {profileSuccess && (
+                <p className="text-[11px] font-semibold text-emerald-700 flex items-center gap-1">
+                  <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                  <span>{profileSuccess}</span>
+                </p>
+              )}
+            </form>
+
+            <div className="mt-5 sm:mt-6 space-y-3">
               <button
                 onClick={onClose}
                 className="w-full py-3 rounded-2xl bg-brand-orange text-white font-bold text-sm shadow hover:bg-blue-950 transition active:scale-95 min-h-[44px] cursor-pointer"

@@ -179,6 +179,42 @@ export async function loginWithGoogle({ email, name, avatar, googleId } = {}) {
   }
 }
 
+export async function updateProfile({ name, phone }) {
+  const token = getStoredToken();
+  if (!token) {
+    return {
+      ok: false,
+      success: false,
+      message: 'Please sign in to update your profile.'
+    };
+  }
+
+  try {
+    const res = await fetch(`${API_BASE_URL}/auth/profile`, {
+      method: 'PUT',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${token}`
+      },
+      body: JSON.stringify({
+        ...(name !== undefined ? { name: name.trim() } : {}),
+        phone: String(phone || '').trim()
+      })
+    });
+    const data = await res.json();
+    if (res.ok && data.success && data.user) {
+      setAuthSession(data.user, token);
+    }
+    return { status: res.status, ok: res.ok, ...data };
+  } catch (error) {
+    return {
+      ok: false,
+      success: false,
+      message: 'Could not save your mobile number. Please check your connection.'
+    };
+  }
+}
+
 export function setAuthSession(user, token, supabaseSession = null) {
   try {
     const previousUser = getStoredUser();

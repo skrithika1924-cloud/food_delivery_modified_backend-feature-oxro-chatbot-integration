@@ -35,6 +35,13 @@ import { localImages } from "../assets/images";
 import OxroFoundationCard from "./OxroFoundationCard";
 import DeliveryTipSection from "./DeliveryTipSection";
 import { calculateSmallCartFee } from "../utils/cartFeeService";
+import {
+  calculateDeliveryFeeFromDistance,
+  calculateOrderFees,
+  findMatchingRestaurant,
+  resolveDistanceKm,
+} from "../utils/pricing";
+import { RESTAURANTS } from "../data/mockData";
 import { couponService } from "../utils/couponService";
 import { getWishlistItemKey } from "../utils/wishlist";
 import BillSummaryCard, { OrderBillDetails } from "./BillSummaryCard";
@@ -48,6 +55,8 @@ export const CartDrawer = ({
   onCheckoutSuccess,
   onProceedToCheckout,
   selectedLocation,
+  locationDetails = null,
+  restaurants = [],
   onOpenLocationModal,
   appliedCoupon = null,
   onApplyCoupon,
@@ -268,9 +277,30 @@ export const CartDrawer = ({
       acc + (Number(item?.price) || 0) * (Number(item?.quantity) || 1),
     0,
   );
-  const deliveryFee = 0;
-  const smallCartFee = calculateSmallCartFee(itemTotal);
-  const platformFee = itemTotal > 0 ? 14.39 : 0;
+  const restaurantPool =
+    Array.isArray(restaurants) && restaurants.length > 0
+      ? restaurants
+      : RESTAURANTS;
+  const deliveryLat = locationDetails?.lat ?? 12.9784;
+  const deliveryLng = locationDetails?.lng ?? 77.6408;
+  const matchedRestaurant = findMatchingRestaurant({
+    items: safeCartItems,
+    restaurants: restaurantPool,
+  });
+  const distanceKm = resolveDistanceKm({
+    items: safeCartItems,
+    deliveryLat,
+    deliveryLng,
+    restaurants: restaurantPool,
+  });
+  const rawDeliveryFee = calculateDeliveryFeeFromDistance(distanceKm);
+  const baseSmallCartFee = calculateSmallCartFee(itemTotal);
+  const { deliveryFee, smallCartFee, platformFee, taxesAndCharges } =
+    calculateOrderFees({
+      subtotal: itemTotal,
+      deliveryFee: rawDeliveryFee,
+      smallCartFee: baseSmallCartFee,
+    });
   const grandTotal = Number(
     Math.max(
       0,
@@ -279,6 +309,7 @@ export const CartDrawer = ({
         deliveryFee +
         platformFee +
         smallCartFee +
+        taxesAndCharges +
         tip +
         donation,
     ).toFixed(2),
@@ -373,6 +404,15 @@ export const CartDrawer = ({
         deliveryFee,
         smallCartFee,
         platformFee,
+        taxesAndCharges,
+        deliveryLat,
+        deliveryLng,
+        restaurantId:
+          matchedRestaurant?.id ?? safeCartItems[0]?.restaurantId ?? undefined,
+        restaurantName:
+          matchedRestaurant?.name ??
+          safeCartItems[0]?.restaurantName ??
+          undefined,
         grandTotal,
         deliveryAddress: selectedLocation || "Indiranagar, Bengaluru",
       });
@@ -397,7 +437,10 @@ export const CartDrawer = ({
         total: grandTotal,
         totalAmount: grandTotal,
         discount: appliedDiscount,
+        deliveryFee,
         smallCartFee,
+        platformFee,
+        taxesAndCharges,
         donation,
         status: "confirmed",
         createdAt: new Date().toISOString(),
@@ -1239,7 +1282,7 @@ export const CartDrawer = ({
                   {/* Bill Summary Card */}
                   <BillSummaryCard
                     itemTotal={itemTotal}
-                    gstAmount={0}
+                    gstAmount={taxesAndCharges}
                     deliveryFee={deliveryFee}
                     smallCartFee={smallCartFee}
                     platformFee={platformFee}
