@@ -717,7 +717,7 @@ export const TermsPage = ({
             <div className="lg:col-span-5 flex justify-center">
               <div className="w-full max-w-md sm:max-w-lg rounded-3xl overflow-hidden border border-blue-200/80 shadow-lg bg-white">
                 <img
-                  src="/terms-trust-hero.jpg"
+                  src="/terms-trust-hero.webp"
                   alt="OXRO Food Delivery Trust, Certified Freshness and Consumer Protection"
                   className="w-full h-auto object-cover aspect-[4/3] block"
                   loading="eager"

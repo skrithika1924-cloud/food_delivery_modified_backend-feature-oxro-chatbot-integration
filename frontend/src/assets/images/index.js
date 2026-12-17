@@ -1,57 +1,57 @@
 // Local Image Imports from src/assets/images
 // Hero section
-import heroBurger from './hero-burger.jpg';
-import heroGroceries from './hero-groceries.jpg';
-import heroDineout from './hero-dineout.jpg';
-import heroPasta from './hero-pasta.jpg';
-import heroFries from './hero-fries.jpg';
-import heroGroceryBag from './hero-grocery-bag.jpg';
+import heroBurger from './hero-burger.webp';
+import heroGroceries from './hero-groceries.webp';
+import heroDineout from './hero-dineout.webp';
+import heroPasta from './hero-pasta.webp';
+import heroFries from './hero-fries.webp';
+import heroGroceryBag from './hero-grocery-bag.webp';
 
 // Categories
-import catBiryani from './cat-biryani.jpg';
-import catBurger from './cat-burger.jpg';
-import catPizza from './cat-pizza.jpg';
-import catPasta from './cat-pasta.jpg';
-import catRolls from './cat-rolls.jpg';
-import catDessert from './cat-dessert.jpg';
-import catSalads from './cat-salads.jpg';
-import catFruits from './cat-fruits.jpg';
-import catCoffee from './cat-coffee.jpg';
+import catBiryani from './cat-biryani.webp';
+import catBurger from './cat-burger.webp';
+import catPizza from './cat-pizza.webp';
+import catPasta from './cat-pasta.webp';
+import catRolls from './cat-rolls.webp';
+import catDessert from './cat-dessert.webp';
+import catSalads from './cat-salads.webp';
+import catFruits from './cat-fruits.webp';
+import catCoffee from './cat-coffee.webp';
 
 // Restaurants
-import resBurgerBarn from './res-burger-barn.jpg';
-import resTrattoria from './res-trattoria.jpg';
-import resBiryani from './res-biryani.jpg';
-import resSalads from './res-salads.jpg';
-import resAsian from './res-asian.jpg';
-import resBakery from './res-bakery.jpg';
+import resBurgerBarn from './res-burger-barn.webp';
+import resTrattoria from './res-trattoria.webp';
+import resBiryani from './res-biryani.webp';
+import resSalads from './res-salads.webp';
+import resAsian from './res-asian.webp';
+import resBakery from './res-bakery.webp';
 
 // Dishes
-import dishWings from './dish-wings.jpg';
-import dishPizza from './dish-pizza.jpg';
-import dishTiramisu from './dish-tiramisu.jpg';
-import dishPaneer from './dish-paneer.jpg';
-import dishNoodles from './dish-noodles.jpg';
+import dishWings from './dish-wings.webp';
+import dishPizza from './dish-pizza.webp';
+import dishTiramisu from './dish-tiramisu.webp';
+import dishPaneer from './dish-paneer.webp';
+import dishNoodles from './dish-noodles.webp';
 
 // Groceries
-import grocTomatoes from './groc-tomatoes.jpg';
-import grocBroccoli from './groc-broccoli.jpg';
-import grocBaguette from './groc-baguette.jpg';
-import grocApples from './groc-apples.jpg';
-import grocAvocados from './groc-avocados.jpg';
-import grocBasil from './groc-basil.jpg';
+import grocTomatoes from './groc-tomatoes.webp';
+import grocBroccoli from './groc-broccoli.webp';
+import grocBaguette from './groc-baguette.webp';
+import grocApples from './groc-apples.webp';
+import grocAvocados from './groc-avocados.webp';
+import grocBasil from './groc-basil.webp';
 
 // Dineout
-import dineSkyline from './dine-skyline.jpg';
-import dineSkylineRooftop from './dine-skyline-rooftop.jpg';
-import dineSkylineBar from './dine-skyline-bar.jpg';
-import dineSkylineFood from './dine-skyline-food.jpg';
-import dineSeafood from './dine-seafood.jpg';
-import dineCourtyard from './dine-courtyard.jpg';
+import dineSkyline from './dine-skyline.webp';
+import dineSkylineRooftop from './dine-skyline-rooftop.webp';
+import dineSkylineBar from './dine-skyline-bar.webp';
+import dineSkylineFood from './dine-skyline-food.webp';
+import dineSeafood from './dine-seafood.webp';
+import dineCourtyard from './dine-courtyard.webp';
 
 // Outlet Modal
-import outletBurgerBanner from './outlet-burger-banner.jpg';
-import outletMapPin from './outlet-map-pin.jpg';
+import outletBurgerBanner from './outlet-burger-banner.webp';
+import outletMapPin from './outlet-map-pin.webp';
 
 const rawImages = {
   // Hero
@@ -105,7 +105,7 @@ const rawImages = {
   dineCourtyard,
 
   // App Promo
-  appPromoOrange: '/app-promo-orange.jpg',
+  appPromoOrange: '/app-promo-orange.webp',
 
   // Outlet Modal
   outletBurgerBanner,

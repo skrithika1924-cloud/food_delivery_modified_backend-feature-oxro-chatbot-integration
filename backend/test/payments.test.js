@@ -123,8 +123,8 @@ async function runTests() {
     assert(Boolean(resCreate.data.orderId), 'Internal orderId generated (e.g. OXRO-XXXXXX)');
     assert(Boolean(resCreate.data.razorpayOrderId), 'Razorpay order ID returned');
     assert(resCreate.data.amount > 0, 'Amount in paise is positive');
-    // Verify math: subtotal=680, discount=150, deliveryFee=0, platformFee=14.39, gst=2.59 (18% on platform fee), tip=20 -> total=566.98 -> amount=56698 paise
-    assert(resCreate.data.amount === 56698, `Server correctly calculated 56698 paise (₹566.98), got ${resCreate.data.amount}`);
+    // Verify math: subtotal=680, discount=150, deliveryFee=0, platformFee=14.39, gst=36.59 (5% restaurant ₹34 + 18% platform ₹2.59), tip=20 -> total=600.98 -> amount=60098 paise
+    assert(resCreate.data.amount === 60098, `Server correctly calculated 60098 paise (₹600.98), got ${resCreate.data.amount}`);
 
     const internalOrderId = resCreate.data.orderId;
     const razorpayOrderId = resCreate.data.razorpayOrderId;
@@ -185,9 +185,9 @@ async function runTests() {
     const resStatus = await request(`/api/orders/${internalOrderId}/payment-status`);
     assert(resStatus.status === 200, 'GET /api/orders/:id/payment-status returns 200');
     assert(resStatus.data.paymentStatus === 'paid', 'Status endpoint returns paid status');
-    assert(resStatus.data.totalAmount === 566.98, 'Status endpoint returns the calculated order total');
+    assert(resStatus.data.totalAmount === 600.98, 'Status endpoint returns the calculated order total');
 
-    // 2.8b Distance-based delivery fee + 5% delivery GST + 18% platform GST
+    // 2.8b Distance-based delivery fee + Restaurant GST (5%) + Delivery GST (5%) + Platform GST (18%)
     const resDistanceOrder = await request('/api/payments/create-order', {
       method: 'POST',
       body: JSON.stringify({
@@ -201,8 +201,8 @@ async function runTests() {
     });
     assert(resDistanceOrder.status === 201, 'Distance-based order returns 201');
     assert(resDistanceOrder.data.order.deliveryFee === 33, `Distance-based delivery fee is ₹33, got ₹${resDistanceOrder.data.order.deliveryFee}`);
-    assert(resDistanceOrder.data.order.taxesAndCharges === 4.24, `GST (18% platform ₹2.59 + 5% delivery ₹1.65) is ₹4.24, got ₹${resDistanceOrder.data.order.taxesAndCharges}`);
-    assert(resDistanceOrder.data.order.totalAmount === 251.63, `Total with delivery fee & GST is ₹251.63, got ₹${resDistanceOrder.data.order.totalAmount}`);
+    assert(resDistanceOrder.data.order.taxesAndCharges === 14.24, `GST (5% restaurant ₹10.00 + 18% platform ₹2.59 + 5% delivery ₹1.65) is ₹14.24, got ₹${resDistanceOrder.data.order.taxesAndCharges}`);
+    assert(resDistanceOrder.data.order.totalAmount === 261.63, `Total with delivery fee & GST is ₹261.63, got ₹${resDistanceOrder.data.order.totalAmount}`);
 
     // 2.8c Authenticated user must have a mobile number in Profile before placing an order
     const profileSignup = await request('/api/auth/signup', {

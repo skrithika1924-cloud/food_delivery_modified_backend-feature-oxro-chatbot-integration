@@ -44,25 +44,87 @@ function calculateDistanceKm(lat1, lon1, lat2, lon2) {
   return R * c;
 }
 
-/**
- * 1. GET /api/location/geocode - Convert address string to coordinates
- * Query: ?address=...
- */
-router.get('/geocode', async (req, res) => {
-  const { address } = req.query;
-  if (!address || address.trim().length === 0) {
-    return res.status(400).json({ success: false, message: 'Address query parameter is required' });
+function buildAddressFallbackQueries(rawAddress) {
+  const clean = String(rawAddress || '').trim();
+  if (!clean) return [];
+
+  const seen = new Set();
+  const candidates = [];
+  const add = (val) => {
+    const normalized = String(val || '').replace(/\s+/g, ' ').trim();
+    if (normalized.length < 2) return;
+    const key = normalized.toLowerCase();
+    if (!seen.has(key)) {
+      seen.add(key);
+      candidates.push(normalized);
+    }
+  };
+
+  add(clean);
+
+  // Strip leading flat/house number prefixes (e.g. "27/5 abirami garden", "No. 12, ...")
+  const withoutHousePrefix = clean.replace(/^(?:no\.?\s*)?#?\d+[a-zA-Z0-9/-]*[\s,]+/i, '').trim();
+  if (withoutHousePrefix && withoutHousePrefix !== clean) {
+    add(withoutHousePrefix);
   }
 
-  const cleanAddress = address.trim();
-  const cacheKey = cleanAddress.toLowerCase();
-  const cached = getFromCache(geocodeCache, cacheKey);
-  if (cached) {
-    return res.json({ success: true, provider: 'cache', location: cached });
+  // Progressive trailing comma segments (e.g. "Chinnatirupathi, Salem, 636008" -> "Salem, 636008")
+  const commaParts = clean.split(',').map((p) => p.trim()).filter(Boolean);
+  for (let i = 1; i < commaParts.length; i++) {
+    add(commaParts.slice(i).join(', '));
   }
 
-  const apiKey = process.env.GOOGLE_MAPS_SERVER_API_KEY;
+  // Progressive trailing word slices for space-separated street addresses
+  const words = clean.split(/\s+/).filter(Boolean);
+  if (words.length >= 3) {
+    add(words.slice(-3).join(' '));
+    add(words.slice(-2).join(' '));
+  }
 
+  // Extracted 6-digit Indian PIN code fallback
+  const pinMatch = clean.match(/\b([1-9]\d{5})\b/);
+  if (pinMatch) {
+    const cityHint = commaParts.length >= 2 ? commaParts[commaParts.length - 1].replace(pinMatch[1], '').trim() : '';
+    if (cityHint) add(`${cityHint} ${pinMatch[1]}`);
+    add(`${pinMatch[1]}, India`);
+    add(pinMatch[1]);
+  }
+
+  return candidates;
+}
+
+function matchLocalLocationHub(queryText) {
+  const q = String(queryText || '').trim().toLowerCase();
+  if (!q) return null;
+
+  const pinMatch = q.match(/\b([1-9]\d{5})\b/);
+  const matched = discoveryData.locations.find((l) => {
+    const name = l.name.toLowerCase();
+    const area = l.area.toLowerCase();
+    const city = l.city.toLowerCase();
+    return (
+      name === q ||
+      area === q ||
+      `${area}, ${name}` === q ||
+      (pinMatch && l.pincode === pinMatch[1]) ||
+      q.includes(area) ||
+      (q === city)
+    );
+  });
+
+  if (!matched) return null;
+  return {
+    provider: 'local-hub',
+    location: {
+      formattedAddress: `${matched.area}, ${matched.name}, PIN: ${matched.pincode}`,
+      lat: matched.lat,
+      lng: matched.lng,
+      placeId: `loc-${matched.id}`
+    }
+  };
+}
+
+async function geocodeSingleCandidate(cleanAddress, apiKey) {
   // Try Google Maps if a real API key is configured
   if (apiKey && apiKey !== 'your_server_restricted_google_maps_key') {
     try {
@@ -79,18 +141,15 @@ router.get('/geocode', async (req, res) => {
         const data = await response.json();
         if (data.status === 'OK' && data.results.length > 0) {
           const first = data.results[0];
-          const result = {
-            formattedAddress: first.formatted_address,
-            lat: first.geometry.location.lat,
-            lng: first.geometry.location.lng,
-            placeId: first.place_id
-          };
-          setInCache(geocodeCache, cacheKey, result);
-          return res.json({
-            success: true,
+          return {
             provider: 'google',
-            location: result
-          });
+            location: {
+              formattedAddress: first.formatted_address,
+              lat: first.geometry.location.lat,
+              lng: first.geometry.location.lng,
+              placeId: first.place_id
+            }
+          };
         }
       }
     } catch (e) {
@@ -98,25 +157,10 @@ router.get('/geocode', async (req, res) => {
     }
   }
 
-  // Exact or strong local match from LOCATIONS
-  const q = cleanAddress.toLowerCase();
-  const matched = discoveryData.locations.find(
-    (l) => l.name.toLowerCase() === q || l.area.toLowerCase() === q || `${l.area}, ${l.name}`.toLowerCase() === q
-  );
-
-  if (matched) {
-    const result = {
-      formattedAddress: `${matched.area}, ${matched.name}, PIN: ${matched.pincode}`,
-      lat: matched.lat,
-      lng: matched.lng,
-      placeId: `loc-${matched.id}`
-    };
-    setInCache(geocodeCache, cacheKey, result);
-    return res.json({
-      success: true,
-      provider: 'local-hub',
-      location: result
-    });
+  // Match local hubs
+  const localMatch = matchLocalLocationHub(cleanAddress);
+  if (localMatch) {
+    return localMatch;
   }
 
   // Live OpenStreetMap Nominatim Geocoding
@@ -139,18 +183,15 @@ router.get('/geocode', async (req, res) => {
       const data = await nomRes.json();
       if (Array.isArray(data) && data.length > 0) {
         const first = data[0];
-        const result = {
-          formattedAddress: first.display_name,
-          lat: parseFloat(first.lat),
-          lng: parseFloat(first.lon),
-          placeId: `osm-${first.place_id}`
-        };
-        setInCache(geocodeCache, cacheKey, result);
-        return res.json({
-          success: true,
+        return {
           provider: 'osm',
-          location: result
-        });
+          location: {
+            formattedAddress: first.display_name,
+            lat: parseFloat(first.lat),
+            lng: parseFloat(first.lon),
+            placeId: `osm-${first.place_id}`
+          }
+        };
       }
     }
   } catch (err) {
@@ -178,22 +219,58 @@ router.get('/geocode', async (req, res) => {
           .filter(Boolean)
           .join(', ');
 
-        const result = {
-          formattedAddress: fullDesc || cleanAddress,
-          lat: coords[1],
-          lng: coords[0],
-          placeId: `photon-${props.osm_id || Date.now()}`
-        };
-        setInCache(geocodeCache, cacheKey, result);
-        return res.json({
-          success: true,
+        return {
           provider: 'photon',
-          location: result
-        });
+          location: {
+            formattedAddress: fullDesc || cleanAddress,
+            lat: coords[1],
+            lng: coords[0],
+            placeId: `photon-${props.osm_id || Date.now()}`
+          }
+        };
       }
     }
   } catch (err) {
     console.warn('Photon Geocode fallback error:', err.message);
+  }
+
+  return null;
+}
+
+/**
+ * 1. GET /api/location/geocode - Convert address string to coordinates
+ * Query: ?address=...
+ */
+router.get('/geocode', async (req, res) => {
+  const { address } = req.query;
+  if (!address || address.trim().length === 0) {
+    return res.status(400).json({ success: false, message: 'Address query parameter is required' });
+  }
+
+  const cleanAddress = address.trim();
+  const cacheKey = cleanAddress.toLowerCase();
+  const cached = getFromCache(geocodeCache, cacheKey);
+  if (cached) {
+    return res.json({ success: true, provider: 'cache', location: cached });
+  }
+
+  const apiKey = process.env.GOOGLE_MAPS_SERVER_API_KEY;
+  const candidates = buildAddressFallbackQueries(cleanAddress).slice(0, 4);
+
+  for (let i = 0; i < candidates.length; i++) {
+    const resolved = await geocodeSingleCandidate(candidates[i], apiKey);
+    if (resolved?.location && Number.isFinite(Number(resolved.location.lat)) && Number.isFinite(Number(resolved.location.lng))) {
+      const result = {
+        ...resolved.location,
+        approximate: i > 0
+      };
+      setInCache(geocodeCache, cacheKey, result);
+      return res.json({
+        success: true,
+        provider: resolved.provider,
+        location: result
+      });
+    }
   }
 
   return res.status(404).json({
@@ -601,8 +678,29 @@ router.get('/places', async (req, res) => {
     }
   }
 
+  // Fallback for full custom Indian street addresses when exact query yields 0 results
+  if (combined.length === 0) {
+    const broaderQueries = buildAddressFallbackQueries(query).slice(1, 3);
+    for (const candidate of broaderQueries) {
+      const resolved = await geocodeSingleCandidate(candidate, apiKey);
+      if (resolved?.location && Number.isFinite(Number(resolved.location.lat))) {
+        combined.push({
+          placeId: resolved.location.placeId || `custom-${Date.now()}`,
+          description: `${query} (${resolved.location.formattedAddress})`,
+          mainText: query.split(',')[0].trim() || query,
+          secondaryText: resolved.location.formattedAddress,
+          lat: Number(resolved.location.lat),
+          lng: Number(resolved.location.lng)
+        });
+        break;
+      }
+    }
+  }
+
   const finalResults = combined.slice(0, 8);
-  setInCache(placesCache, cacheKey, finalResults);
+  if (finalResults.length > 0) {
+    setInCache(placesCache, cacheKey, finalResults);
+  }
 
   return res.json({
     success: true,

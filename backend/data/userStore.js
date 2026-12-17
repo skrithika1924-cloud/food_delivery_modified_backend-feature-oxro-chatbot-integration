@@ -88,15 +88,25 @@ export const userStore = {
     const normalizedEmail = email.trim().toLowerCase();
     let existing = await this.findByEmail(normalizedEmail);
     if (existing) {
+      let dirty = false;
       if (avatar && !existing.avatar) {
         existing.avatar = avatar;
+        dirty = true;
+      }
+      if (name?.trim() && (!existing.name || existing.name === existing.email?.split('@')[0])) {
+        existing.name = name.trim();
+        dirty = true;
+      }
+      if (dirty) {
         await saveUsers();
       }
       await syncCustomerRecord({
         email: existing.email,
         name: existing.name,
+        phone: existing.phone,
         avatar: existing.avatar,
-        emailVerifiedAt: existing.createdAt
+        emailVerifiedAt: existing.createdAt,
+        phoneVerifiedAt: existing.phoneVerifiedAt
       });
       return existing;
     }
@@ -133,6 +143,7 @@ export const userStore = {
       throw error;
     }
 
+    const now = new Date().toISOString();
     if (phone !== undefined) {
       const cleanPhone = normalizePhoneNumber(phone);
       if (!isValidPhoneNumber(cleanPhone)) {
@@ -141,20 +152,22 @@ export const userStore = {
         throw error;
       }
       user.phone = cleanPhone;
+      user.phoneVerifiedAt = now;
     }
 
     if (typeof name === 'string' && name.trim().length >= 2) {
       user.name = name.trim();
     }
 
-    user.updatedAt = new Date().toISOString();
+    user.updatedAt = now;
     await saveUsers();
     await syncCustomerRecord({
       email: user.email,
       name: user.name,
       phone: user.phone,
       avatar: user.avatar,
-      emailVerifiedAt: user.createdAt
+      emailVerifiedAt: user.createdAt,
+      phoneVerifiedAt: user.phoneVerifiedAt || (user.phone ? now : undefined)
     });
 
     const { passwordHash: _hash, ...safeUser } = user;

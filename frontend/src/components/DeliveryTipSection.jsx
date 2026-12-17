@@ -57,7 +57,7 @@ export const DeliveryTipSection = ({
         <div className="relative flex shrink-0 items-center justify-center">
           <div className="flex h-16 w-16 items-center justify-center overflow-hidden rounded-xl border border-blue-100 bg-blue-50/60 sm:h-[72px] sm:w-[72px]">
             <img
-              src="/delivery-partner-tip.jpg"
+              src="/delivery-partner-tip.webp"
               alt="A delivery partner holding an order"
               className="h-full w-full object-contain"
               loading="lazy"

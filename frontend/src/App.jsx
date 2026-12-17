@@ -98,6 +98,7 @@ export function App() {
   // Modals & Auth state
   const [user, setUser] = useState(() => getStoredUser());
   const [isCartOpen, setIsCartOpen] = useState(false);
+  const [cartViewRequest, setCartViewRequest] = useState({ mode: "cart", key: 0 });
   const [theme, setTheme] = useState(() =>
     window.localStorage.getItem("oxro-theme") === "dark" ? "dark" : "light",
   );
@@ -710,7 +711,10 @@ export function App() {
       {/* Cart Drawer */}
       <CartDrawer
         isOpen={isCartOpen}
-        onClose={() => setIsCartOpen(false)}
+        onClose={() => {
+          setIsCartOpen(false);
+          setCartViewRequest((prev) => ({ mode: "cart", key: prev.key + 1 }));
+        }}
         cartItems={cartItems}
         onUpdateQuantity={handleUpdateQuantity}
         onRemoveItem={handleRemoveItem}
@@ -743,6 +747,13 @@ export function App() {
         theme={theme}
         onThemeChange={setTheme}
         onOpenAIChat={() => setAiChatOpenRequest((request) => request + 1)}
+        user={user}
+        onUserUpdate={(updatedUser) => {
+          setUser(updatedUser);
+          showToast("Mobile number saved in Settings!");
+        }}
+        onOpenAuthModal={handleOpenAuthModal}
+        requestedView={cartViewRequest}
       />
 
       {/* Razorpay Checkout & Payment Modal */}
@@ -757,6 +768,11 @@ export function App() {
         onOpenProfile={() => {
           setIsCheckoutModalOpen(false);
           handleOpenAuthModal("login");
+        }}
+        onOpenSettings={() => {
+          setIsCheckoutModalOpen(false);
+          setCartViewRequest({ mode: "settings", key: Date.now() });
+          setIsCartOpen(true);
         }}
         onOpenLocationModal={() => {
           setIsCheckoutModalOpen(false);
@@ -804,10 +820,6 @@ export function App() {
         onLogin={(userData) => {
           setUser(userData);
           showToast(`Welcome back, ${userData.name}!`);
-        }}
-        onUserUpdate={(updatedUser) => {
-          setUser(updatedUser);
-          showToast("Mobile number saved to your profile!");
         }}
         onLogout={() => {
           clearAuthSession();

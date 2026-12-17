@@ -29,6 +29,7 @@ import {
   Settings,
   Bot,
   Heart,
+  Phone,
 } from "lucide-react";
 import confetti from "canvas-confetti";
 import { localImages } from "../assets/images";
@@ -44,6 +45,7 @@ import {
 import { RESTAURANTS } from "../data/mockData";
 import { couponService } from "../utils/couponService";
 import { getWishlistItemKey } from "../utils/wishlist";
+import { getStoredUser, updateProfile } from "../utils/authService";
 import BillSummaryCard, { OrderBillDetails } from "./BillSummaryCard";
 
 export const CartDrawer = ({
@@ -68,12 +70,23 @@ export const CartDrawer = ({
   theme = "light",
   onThemeChange,
   onOpenAIChat,
+  user = null,
+  onUserUpdate,
+  onOpenAuthModal,
+  requestedView = null,
 }) => {
   const [viewMode, setViewMode] = useState("cart"); // 'cart' | 'history' | 'settings'
   const [orders, setOrders] = useState([]);
   const [isLoadingOrders, setIsLoadingOrders] = useState(false);
   const [expandedOrderId, setExpandedOrderId] = useState(null);
   const [reorderNotice, setReorderNotice] = useState(null);
+  const activeSettingsUser = user || getStoredUser();
+  const [settingsPhone, setSettingsPhone] = useState(
+    activeSettingsUser?.phone || "",
+  );
+  const [isSavingPhone, setIsSavingPhone] = useState(false);
+  const [phoneError, setPhoneError] = useState("");
+  const [phoneSuccess, setPhoneSuccess] = useState("");
 
   const [couponCodeInput, setCouponCodeInput] = useState("");
   const [internalAppliedCoupon, setInternalAppliedCoupon] = useState(null);
@@ -174,8 +187,15 @@ export const CartDrawer = ({
   useEffect(() => {
     if (isOpen) {
       fetchOrders();
+      const latestUser = user || getStoredUser();
+      setSettingsPhone(latestUser?.phone || "");
+      setPhoneError("");
+      setPhoneSuccess("");
+      if (requestedView?.mode) {
+        setViewMode(requestedView.mode);
+      }
     }
-  }, [isOpen]);
+  }, [isOpen, requestedView?.key, user?.phone]);
 
   const handleReorder = (order) => {
     if (!order?.items || order.items.length === 0) return;
@@ -295,7 +315,7 @@ export const CartDrawer = ({
   });
   const rawDeliveryFee = calculateDeliveryFeeFromDistance(distanceKm);
   const baseSmallCartFee = calculateSmallCartFee(itemTotal);
-  const { deliveryFee, smallCartFee, platformFee, taxesAndCharges } =
+  const { deliveryFee, smallCartFee, platformFee, restaurantGst, platformGst, deliveryGst, taxesAndCharges } =
     calculateOrderFees({
       subtotal: itemTotal,
       deliveryFee: rawDeliveryFee,
@@ -598,6 +618,117 @@ export const CartDrawer = ({
                     Open AI chatbot
                   </span>
                 </button>
+              </section>
+
+              {/* Mobile Number (Required to place orders) */}
+              <section className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm space-y-3">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <Phone className="h-4 w-4 text-brand-orange" />
+                    <h4 className="text-sm font-extrabold text-gray-900">
+                      Mobile Number
+                    </h4>
+                  </div>
+                  {activeSettingsUser?.phone ? (
+                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">
+                      Saved
+                    </span>
+                  ) : (
+                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">
+                      Required to order
+                    </span>
+                  )}
+                </div>
+
+                {activeSettingsUser ? (
+                  <form
+                    onSubmit={async (e) => {
+                      e.preventDefault();
+                      const digits = settingsPhone.replace(/\D/g, "");
+                      if (digits.length < 10 || digits.length > 15) {
+                        setPhoneError(
+                          "Please enter a valid 10-digit mobile number.",
+                        );
+                        setPhoneSuccess("");
+                        return;
+                      }
+                      setIsSavingPhone(true);
+                      setPhoneError("");
+                      setPhoneSuccess("");
+                      const res = await updateProfile({
+                        phone: settingsPhone.trim(),
+                      });
+                      setIsSavingPhone(false);
+                      if (res.ok && res.success && res.user) {
+                        setSettingsPhone(
+                          res.user.phone || settingsPhone.trim(),
+                        );
+                        setPhoneSuccess("Mobile number saved!");
+                        onUserUpdate?.(res.user);
+                      } else {
+                        setPhoneError(
+                          res.message || "Could not save mobile number.",
+                        );
+                      }
+                    }}
+                    className="space-y-2"
+                  >
+                    <div className="flex gap-2">
+                      <input
+                        type="tel"
+                        value={settingsPhone}
+                        onChange={(e) => {
+                          setSettingsPhone(e.target.value);
+                          if (phoneError) setPhoneError("");
+                          if (phoneSuccess) setPhoneSuccess("");
+                        }}
+                        placeholder="Enter 10-digit mobile number"
+                        className="flex-1 min-w-0 px-3 py-2 text-xs sm:text-sm rounded-xl border border-gray-300 bg-white focus:outline-hidden focus:ring-2 focus:ring-brand-orange font-semibold text-gray-900"
+                      />
+                      <button
+                        type="submit"
+                        disabled={isSavingPhone}
+                        className="px-3.5 py-2 rounded-xl bg-brand-orange hover:bg-blue-950 disabled:opacity-60 text-white text-xs font-bold transition active:scale-95 shrink-0 cursor-pointer"
+                      >
+                        {isSavingPhone
+                          ? "Saving..."
+                          : activeSettingsUser.phone
+                            ? "Update"
+                            : "Save"}
+                      </button>
+                    </div>
+                    {phoneError && (
+                      <p className="text-[11px] font-semibold text-red-600 flex items-center gap-1">
+                        <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                        <span>{phoneError}</span>
+                      </p>
+                    )}
+                    {phoneSuccess && (
+                      <p className="text-[11px] font-semibold text-emerald-700 flex items-center gap-1">
+                        <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                        <span>{phoneSuccess}</span>
+                      </p>
+                    )}
+                  </form>
+                ) : (
+                  <div className="rounded-xl bg-gray-50 px-3 py-3 flex items-center justify-between gap-2">
+                    <p className="text-xs text-gray-600">
+                      Sign in first to save your mobile number.
+                    </p>
+                    {onOpenAuthModal && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          onClose();
+                          onOpenAuthModal("login");
+                        }}
+                        className="px-3 py-1.5 rounded-xl bg-brand-orange hover:bg-blue-950 text-white text-xs font-bold shrink-0 cursor-pointer"
+                      >
+                        Sign In
+                      </button>
+                    )}
+                  </div>
+                )}
               </section>
               <section className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm">
                 <div className="flex items-center justify-between gap-3">
@@ -1283,6 +1414,9 @@ export const CartDrawer = ({
                   <BillSummaryCard
                     itemTotal={itemTotal}
                     gstAmount={taxesAndCharges}
+                    restaurantGst={restaurantGst}
+                    platformGst={platformGst}
+                    deliveryGst={deliveryGst}
                     deliveryFee={deliveryFee}
                     smallCartFee={smallCartFee}
                     platformFee={platformFee}

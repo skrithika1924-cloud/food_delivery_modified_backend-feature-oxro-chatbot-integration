@@ -48,6 +48,7 @@ export const CheckoutModal = ({
   restaurants = [],
   user = null,
   onOpenProfile,
+  onOpenSettings,
   onOpenLocationModal,
   couponCode = '',
   appliedDiscount = 0,
@@ -182,7 +183,7 @@ export const CheckoutModal = ({
   });
   const rawDeliveryFee = calculateDeliveryFeeFromDistance(distanceKm);
   const baseSmallCartFee = calculateSmallCartFee(itemTotal);
-  const { deliveryFee, smallCartFee, platformFee, taxesAndCharges } = calculateOrderFees({
+  const { deliveryFee, smallCartFee, platformFee, restaurantGst, platformGst, deliveryGst, taxesAndCharges } = calculateOrderFees({
     subtotal: itemTotal,
     deliveryFee: rawDeliveryFee,
     smallCartFee: baseSmallCartFee
@@ -329,7 +330,7 @@ export const CheckoutModal = ({
 
     if (!hasProfileMobile) {
       setPaymentState('failed');
-      setErrorMessage('Please add your mobile number in your Profile before placing an order.');
+      setErrorMessage('Please add your mobile number in Settings before placing an order.');
       return;
     }
 
@@ -498,8 +499,11 @@ export const CheckoutModal = ({
             restaurantId: item.restaurantId,
             restaurantName: item.restaurantName
           })),
-          restaurantId: cartItems[0]?.restaurantId,
+          restaurantId: matchedRestaurant?.id ?? cartItems[0]?.restaurantId,
+          restaurantName: matchedRestaurant?.name ?? cartItems[0]?.restaurantName,
           deliveryAddress: addressInput.trim(),
+          deliveryLat,
+          deliveryLng,
           couponCode: checkoutCouponCode || undefined,
           tip: Number(currentTip) || 0,
           donation: Number(donation) || 0,
@@ -507,7 +511,7 @@ export const CheckoutModal = ({
           walletAmountUsed: effectiveWalletUsed,
           customerName: customerName.trim() || undefined,
           customerEmail: customerEmail.trim() || undefined,
-          customerPhone: customerPhone.trim() || undefined
+          customerPhone: activeProfilePhone || undefined
         });
         if (res.ok && res.orderId) {
           setLastOrderId(res.orderId);
@@ -774,7 +778,7 @@ export const CheckoutModal = ({
                   </div>
                   <div className="min-w-0">
                     <span className="text-[10px] font-extrabold uppercase tracking-wider text-gray-700 block">
-                      Profile Mobile Number
+                      Mobile Number
                     </span>
                     {hasProfileMobile ? (
                       <p className="text-xs sm:text-sm font-bold text-gray-900 truncate">
@@ -782,22 +786,28 @@ export const CheckoutModal = ({
                       </p>
                     ) : (
                       <p className="text-xs font-bold text-amber-900">
-                        Add your mobile number in Profile to place this order
+                        Add your mobile number in Settings to place this order
                       </p>
                     )}
                   </div>
                 </div>
-                {onOpenProfile && (
+                {(onOpenSettings || onOpenProfile) && (
                   <button
                     type="button"
-                    onClick={onOpenProfile}
+                    onClick={() => {
+                      if (user || storedUser) {
+                        (onOpenSettings || onOpenProfile)?.();
+                      } else {
+                        onOpenProfile?.();
+                      }
+                    }}
                     className={`px-3 py-1.5 rounded-xl text-xs font-bold transition active:scale-95 shrink-0 cursor-pointer ${
                       hasProfileMobile
                         ? 'bg-white text-emerald-700 border border-emerald-200 hover:bg-emerald-50'
                         : 'bg-brand-orange text-white hover:bg-blue-950 shadow-xs'
                     }`}
                   >
-                    {hasProfileMobile ? 'Edit in Profile' : (user || storedUser) ? 'Add in Profile' : 'Sign In & Add Mobile'}
+                    {hasProfileMobile ? 'Edit in Settings' : (user || storedUser) ? 'Add in Settings' : 'Sign In & Add Mobile'}
                   </button>
                 )}
               </div>
@@ -1282,6 +1292,9 @@ export const CheckoutModal = ({
               <BillSummaryCard
                 itemTotal={itemTotal}
                 gstAmount={taxesAndCharges}
+                restaurantGst={restaurantGst}
+                platformGst={platformGst}
+                deliveryGst={deliveryGst}
                 deliveryFee={deliveryFee}
                 smallCartFee={smallCartFee}
                 platformFee={platformFee}
@@ -1299,7 +1312,13 @@ export const CheckoutModal = ({
               {!hasProfileMobile ? (
                 <button
                   type="button"
-                  onClick={() => onOpenProfile && onOpenProfile()}
+                  onClick={() => {
+                    if (user || storedUser) {
+                      (onOpenSettings || onOpenProfile)?.();
+                    } else {
+                      onOpenProfile?.();
+                    }
+                  }}
                   className="w-full py-3 px-5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-black text-sm sm:text-base shadow-md flex items-center justify-between transition-all active:scale-[0.98] cursor-pointer"
                 >
                   <div className="text-left">
@@ -1307,7 +1326,7 @@ export const CheckoutModal = ({
                       Mobile Required
                     </span>
                     <span className="text-sm sm:text-base font-black leading-tight">
-                      {(user || storedUser) ? 'Add Mobile in Profile to Order' : 'Sign In & Add Mobile to Order'}
+                      {(user || storedUser) ? 'Add Mobile in Settings to Order' : 'Sign In & Add Mobile to Order'}
                     </span>
                   </div>
                   <ArrowRight className="w-4 h-4 shrink-0" />

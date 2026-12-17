@@ -1,4 +1,4 @@
-﻿import { localImages } from './localImages.js';
+import { localImages } from './localImages.js';
 
 export const ALL_30_CATEGORIES = [
   {
@@ -25,22 +25,22 @@ export const ALL_30_CATEGORIES = [
   {
     id: 'south_indian',
     name: 'South Indian',
-    image: 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=600&auto=format&fit=crop&q=80',
+    image: 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=600&fm=webp&fit=crop&q=80',
     tagline: 'Crispy dosas, steaming soft idlis & soul-satisfying traditional filter brews',
     items: [
-      { id: 'si-1', name: 'Idli', price: 59, rating: 4.8, isVeg: true, restaurant: 'Murugan Idli Shop', description: 'Pair of pillowy steamed rice & lentil cakes served with 4 signature chutneys and sambar.', image: 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=600&auto=format&fit=crop&q=80' },
-      { id: 'si-2', name: 'Dosa', price: 89, rating: 4.7, isVeg: true, restaurant: 'A2B Grand', description: 'Golden crispy fermented crepe roasted on cast iron griddle with coconut chutney.', image: 'https://images.unsplash.com/photo-1668236543090-82eba5ee5976?w=600&auto=format&fit=crop&q=80' },
-      { id: 'si-3', name: 'Masala Dosa', price: 119, rating: 4.9, isVeg: true, restaurant: 'MTR 1924', description: 'Crispy crepe stuffed with spiced mashed potato filling with fresh coriander.', image: 'https://images.unsplash.com/photo-1668236543090-82eba5ee5976?w=600&auto=format&fit=crop&q=80' },
-      { id: 'si-4', name: 'Ghee Roast Dosa', price: 139, rating: 4.9, isVeg: true, restaurant: 'Vidyarthi Bhavan', description: 'Roasted with generous pure desi cow ghee for unmatched rich aroma.', image: 'https://images.unsplash.com/photo-1668236543090-82eba5ee5976?w=600&auto=format&fit=crop&q=80' },
-      { id: 'si-5', name: 'Plain Dosa', price: 79, rating: 4.6, isVeg: true, restaurant: 'Udupi Upahar', description: 'Thin, crispy crepe served with drumstick sambar and tomato chutney.', image: 'https://images.unsplash.com/photo-1668236543090-82eba5ee5976?w=600&auto=format&fit=crop&q=80' },
-      { id: 'si-6', name: 'Onion Dosa', price: 109, rating: 4.7, isVeg: true, restaurant: 'Saravana Bhavan', description: 'Sprinkled with finely chopped shallots, green chillies and curry leaves.', image: 'https://images.unsplash.com/photo-1668236543090-82eba5ee5976?w=600&auto=format&fit=crop&q=80' },
-      { id: 'si-7', name: 'Pongal', price: 99, rating: 4.8, isVeg: true, restaurant: 'Sangeetha Veg', description: 'Comforting rice and moong dal tempered with ghee, black pepper, ginger and cashews.', image: 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=600&auto=format&fit=crop&q=80' },
-      { id: 'si-8', name: 'Vada', price: 59, rating: 4.8, isVeg: true, restaurant: 'A2B Grand', description: 'Two crunchy deep-fried medu vadas with fluffy soft center and spicy sambar dip.', image: 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=600&auto=format&fit=crop&q=80' },
-      { id: 'si-9', name: 'Uttapam', price: 119, rating: 4.7, isVeg: true, restaurant: 'Udupi Park', description: 'Thick savory pancake topped with juicy tomatoes, onions and spicy podi.', image: 'https://images.unsplash.com/photo-1668236543090-82eba5ee5976?w=600&auto=format&fit=crop&q=80' },
-      { id: 'si-10', name: 'Appam', price: 89, rating: 4.8, isVeg: true, restaurant: 'Ente Keralam', description: 'Bowl-shaped fermented rice pancakes with soft spongy center and crispy lace edges.', image: 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=600&auto=format&fit=crop&q=80' },
-      { id: 'si-11', name: 'Puttu', price: 99, rating: 4.6, isVeg: true, restaurant: 'Malabar Kitchen', description: 'Steamed rice flour cylinders layered with grated fresh coconut, served with kadala curry.', image: 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=600&auto=format&fit=crop&q=80' },
-      { id: 'si-12', name: 'Idiyappam', price: 89, rating: 4.7, isVeg: true, restaurant: 'Chettinad Mess', description: 'Delicate steamed string hoppers served with sweet coconut milk or vegetable stew.', image: 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=600&auto=format&fit=crop&q=80' },
-      { id: 'si-13', name: 'Upma', price: 69, rating: 4.5, isVeg: true, restaurant: 'Kamath Tiffin', description: 'Roasted semolina cooked with mustard seeds, ginger, curry leaves and roasted nuts.', image: 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=600&auto=format&fit=crop&q=80' }
+      { id: 'si-1', name: 'Idli', price: 59, rating: 4.8, isVeg: true, restaurant: 'Murugan Idli Shop', description: 'Pair of pillowy steamed rice & lentil cakes served with 4 signature chutneys and sambar.', image: 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=600&fm=webp&fit=crop&q=80' },
+      { id: 'si-2', name: 'Dosa', price: 89, rating: 4.7, isVeg: true, restaurant: 'A2B Grand', description: 'Golden crispy fermented crepe roasted on cast iron griddle with coconut chutney.', image: 'https://images.unsplash.com/photo-1668236543090-82eba5ee5976?w=600&fm=webp&fit=crop&q=80' },
+      { id: 'si-3', name: 'Masala Dosa', price: 119, rating: 4.9, isVeg: true, restaurant: 'MTR 1924', description: 'Crispy crepe stuffed with spiced mashed potato filling with fresh coriander.', image: 'https://images.unsplash.com/photo-1668236543090-82eba5ee5976?w=600&fm=webp&fit=crop&q=80' },
+      { id: 'si-4', name: 'Ghee Roast Dosa', price: 139, rating: 4.9, isVeg: true, restaurant: 'Vidyarthi Bhavan', description: 'Roasted with generous pure desi cow ghee for unmatched rich aroma.', image: 'https://images.unsplash.com/photo-1668236543090-82eba5ee5976?w=600&fm=webp&fit=crop&q=80' },
+      { id: 'si-5', name: 'Plain Dosa', price: 79, rating: 4.6, isVeg: true, restaurant: 'Udupi Upahar', description: 'Thin, crispy crepe served with drumstick sambar and tomato chutney.', image: 'https://images.unsplash.com/photo-1668236543090-82eba5ee5976?w=600&fm=webp&fit=crop&q=80' },
+      { id: 'si-6', name: 'Onion Dosa', price: 109, rating: 4.7, isVeg: true, restaurant: 'Saravana Bhavan', description: 'Sprinkled with finely chopped shallots, green chillies and curry leaves.', image: 'https://images.unsplash.com/photo-1668236543090-82eba5ee5976?w=600&fm=webp&fit=crop&q=80' },
+      { id: 'si-7', name: 'Pongal', price: 99, rating: 4.8, isVeg: true, restaurant: 'Sangeetha Veg', description: 'Comforting rice and moong dal tempered with ghee, black pepper, ginger and cashews.', image: 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=600&fm=webp&fit=crop&q=80' },
+      { id: 'si-8', name: 'Vada', price: 59, rating: 4.8, isVeg: true, restaurant: 'A2B Grand', description: 'Two crunchy deep-fried medu vadas with fluffy soft center and spicy sambar dip.', image: 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=600&fm=webp&fit=crop&q=80' },
+      { id: 'si-9', name: 'Uttapam', price: 119, rating: 4.7, isVeg: true, restaurant: 'Udupi Park', description: 'Thick savory pancake topped with juicy tomatoes, onions and spicy podi.', image: 'https://images.unsplash.com/photo-1668236543090-82eba5ee5976?w=600&fm=webp&fit=crop&q=80' },
+      { id: 'si-10', name: 'Appam', price: 89, rating: 4.8, isVeg: true, restaurant: 'Ente Keralam', description: 'Bowl-shaped fermented rice pancakes with soft spongy center and crispy lace edges.', image: 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=600&fm=webp&fit=crop&q=80' },
+      { id: 'si-11', name: 'Puttu', price: 99, rating: 4.6, isVeg: true, restaurant: 'Malabar Kitchen', description: 'Steamed rice flour cylinders layered with grated fresh coconut, served with kadala curry.', image: 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=600&fm=webp&fit=crop&q=80' },
+      { id: 'si-12', name: 'Idiyappam', price: 89, rating: 4.7, isVeg: true, restaurant: 'Chettinad Mess', description: 'Delicate steamed string hoppers served with sweet coconut milk or vegetable stew.', image: 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=600&fm=webp&fit=crop&q=80' },
+      { id: 'si-13', name: 'Upma', price: 69, rating: 4.5, isVeg: true, restaurant: 'Kamath Tiffin', description: 'Roasted semolina cooked with mustard seeds, ginger, curry leaves and roasted nuts.', image: 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=600&fm=webp&fit=crop&q=80' }
     ]
   },
   {
@@ -108,7 +108,7 @@ export const ALL_30_CATEGORIES = [
       { id: 'pz-2', name: 'Veg Pizza', price: 299, rating: 4.6, isVeg: true, restaurant: 'Pizza Milano', description: 'Loaded with crunchy bell peppers, red onions, mushrooms and golden sweet corn.', image: localImages.dishPizza },
       { id: 'pz-3', name: 'Cheese Pizza', price: 279, rating: 4.8, isVeg: true, restaurant: 'Cheesy Crust', description: 'Four cheese blend with mozzarella, cheddar, gorgonzola and grated parmesan.', image: localImages.catPizza },
       { id: 'pz-4', name: 'Paneer Pizza', price: 329, rating: 4.7, isVeg: true, restaurant: 'Pizza Milano', description: 'Desi spiced tandoori paneer tikka cubes, capsicum and red paprika.', image: localImages.dishPizza },
-      { id: 'pz-5', name: 'Chicken Pizza', price: 349, rating: 4.9, isVeg: false, restaurant: 'Trattoria Bella', description: 'Herb roasted chicken breast, spicy jalapeÃ±os, red onions and melted mozzarella.', image: localImages.catPizza },
+      { id: 'pz-5', name: 'Chicken Pizza', price: 349, rating: 4.9, isVeg: false, restaurant: 'Trattoria Bella', description: 'Herb roasted chicken breast, spicy jalapeños, red onions and melted mozzarella.', image: localImages.catPizza },
       { id: 'pz-6', name: 'BBQ Chicken Pizza', price: 369, rating: 4.9, isVeg: false, restaurant: 'Smoky Oven', description: 'Barbecue glazed pulled chicken with caramelized onions and smoked cheddar.', image: localImages.dishPizza },
       { id: 'pz-7', name: 'Pepperoni Pizza', price: 399, rating: 4.9, isVeg: false, restaurant: 'New York Slice', description: 'Authentic imported pepperoni slices curling crispy on top of rich melted cheese.', image: localImages.catPizza },
       { id: 'pz-8', name: 'Mushroom Pizza', price: 319, rating: 4.7, isVeg: true, restaurant: 'Trattoria Bella', description: 'Wild button and shiitake mushrooms with truffle oil drizzle and roasted garlic.', image: localImages.dishPizza },
@@ -128,7 +128,7 @@ export const ALL_30_CATEGORIES = [
       { id: 'ff-5', name: 'Club Sandwich', price: 189, rating: 4.8, isVeg: false, restaurant: 'Metro Diner', description: 'Triple decker toast with roasted chicken, boiled egg, lettuce and cheese.', image: localImages.heroFries },
       { id: 'ff-6', name: 'Hot Dog', price: 149, rating: 4.6, isVeg: false, restaurant: 'American Diner', description: 'Juicy sausage in soft toasted bun topped with mustard and caramelized onions.', image: localImages.heroFries },
       { id: 'ff-7', name: 'Garlic Bread', price: 119, rating: 4.8, isVeg: true, restaurant: 'Oven Story', description: 'Crispy baguette slices toasted with herb garlic butter and melted mozzarella.', image: localImages.grocBaguette },
-      { id: 'ff-8', name: 'Nachos', price: 159, rating: 4.7, isVeg: true, restaurant: 'Taco Hub', description: 'Crispy corn tortilla chips topped with warm cheese sauce and jalapeÃ±o salsa.', image: localImages.heroFries },
+      { id: 'ff-8', name: 'Nachos', price: 159, rating: 4.7, isVeg: true, restaurant: 'Taco Hub', description: 'Crispy corn tortilla chips topped with warm cheese sauce and jalapeño salsa.', image: localImages.heroFries },
       { id: 'ff-9', name: 'Loaded Fries', price: 179, rating: 4.9, isVeg: false, restaurant: 'Fry Factory', description: 'Crispy fries smothered in cheese sauce, bacon bits and sour cream.', image: localImages.heroFries }
     ]
   },
@@ -152,36 +152,36 @@ export const ALL_30_CATEGORIES = [
   {
     id: 'street_food',
     name: 'Street Food',
-    image: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?w=600&auto=format&fit=crop&q=80',
+    image: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?w=600&fm=webp&fit=crop&q=80',
     tagline: 'Crunchy puris, tangy chaat chutneys, buttery pav bhaji & Mumbai street snacks',
     items: [
-      { id: 'sf-1', name: 'Pani Puri', price: 69, rating: 4.9, isVeg: true, restaurant: 'Chaat Bazaar', description: 'Eight crispy puris stuffed with ragda and filled with chilled spicy mint and sweet tamarind water.', image: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?w=600&auto=format&fit=crop&q=80' },
-      { id: 'sf-2', name: 'Bhel Puri', price: 69, rating: 4.7, isVeg: true, restaurant: 'Chaat Bazaar', description: 'Puffed rice, sev, onions, tomatoes and papdi tossed in sweet and tangy chutneys.', image: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?w=600&auto=format&fit=crop&q=80' },
-      { id: 'sf-3', name: 'Sev Puri', price: 79, rating: 4.8, isVeg: true, restaurant: 'Bombay Chaat', description: 'Flat crispy puris topped with spiced potatoes, three chutneys and a mountain of nylon sev.', image: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?w=600&auto=format&fit=crop&q=80' },
-      { id: 'sf-4', name: 'Samosa Chaat', price: 99, rating: 4.8, isVeg: true, restaurant: 'Delhi Chaat Bhandar', description: 'Crushed crispy samosas topped with spiced chole, sweetened yogurt and sev.', image: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?w=600&auto=format&fit=crop&q=80' },
-      { id: 'sf-5', name: 'Pav Bhaji', price: 129, rating: 4.9, isVeg: true, restaurant: 'Sardar Pav Bhaji', description: 'Spicy mashed vegetable curry swimming in Amul butter with two toasted soft pavs.', image: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?w=600&auto=format&fit=crop&q=80' },
-      { id: 'sf-6', name: 'Vada Pav', price: 49, rating: 4.9, isVeg: true, restaurant: 'Mumbai Vada Pav', description: 'Deep fried spiced potato ball in soft bun with fiery dry red garlic chutney.', image: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?w=600&auto=format&fit=crop&q=80' },
-      { id: 'sf-7', name: 'Dahi Puri', price: 89, rating: 4.8, isVeg: true, restaurant: 'Chaat Bazaar', description: 'Puris filled with potato and covered in velvety sweet curd, mint chutney and pomegranate.', image: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?w=600&auto=format&fit=crop&q=80' },
-      { id: 'sf-8', name: 'Aloo Tikki', price: 79, rating: 4.7, isVeg: true, restaurant: 'Delhi Chaat Bhandar', description: 'Crisp griddled potato patties served with warm chickpea gravy and tamarind dip.', image: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?w=600&auto=format&fit=crop&q=80' },
-      { id: 'sf-9', name: 'Masala Puri', price: 79, rating: 4.8, isVeg: true, restaurant: 'Bangalore Chaat', description: 'Crushed puris soaked in piping hot green pea curry with raw onions and fresh coriander.', image: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?w=600&auto=format&fit=crop&q=80' }
+      { id: 'sf-1', name: 'Pani Puri', price: 69, rating: 4.9, isVeg: true, restaurant: 'Chaat Bazaar', description: 'Eight crispy puris stuffed with ragda and filled with chilled spicy mint and sweet tamarind water.', image: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?w=600&fm=webp&fit=crop&q=80' },
+      { id: 'sf-2', name: 'Bhel Puri', price: 69, rating: 4.7, isVeg: true, restaurant: 'Chaat Bazaar', description: 'Puffed rice, sev, onions, tomatoes and papdi tossed in sweet and tangy chutneys.', image: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?w=600&fm=webp&fit=crop&q=80' },
+      { id: 'sf-3', name: 'Sev Puri', price: 79, rating: 4.8, isVeg: true, restaurant: 'Bombay Chaat', description: 'Flat crispy puris topped with spiced potatoes, three chutneys and a mountain of nylon sev.', image: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?w=600&fm=webp&fit=crop&q=80' },
+      { id: 'sf-4', name: 'Samosa Chaat', price: 99, rating: 4.8, isVeg: true, restaurant: 'Delhi Chaat Bhandar', description: 'Crushed crispy samosas topped with spiced chole, sweetened yogurt and sev.', image: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?w=600&fm=webp&fit=crop&q=80' },
+      { id: 'sf-5', name: 'Pav Bhaji', price: 129, rating: 4.9, isVeg: true, restaurant: 'Sardar Pav Bhaji', description: 'Spicy mashed vegetable curry swimming in Amul butter with two toasted soft pavs.', image: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?w=600&fm=webp&fit=crop&q=80' },
+      { id: 'sf-6', name: 'Vada Pav', price: 49, rating: 4.9, isVeg: true, restaurant: 'Mumbai Vada Pav', description: 'Deep fried spiced potato ball in soft bun with fiery dry red garlic chutney.', image: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?w=600&fm=webp&fit=crop&q=80' },
+      { id: 'sf-7', name: 'Dahi Puri', price: 89, rating: 4.8, isVeg: true, restaurant: 'Chaat Bazaar', description: 'Puris filled with potato and covered in velvety sweet curd, mint chutney and pomegranate.', image: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?w=600&fm=webp&fit=crop&q=80' },
+      { id: 'sf-8', name: 'Aloo Tikki', price: 79, rating: 4.7, isVeg: true, restaurant: 'Delhi Chaat Bhandar', description: 'Crisp griddled potato patties served with warm chickpea gravy and tamarind dip.', image: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?w=600&fm=webp&fit=crop&q=80' },
+      { id: 'sf-9', name: 'Masala Puri', price: 79, rating: 4.8, isVeg: true, restaurant: 'Bangalore Chaat', description: 'Crushed puris soaked in piping hot green pea curry with raw onions and fresh coriander.', image: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?w=600&fm=webp&fit=crop&q=80' }
     ]
   },
   {
     id: 'snacks',
     name: 'Snacks',
-    image: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?w=600&auto=format&fit=crop&q=80',
+    image: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?w=600&fm=webp&fit=crop&q=80',
     tagline: 'Evening tea-time crunch, golden fried puffs, samosas & South Indian bondas',
     items: [
-      { id: 'sn-1', name: 'Samosa', price: 35, rating: 4.8, isVeg: true, restaurant: 'Haldirams Sweets', description: 'Crispy triangular pastry stuffed with spicy potato and green pea filling.', image: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?w=600&auto=format&fit=crop&q=80' },
+      { id: 'sn-1', name: 'Samosa', price: 35, rating: 4.8, isVeg: true, restaurant: 'Haldirams Sweets', description: 'Crispy triangular pastry stuffed with spicy potato and green pea filling.', image: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?w=600&fm=webp&fit=crop&q=80' },
       { id: 'sn-2', name: 'Veg Puff', price: 39, rating: 4.6, isVeg: true, restaurant: 'Iyengar Bakery', description: 'Flaky baked golden pastry filled with seasoned carrot, potato and pea curry.', image: localImages.resBakery },
       { id: 'sn-3', name: 'Egg Puff', price: 45, rating: 4.7, isVeg: false, restaurant: 'Iyengar Bakery', description: 'Flaky puff pastry stuffed with hard-boiled egg half and spicy onion masala.', image: localImages.resBakery },
       { id: 'sn-4', name: 'Chicken Puff', price: 55, rating: 4.8, isVeg: false, restaurant: 'The French Loaf', description: 'Golden butter puff pastry with minced chicken and black pepper filling.', image: localImages.resBakery },
       { id: 'sn-5', name: 'Cutlet', price: 49, rating: 4.6, isVeg: true, restaurant: 'Indian Coffee House', description: 'Breaded and crisp deep-fried potato and beetroot croquette.', image: localImages.resBakery },
       { id: 'sn-6', name: 'Spring Roll', price: 89, rating: 4.7, isVeg: true, restaurant: 'Snack Point', description: 'Crispy oriental roll with shredded vegetables and sweet chilli sauce.', image: localImages.dishNoodles },
-      { id: 'sn-7', name: 'Pakoda', price: 69, rating: 4.8, isVeg: true, restaurant: 'Chai Point', description: 'Crispy golden onion and gram flour fritters spiced with carom seeds and green chillies.', image: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?w=600&auto=format&fit=crop&q=80' },
-      { id: 'sn-8', name: 'Bajji', price: 59, rating: 4.7, isVeg: true, restaurant: 'Beach Snack Stall', description: 'Batter fried banana, potato or chilli fritters served piping hot with coconut chutney.', image: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?w=600&auto=format&fit=crop&q=80' },
-      { id: 'sn-9', name: 'Bonda', price: 49, rating: 4.8, isVeg: true, restaurant: 'Udupi Upahar', description: 'Aloo bonda with tempered mashed potatoes in a crispy gram flour batter.', image: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?w=600&auto=format&fit=crop&q=80' },
-      { id: 'sn-10', name: 'Murukku', price: 59, rating: 4.7, isVeg: true, restaurant: 'Grand Sweets', description: 'Crunchy spiral savoury snack made from rice and urad dal flour with sesame seeds.', image: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?w=600&auto=format&fit=crop&q=80' }
+      { id: 'sn-7', name: 'Pakoda', price: 69, rating: 4.8, isVeg: true, restaurant: 'Chai Point', description: 'Crispy golden onion and gram flour fritters spiced with carom seeds and green chillies.', image: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?w=600&fm=webp&fit=crop&q=80' },
+      { id: 'sn-8', name: 'Bajji', price: 59, rating: 4.7, isVeg: true, restaurant: 'Beach Snack Stall', description: 'Batter fried banana, potato or chilli fritters served piping hot with coconut chutney.', image: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?w=600&fm=webp&fit=crop&q=80' },
+      { id: 'sn-9', name: 'Bonda', price: 49, rating: 4.8, isVeg: true, restaurant: 'Udupi Upahar', description: 'Aloo bonda with tempered mashed potatoes in a crispy gram flour batter.', image: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?w=600&fm=webp&fit=crop&q=80' },
+      { id: 'sn-10', name: 'Murukku', price: 59, rating: 4.7, isVeg: true, restaurant: 'Grand Sweets', description: 'Crunchy spiral savoury snack made from rice and urad dal flour with sesame seeds.', image: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?w=600&fm=webp&fit=crop&q=80' }
     ]
   },
   {
@@ -273,42 +273,42 @@ export const ALL_30_CATEGORIES = [
   {
     id: 'breakfast',
     name: 'Breakfast',
-    image: 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=600&auto=format&fit=crop&q=80',
+    image: 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=600&fm=webp&fit=crop&q=80',
     tagline: 'Morning fuel: fresh idlis, hot crispy pooris, flaky parottas & fluffy omelettes',
     items: [
-      { id: 'bf-1', name: 'Idli', price: 59, rating: 4.8, isVeg: true, restaurant: 'Brahmin Coffee Bar', description: 'Steaming hot mini idlis soaked in ghee and sambar with coconut chutney.', image: 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=600&auto=format&fit=crop&q=80' },
-      { id: 'bf-2', name: 'Dosa', price: 89, rating: 4.8, isVeg: true, restaurant: 'MTR 1924', description: 'Golden crispy butter dosa served with hot potato palya and coconut dip.', image: 'https://images.unsplash.com/photo-1668236543090-82eba5ee5976?w=600&auto=format&fit=crop&q=80' },
-      { id: 'bf-3', name: 'Pongal', price: 99, rating: 4.9, isVeg: true, restaurant: 'A2B Grand', description: 'Hot ven pongal with crunchy cashews, ghee and spicy vada on the side.', image: 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=600&auto=format&fit=crop&q=80' },
-      { id: 'bf-4', name: 'Poori', price: 99, rating: 4.8, isVeg: true, restaurant: 'Sangeetha Veg', description: 'Three puffed golden pooris served with spiced potato sagu and coconut chutney.', image: 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=600&auto=format&fit=crop&q=80' },
+      { id: 'bf-1', name: 'Idli', price: 59, rating: 4.8, isVeg: true, restaurant: 'Brahmin Coffee Bar', description: 'Steaming hot mini idlis soaked in ghee and sambar with coconut chutney.', image: 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=600&fm=webp&fit=crop&q=80' },
+      { id: 'bf-2', name: 'Dosa', price: 89, rating: 4.8, isVeg: true, restaurant: 'MTR 1924', description: 'Golden crispy butter dosa served with hot potato palya and coconut dip.', image: 'https://images.unsplash.com/photo-1668236543090-82eba5ee5976?w=600&fm=webp&fit=crop&q=80' },
+      { id: 'bf-3', name: 'Pongal', price: 99, rating: 4.9, isVeg: true, restaurant: 'A2B Grand', description: 'Hot ven pongal with crunchy cashews, ghee and spicy vada on the side.', image: 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=600&fm=webp&fit=crop&q=80' },
+      { id: 'bf-4', name: 'Poori', price: 99, rating: 4.8, isVeg: true, restaurant: 'Sangeetha Veg', description: 'Three puffed golden pooris served with spiced potato sagu and coconut chutney.', image: 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=600&fm=webp&fit=crop&q=80' },
       { id: 'bf-5', name: 'Chapati', price: 69, rating: 4.6, isVeg: true, restaurant: 'Udupi Krishna', description: 'Two soft whole wheat chapatis served with mixed veg kurma.', image: localImages.dishPaneer },
-      { id: 'bf-6', name: 'Parotta', price: 89, rating: 4.9, isVeg: true, restaurant: 'Madurai Mess', description: 'Two flaky, layered Kerala/Tamil parottas with rich vegetable or chicken salna.', image: 'https://images.unsplash.com/photo-1668236543090-82eba5ee5976?w=600&auto=format&fit=crop&q=80' },
-      { id: 'bf-7', name: 'Upma', price: 69, rating: 4.5, isVeg: true, restaurant: 'Kamath Tiffin', description: 'Rava khara bath cooked in ghee with veggies and coconut garnish.', image: 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=600&auto=format&fit=crop&q=80' },
-      { id: 'bf-8', name: 'Vada', price: 59, rating: 4.8, isVeg: true, restaurant: 'Brahmin Coffee Bar', description: 'Deep fried crispy urad dal vada with a golden crust and soft aromatic center.', image: 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=600&auto=format&fit=crop&q=80' },
-      { id: 'bf-9', name: 'Puttu', price: 99, rating: 4.6, isVeg: true, restaurant: 'Malabar Kitchen', description: 'Steamed rice puttu with ripe bananas and spicy black chickpea curry.', image: 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=600&auto=format&fit=crop&q=80' },
-      { id: 'bf-10', name: 'Appam', price: 89, rating: 4.8, isVeg: true, restaurant: 'Ente Keralam', description: 'Soft fermented lace hoppers with vegetable stew and coconut milk.', image: 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=600&auto=format&fit=crop&q=80' },
-      { id: 'bf-11', name: 'Bread Omelette', price: 79, rating: 4.8, isVeg: false, restaurant: 'Street Tiffin Corner', description: 'Masala double egg omelette grilled inside two buttered white bread slices.', image: 'https://images.unsplash.com/photo-1525351484163-7529414344d8?w=600&auto=format&fit=crop&q=80' },
-      { id: 'bf-12', name: 'Omelette', price: 59, rating: 4.7, isVeg: false, restaurant: 'Egg Zone', description: 'Two farm fresh eggs whisked with green chillies, onions and black pepper.', image: 'https://images.unsplash.com/photo-1525351484163-7529414344d8?w=600&auto=format&fit=crop&q=80' }
+      { id: 'bf-6', name: 'Parotta', price: 89, rating: 4.9, isVeg: true, restaurant: 'Madurai Mess', description: 'Two flaky, layered Kerala/Tamil parottas with rich vegetable or chicken salna.', image: 'https://images.unsplash.com/photo-1668236543090-82eba5ee5976?w=600&fm=webp&fit=crop&q=80' },
+      { id: 'bf-7', name: 'Upma', price: 69, rating: 4.5, isVeg: true, restaurant: 'Kamath Tiffin', description: 'Rava khara bath cooked in ghee with veggies and coconut garnish.', image: 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=600&fm=webp&fit=crop&q=80' },
+      { id: 'bf-8', name: 'Vada', price: 59, rating: 4.8, isVeg: true, restaurant: 'Brahmin Coffee Bar', description: 'Deep fried crispy urad dal vada with a golden crust and soft aromatic center.', image: 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=600&fm=webp&fit=crop&q=80' },
+      { id: 'bf-9', name: 'Puttu', price: 99, rating: 4.6, isVeg: true, restaurant: 'Malabar Kitchen', description: 'Steamed rice puttu with ripe bananas and spicy black chickpea curry.', image: 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=600&fm=webp&fit=crop&q=80' },
+      { id: 'bf-10', name: 'Appam', price: 89, rating: 4.8, isVeg: true, restaurant: 'Ente Keralam', description: 'Soft fermented lace hoppers with vegetable stew and coconut milk.', image: 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=600&fm=webp&fit=crop&q=80' },
+      { id: 'bf-11', name: 'Bread Omelette', price: 79, rating: 4.8, isVeg: false, restaurant: 'Street Tiffin Corner', description: 'Masala double egg omelette grilled inside two buttered white bread slices.', image: 'https://images.unsplash.com/photo-1525351484163-7529414344d8?w=600&fm=webp&fit=crop&q=80' },
+      { id: 'bf-12', name: 'Omelette', price: 59, rating: 4.7, isVeg: false, restaurant: 'Egg Zone', description: 'Two farm fresh eggs whisked with green chillies, onions and black pepper.', image: 'https://images.unsplash.com/photo-1525351484163-7529414344d8?w=600&fm=webp&fit=crop&q=80' }
     ]
   },
   {
     id: 'meals_thalis',
     name: 'Meals & Thalis',
-    image: 'https://images.unsplash.com/photo-1610057099443-fde8c4d50f91?w=600&auto=format&fit=crop&q=80',
+    image: 'https://images.unsplash.com/photo-1610057099443-fde8c4d50f91?w=600&fm=webp&fit=crop&q=80',
     tagline: 'Wholesome royal thalis with variety rice, curries, papad, curd & desserts',
     items: [
-      { id: 'ml-1', name: 'South Indian Meals', price: 169, rating: 4.9, isVeg: true, restaurant: 'Saravana Bhavan', description: 'Unlimited steamed rice, sambar, rasam, kootu, poriyal, appalam, curd and payasam.', image: 'https://images.unsplash.com/photo-1610057099443-fde8c4d50f91?w=600&auto=format&fit=crop&q=80' },
+      { id: 'ml-1', name: 'South Indian Meals', price: 169, rating: 4.9, isVeg: true, restaurant: 'Saravana Bhavan', description: 'Unlimited steamed rice, sambar, rasam, kootu, poriyal, appalam, curd and payasam.', image: 'https://images.unsplash.com/photo-1610057099443-fde8c4d50f91?w=600&fm=webp&fit=crop&q=80' },
       { id: 'ml-2', name: 'North Indian Thali', price: 219, rating: 4.8, isVeg: true, restaurant: 'Punjab Grill', description: 'Paneer butter masala, dal makhani, mix veg, 2 butter rotis, jeera rice, raita and gulab jamun.', image: localImages.dishPaneer },
-      { id: 'ml-3', name: 'Veg Meals', price: 149, rating: 4.7, isVeg: true, restaurant: 'Udupi Krishna', description: 'Traditional plantain leaf meal with 3 types of vegetable curries and payasam.', image: 'https://images.unsplash.com/photo-1610057099443-fde8c4d50f91?w=600&auto=format&fit=crop&q=80' },
+      { id: 'ml-3', name: 'Veg Meals', price: 149, rating: 4.7, isVeg: true, restaurant: 'Udupi Krishna', description: 'Traditional plantain leaf meal with 3 types of vegetable curries and payasam.', image: 'https://images.unsplash.com/photo-1610057099443-fde8c4d50f91?w=600&fm=webp&fit=crop&q=80' },
       { id: 'ml-4', name: 'Non-Veg Meals', price: 239, rating: 4.9, isVeg: false, restaurant: 'Chettinad Mess', description: 'Rice served with chicken gravy, mutton gravy, fish gravy, boiled egg and rasam.', image: localImages.resBiryani },
-      { id: 'ml-5', name: 'Mini Meals', price: 119, rating: 4.6, isVeg: true, restaurant: 'Sangeetha Veg', description: 'Sambar rice, curd rice, small poori with potato sagu and sweet kesari.', image: 'https://images.unsplash.com/photo-1610057099443-fde8c4d50f91?w=600&auto=format&fit=crop&q=80' },
+      { id: 'ml-5', name: 'Mini Meals', price: 119, rating: 4.6, isVeg: true, restaurant: 'Sangeetha Veg', description: 'Sambar rice, curd rice, small poori with potato sagu and sweet kesari.', image: 'https://images.unsplash.com/photo-1610057099443-fde8c4d50f91?w=600&fm=webp&fit=crop&q=80' },
       { id: 'ml-6', name: 'Chicken Meals', price: 229, rating: 4.8, isVeg: false, restaurant: 'Anjappar Chettinad', description: 'Rice with chicken sukka, chicken curry, pepper chicken gravy and rasam.', image: localImages.dishWings },
       { id: 'ml-7', name: 'Fish Meals', price: 259, rating: 4.9, isVeg: false, restaurant: 'Fisherman Wharf', description: 'Rice served with seer fish curry, tawa fish fry and spicy crab rasam.', image: localImages.dineSeafood },
       { id: 'ml-8', name: 'Mutton Meals', price: 319, rating: 4.9, isVeg: false, restaurant: 'Madurai Mess', description: 'Full non-veg spread with mutton chukka, mutton gravy and nalli bone broth.', image: localImages.resBiryani },
-      { id: 'ml-9', name: 'Variety Rice', price: 139, rating: 4.7, isVeg: true, restaurant: 'MTR 1924', description: 'Combo of lemon rice, bisibelebath and curd rice with pickle and papad.', image: 'https://images.unsplash.com/photo-1610057099443-fde8c4d50f91?w=600&auto=format&fit=crop&q=80' },
-      { id: 'ml-10', name: 'Curd Rice', price: 79, rating: 4.8, isVeg: true, restaurant: 'Saravana Bhavan', description: 'Cooling tempered curd rice with mustard, ginger, green chillies and pomegranate.', image: 'https://images.unsplash.com/photo-1610057099443-fde8c4d50f91?w=600&auto=format&fit=crop&q=80' },
-      { id: 'ml-11', name: 'Lemon Rice', price: 79, rating: 4.7, isVeg: true, restaurant: 'A2B Grand', description: 'Tangy lemon infused rice tempered with roasted peanuts and curry leaves.', image: 'https://images.unsplash.com/photo-1610057099443-fde8c4d50f91?w=600&auto=format&fit=crop&q=80' },
-      { id: 'ml-12', name: 'Tomato Rice', price: 89, rating: 4.6, isVeg: true, restaurant: 'Udupi Krishna', description: 'Spiced tomato rice cooked with whole spices and ghee.', image: 'https://images.unsplash.com/photo-1610057099443-fde8c4d50f91?w=600&auto=format&fit=crop&q=80' },
-      { id: 'ml-13', name: 'Sambar Rice', price: 99, rating: 4.8, isVeg: true, restaurant: 'Brahmin Coffee Bar', description: 'Piping hot bisibelebath cooked with shallots, drumsticks and pure ghee.', image: 'https://images.unsplash.com/photo-1610057099443-fde8c4d50f91?w=600&auto=format&fit=crop&q=80' }
+      { id: 'ml-9', name: 'Variety Rice', price: 139, rating: 4.7, isVeg: true, restaurant: 'MTR 1924', description: 'Combo of lemon rice, bisibelebath and curd rice with pickle and papad.', image: 'https://images.unsplash.com/photo-1610057099443-fde8c4d50f91?w=600&fm=webp&fit=crop&q=80' },
+      { id: 'ml-10', name: 'Curd Rice', price: 79, rating: 4.8, isVeg: true, restaurant: 'Saravana Bhavan', description: 'Cooling tempered curd rice with mustard, ginger, green chillies and pomegranate.', image: 'https://images.unsplash.com/photo-1610057099443-fde8c4d50f91?w=600&fm=webp&fit=crop&q=80' },
+      { id: 'ml-11', name: 'Lemon Rice', price: 79, rating: 4.7, isVeg: true, restaurant: 'A2B Grand', description: 'Tangy lemon infused rice tempered with roasted peanuts and curry leaves.', image: 'https://images.unsplash.com/photo-1610057099443-fde8c4d50f91?w=600&fm=webp&fit=crop&q=80' },
+      { id: 'ml-12', name: 'Tomato Rice', price: 89, rating: 4.6, isVeg: true, restaurant: 'Udupi Krishna', description: 'Spiced tomato rice cooked with whole spices and ghee.', image: 'https://images.unsplash.com/photo-1610057099443-fde8c4d50f91?w=600&fm=webp&fit=crop&q=80' },
+      { id: 'ml-13', name: 'Sambar Rice', price: 99, rating: 4.8, isVeg: true, restaurant: 'Brahmin Coffee Bar', description: 'Piping hot bisibelebath cooked with shallots, drumsticks and pure ghee.', image: 'https://images.unsplash.com/photo-1610057099443-fde8c4d50f91?w=600&fm=webp&fit=crop&q=80' }
     ]
   },
   {
@@ -352,19 +352,19 @@ export const ALL_30_CATEGORIES = [
   {
     id: 'ice_cream',
     name: 'Ice Cream',
-    image: 'https://images.unsplash.com/photo-1501443762994-82bd5dace89a?w=600&auto=format&fit=crop&q=80',
+    image: 'https://images.unsplash.com/photo-1501443762994-82bd5dace89a?w=600&fm=webp&fit=crop&q=80',
     tagline: 'Chilled scoops, loaded sundaes, malai kulfi sticks & royal faloodas',
     items: [
-      { id: 'ic-1', name: 'Vanilla Ice Cream', price: 79, rating: 4.7, isVeg: true, restaurant: 'Corner House', description: 'Classic Madagascar vanilla bean ice cream with velvety smooth texture.', image: 'https://images.unsplash.com/photo-1501443762994-82bd5dace89a?w=600&auto=format&fit=crop&q=80' },
-      { id: 'ic-2', name: 'Chocolate Ice Cream', price: 99, rating: 4.9, isVeg: true, restaurant: 'Naturals Ice Cream', description: 'Rich dark Dutch cocoa churned with whole cream and chocolate flakes.', image: 'https://images.unsplash.com/photo-1501443762994-82bd5dace89a?w=600&auto=format&fit=crop&q=80' },
-      { id: 'ic-3', name: 'Strawberry Ice Cream', price: 89, rating: 4.7, isVeg: true, restaurant: 'Naturals Ice Cream', description: 'Real Mahabaleshwar strawberry pulp churned with fresh milk.', image: 'https://images.unsplash.com/photo-1501443762994-82bd5dace89a?w=600&auto=format&fit=crop&q=80' },
-      { id: 'ic-4', name: 'Butterscotch Ice Cream', price: 99, rating: 4.8, isVeg: true, restaurant: 'Corner House', description: 'Creamy caramel base studded with crunchy golden butter praline crumbles.', image: 'https://images.unsplash.com/photo-1501443762994-82bd5dace89a?w=600&auto=format&fit=crop&q=80' },
-      { id: 'ic-5', name: 'Mango Ice Cream', price: 109, rating: 4.9, isVeg: true, restaurant: 'Naturals Ice Cream', description: 'Seasonal Ratnagiri Alphonso mango chunks in pure cream.', image: 'https://images.unsplash.com/photo-1501443762994-82bd5dace89a?w=600&auto=format&fit=crop&q=80' },
-      { id: 'ic-6', name: 'Kulfi', price: 79, rating: 4.8, isVeg: true, restaurant: 'Parsi Dairy Farm', description: 'Traditional slow-reduced malai kulfi on a wooden stick with pistachios.', image: 'https://images.unsplash.com/photo-1501443762994-82bd5dace89a?w=600&auto=format&fit=crop&q=80' },
-      { id: 'ic-7', name: 'Ice Cream Sundae', price: 169, rating: 4.9, isVeg: true, restaurant: 'Corner House', description: 'Death by Chocolate sundae with cake, two scoops, hot fudge and nuts.', image: 'https://images.unsplash.com/photo-1501443762994-82bd5dace89a?w=600&auto=format&fit=crop&q=80' },
-      { id: 'ic-8', name: 'Ice Cream Cone', price: 89, rating: 4.7, isVeg: true, restaurant: 'Baskin Robbins', description: 'Crispy waffle cone filled with your favorite double scoop choice.', image: 'https://images.unsplash.com/photo-1501443762994-82bd5dace89a?w=600&auto=format&fit=crop&q=80' },
-      { id: 'ic-9', name: 'Ice Cream Tub', price: 299, rating: 4.8, isVeg: true, restaurant: 'Naturals Ice Cream', description: '500ml family party tub of pure handcrafted natural fruit ice cream.', image: 'https://images.unsplash.com/photo-1501443762994-82bd5dace89a?w=600&auto=format&fit=crop&q=80' },
-      { id: 'ic-10', name: 'Falooda', price: 149, rating: 4.9, isVeg: true, restaurant: 'Shiv Sagar Falooda', description: 'Rose syrup, vermicelli, sabja seeds, chilled milk and two scoops of ice cream.', image: 'https://images.unsplash.com/photo-1501443762994-82bd5dace89a?w=600&auto=format&fit=crop&q=80' }
+      { id: 'ic-1', name: 'Vanilla Ice Cream', price: 79, rating: 4.7, isVeg: true, restaurant: 'Corner House', description: 'Classic Madagascar vanilla bean ice cream with velvety smooth texture.', image: 'https://images.unsplash.com/photo-1501443762994-82bd5dace89a?w=600&fm=webp&fit=crop&q=80' },
+      { id: 'ic-2', name: 'Chocolate Ice Cream', price: 99, rating: 4.9, isVeg: true, restaurant: 'Naturals Ice Cream', description: 'Rich dark Dutch cocoa churned with whole cream and chocolate flakes.', image: 'https://images.unsplash.com/photo-1501443762994-82bd5dace89a?w=600&fm=webp&fit=crop&q=80' },
+      { id: 'ic-3', name: 'Strawberry Ice Cream', price: 89, rating: 4.7, isVeg: true, restaurant: 'Naturals Ice Cream', description: 'Real Mahabaleshwar strawberry pulp churned with fresh milk.', image: 'https://images.unsplash.com/photo-1501443762994-82bd5dace89a?w=600&fm=webp&fit=crop&q=80' },
+      { id: 'ic-4', name: 'Butterscotch Ice Cream', price: 99, rating: 4.8, isVeg: true, restaurant: 'Corner House', description: 'Creamy caramel base studded with crunchy golden butter praline crumbles.', image: 'https://images.unsplash.com/photo-1501443762994-82bd5dace89a?w=600&fm=webp&fit=crop&q=80' },
+      { id: 'ic-5', name: 'Mango Ice Cream', price: 109, rating: 4.9, isVeg: true, restaurant: 'Naturals Ice Cream', description: 'Seasonal Ratnagiri Alphonso mango chunks in pure cream.', image: 'https://images.unsplash.com/photo-1501443762994-82bd5dace89a?w=600&fm=webp&fit=crop&q=80' },
+      { id: 'ic-6', name: 'Kulfi', price: 79, rating: 4.8, isVeg: true, restaurant: 'Parsi Dairy Farm', description: 'Traditional slow-reduced malai kulfi on a wooden stick with pistachios.', image: 'https://images.unsplash.com/photo-1501443762994-82bd5dace89a?w=600&fm=webp&fit=crop&q=80' },
+      { id: 'ic-7', name: 'Ice Cream Sundae', price: 169, rating: 4.9, isVeg: true, restaurant: 'Corner House', description: 'Death by Chocolate sundae with cake, two scoops, hot fudge and nuts.', image: 'https://images.unsplash.com/photo-1501443762994-82bd5dace89a?w=600&fm=webp&fit=crop&q=80' },
+      { id: 'ic-8', name: 'Ice Cream Cone', price: 89, rating: 4.7, isVeg: true, restaurant: 'Baskin Robbins', description: 'Crispy waffle cone filled with your favorite double scoop choice.', image: 'https://images.unsplash.com/photo-1501443762994-82bd5dace89a?w=600&fm=webp&fit=crop&q=80' },
+      { id: 'ic-9', name: 'Ice Cream Tub', price: 299, rating: 4.8, isVeg: true, restaurant: 'Naturals Ice Cream', description: '500ml family party tub of pure handcrafted natural fruit ice cream.', image: 'https://images.unsplash.com/photo-1501443762994-82bd5dace89a?w=600&fm=webp&fit=crop&q=80' },
+      { id: 'ic-10', name: 'Falooda', price: 149, rating: 4.9, isVeg: true, restaurant: 'Shiv Sagar Falooda', description: 'Rose syrup, vermicelli, sabja seeds, chilled milk and two scoops of ice cream.', image: 'https://images.unsplash.com/photo-1501443762994-82bd5dace89a?w=600&fm=webp&fit=crop&q=80' }
     ]
   },
   {
@@ -388,37 +388,37 @@ export const ALL_30_CATEGORIES = [
   {
     id: 'shakes_smoothies',
     name: 'Shakes & Smoothies',
-    image: 'https://images.unsplash.com/photo-1577805947697-89e18249d767?w=600&auto=format&fit=crop&q=80',
+    image: 'https://images.unsplash.com/photo-1577805947697-89e18249d767?w=600&fm=webp&fit=crop&q=80',
     tagline: 'Thick creamy milkshakes, Oreo blends, fruit smoothies & whey protein power',
     items: [
-      { id: 'sh-1', name: 'Chocolate Milkshake', price: 129, rating: 4.8, isVeg: true, restaurant: 'Keventers', description: 'Classic thick shake blended with Belgian chocolate syrup and vanilla ice cream.', image: 'https://images.unsplash.com/photo-1577805947697-89e18249d767?w=600&auto=format&fit=crop&q=80' },
-      { id: 'sh-2', name: 'Vanilla Milkshake', price: 119, rating: 4.7, isVeg: true, restaurant: 'Keventers', description: 'Classic malted vanilla shake served in vintage glass bottle.', image: 'https://images.unsplash.com/photo-1577805947697-89e18249d767?w=600&auto=format&fit=crop&q=80' },
-      { id: 'sh-3', name: 'Strawberry Milkshake', price: 129, rating: 4.8, isVeg: true, restaurant: 'Makers of Milkshakes', description: 'Creamy shake blended with real strawberry chunks and ice cream.', image: 'https://images.unsplash.com/photo-1577805947697-89e18249d767?w=600&auto=format&fit=crop&q=80' },
-      { id: 'sh-4', name: 'Oreo Milkshake', price: 149, rating: 4.9, isVeg: true, restaurant: 'The ThickShake Factory', description: 'Crushed Oreo cookies blended with chocolate fudge and vanilla scoop.', image: 'https://images.unsplash.com/photo-1577805947697-89e18249d767?w=600&auto=format&fit=crop&q=80' },
-      { id: 'sh-5', name: 'Mango Milkshake', price: 139, rating: 4.9, isVeg: true, restaurant: 'Makers of Milkshakes', description: 'Alphonso mango pulp pureed with chilled milk and a scoop of mango ice cream.', image: 'https://images.unsplash.com/photo-1577805947697-89e18249d767?w=600&auto=format&fit=crop&q=80' },
-      { id: 'sh-6', name: 'Banana Smoothie', price: 129, rating: 4.7, isVeg: true, restaurant: 'Juice Junction', description: 'Ripe bananas blended with Greek yogurt, honey and cinnamon powder.', image: 'https://images.unsplash.com/photo-1577805947697-89e18249d767?w=600&auto=format&fit=crop&q=80' },
-      { id: 'sh-7', name: 'Strawberry Smoothie', price: 139, rating: 4.8, isVeg: true, restaurant: 'Fit Food Co', description: 'Fresh strawberries, almond milk and chia seeds blended smooth.', image: 'https://images.unsplash.com/photo-1577805947697-89e18249d767?w=600&auto=format&fit=crop&q=80' },
-      { id: 'sh-8', name: 'Mango Smoothie', price: 139, rating: 4.8, isVeg: true, restaurant: 'The Green Bowl', description: 'Tropical mango smoothie with coconut water, yogurt and flaxseed.', image: 'https://images.unsplash.com/photo-1577805947697-89e18249d767?w=600&auto=format&fit=crop&q=80' },
-      { id: 'sh-9', name: 'Fruit Smoothie', price: 149, rating: 4.8, isVeg: true, restaurant: 'Fit Food Co', description: 'Antioxidant mix of berries, bananas, orange juice and honey.', image: 'https://images.unsplash.com/photo-1577805947697-89e18249d767?w=600&auto=format&fit=crop&q=80' },
-      { id: 'sh-10', name: 'Thick Shake', price: 169, rating: 4.9, isVeg: true, restaurant: 'The ThickShake Factory', description: 'Ultra-dense spoonable shake loaded with brownie crumbles and caramel.', image: 'https://images.unsplash.com/photo-1577805947697-89e18249d767?w=600&auto=format&fit=crop&q=80' }
+      { id: 'sh-1', name: 'Chocolate Milkshake', price: 129, rating: 4.8, isVeg: true, restaurant: 'Keventers', description: 'Classic thick shake blended with Belgian chocolate syrup and vanilla ice cream.', image: 'https://images.unsplash.com/photo-1577805947697-89e18249d767?w=600&fm=webp&fit=crop&q=80' },
+      { id: 'sh-2', name: 'Vanilla Milkshake', price: 119, rating: 4.7, isVeg: true, restaurant: 'Keventers', description: 'Classic malted vanilla shake served in vintage glass bottle.', image: 'https://images.unsplash.com/photo-1577805947697-89e18249d767?w=600&fm=webp&fit=crop&q=80' },
+      { id: 'sh-3', name: 'Strawberry Milkshake', price: 129, rating: 4.8, isVeg: true, restaurant: 'Makers of Milkshakes', description: 'Creamy shake blended with real strawberry chunks and ice cream.', image: 'https://images.unsplash.com/photo-1577805947697-89e18249d767?w=600&fm=webp&fit=crop&q=80' },
+      { id: 'sh-4', name: 'Oreo Milkshake', price: 149, rating: 4.9, isVeg: true, restaurant: 'The ThickShake Factory', description: 'Crushed Oreo cookies blended with chocolate fudge and vanilla scoop.', image: 'https://images.unsplash.com/photo-1577805947697-89e18249d767?w=600&fm=webp&fit=crop&q=80' },
+      { id: 'sh-5', name: 'Mango Milkshake', price: 139, rating: 4.9, isVeg: true, restaurant: 'Makers of Milkshakes', description: 'Alphonso mango pulp pureed with chilled milk and a scoop of mango ice cream.', image: 'https://images.unsplash.com/photo-1577805947697-89e18249d767?w=600&fm=webp&fit=crop&q=80' },
+      { id: 'sh-6', name: 'Banana Smoothie', price: 129, rating: 4.7, isVeg: true, restaurant: 'Juice Junction', description: 'Ripe bananas blended with Greek yogurt, honey and cinnamon powder.', image: 'https://images.unsplash.com/photo-1577805947697-89e18249d767?w=600&fm=webp&fit=crop&q=80' },
+      { id: 'sh-7', name: 'Strawberry Smoothie', price: 139, rating: 4.8, isVeg: true, restaurant: 'Fit Food Co', description: 'Fresh strawberries, almond milk and chia seeds blended smooth.', image: 'https://images.unsplash.com/photo-1577805947697-89e18249d767?w=600&fm=webp&fit=crop&q=80' },
+      { id: 'sh-8', name: 'Mango Smoothie', price: 139, rating: 4.8, isVeg: true, restaurant: 'The Green Bowl', description: 'Tropical mango smoothie with coconut water, yogurt and flaxseed.', image: 'https://images.unsplash.com/photo-1577805947697-89e18249d767?w=600&fm=webp&fit=crop&q=80' },
+      { id: 'sh-9', name: 'Fruit Smoothie', price: 149, rating: 4.8, isVeg: true, restaurant: 'Fit Food Co', description: 'Antioxidant mix of berries, bananas, orange juice and honey.', image: 'https://images.unsplash.com/photo-1577805947697-89e18249d767?w=600&fm=webp&fit=crop&q=80' },
+      { id: 'sh-10', name: 'Thick Shake', price: 169, rating: 4.9, isVeg: true, restaurant: 'The ThickShake Factory', description: 'Ultra-dense spoonable shake loaded with brownie crumbles and caramel.', image: 'https://images.unsplash.com/photo-1577805947697-89e18249d767?w=600&fm=webp&fit=crop&q=80' }
     ]
   },
   {
     id: 'sweets',
     name: 'Sweets',
-    image: 'https://images.unsplash.com/photo-1599488615731-7e5c2823ff28?w=600&auto=format&fit=crop&q=80',
+    image: 'https://images.unsplash.com/photo-1599488615731-7e5c2823ff28?w=600&fm=webp&fit=crop&q=80',
     tagline: 'Desi ghee Mysore pak, silver leaf kaju katlis, hot jalebis & royal laddus',
     items: [
-      { id: 'sw-1', name: 'Laddu', price: 99, rating: 4.8, isVeg: true, restaurant: 'Tirupati Sweets', description: 'Boondi laddu made in pure cow ghee with cashews, raisins and cardamom.', image: 'https://images.unsplash.com/photo-1599488615731-7e5c2823ff28?w=600&auto=format&fit=crop&q=80' },
-      { id: 'sw-2', name: 'Jangiri', price: 89, rating: 4.7, isVeg: true, restaurant: 'Grand Sweets', description: 'Intricately swirled urad dal dessert soaked in saffron infused sugar syrup.', image: 'https://images.unsplash.com/photo-1599488615731-7e5c2823ff28?w=600&auto=format&fit=crop&q=80' },
-      { id: 'sw-3', name: 'Mysore Pak', price: 129, rating: 4.9, isVeg: true, restaurant: 'Sri Krishna Sweets', description: 'Melt-in-your-mouth Mysore pak made with roasted gram flour and pure desi ghee.', image: 'https://images.unsplash.com/photo-1599488615731-7e5c2823ff28?w=600&auto=format&fit=crop&q=80' },
+      { id: 'sw-1', name: 'Laddu', price: 99, rating: 4.8, isVeg: true, restaurant: 'Tirupati Sweets', description: 'Boondi laddu made in pure cow ghee with cashews, raisins and cardamom.', image: 'https://images.unsplash.com/photo-1599488615731-7e5c2823ff28?w=600&fm=webp&fit=crop&q=80' },
+      { id: 'sw-2', name: 'Jangiri', price: 89, rating: 4.7, isVeg: true, restaurant: 'Grand Sweets', description: 'Intricately swirled urad dal dessert soaked in saffron infused sugar syrup.', image: 'https://images.unsplash.com/photo-1599488615731-7e5c2823ff28?w=600&fm=webp&fit=crop&q=80' },
+      { id: 'sw-3', name: 'Mysore Pak', price: 129, rating: 4.9, isVeg: true, restaurant: 'Sri Krishna Sweets', description: 'Melt-in-your-mouth Mysore pak made with roasted gram flour and pure desi ghee.', image: 'https://images.unsplash.com/photo-1599488615731-7e5c2823ff28?w=600&fm=webp&fit=crop&q=80' },
       { id: 'sw-4', name: 'Gulab Jamun', price: 79, rating: 4.9, isVeg: true, restaurant: 'Haldirams Sweets', description: 'Four large hot gulab jamuns steeped in fragrant rose petal syrup.', image: localImages.catDessert },
-      { id: 'sw-5', name: 'Jalebi', price: 69, rating: 4.8, isVeg: true, restaurant: 'Old Famous Jalebi Wala', description: 'Crispy spiral pretzel sweets fried in desi ghee and dipped in hot saffron syrup.', image: 'https://images.unsplash.com/photo-1599488615731-7e5c2823ff28?w=600&auto=format&fit=crop&q=80' },
-      { id: 'sw-6', name: 'Kaju Katli', price: 199, rating: 4.9, isVeg: true, restaurant: 'Haldirams Sweets', description: 'Diamond cut premium cashew fudge decorated with pure edible silver vark.', image: 'https://images.unsplash.com/photo-1599488615731-7e5c2823ff28?w=600&auto=format&fit=crop&q=80' },
-      { id: 'sw-7', name: 'Rasgulla', price: 79, rating: 4.8, isVeg: true, restaurant: 'K.C. Das Sweets', description: 'Spongy snow-white chenna balls floating in light cardamom sugar syrup.', image: 'https://images.unsplash.com/photo-1599488615731-7e5c2823ff28?w=600&auto=format&fit=crop&q=80' },
-      { id: 'sw-8', name: 'Halwa', price: 119, rating: 4.8, isVeg: true, restaurant: 'Tirunelveli Halwa Mess', description: 'Famous dark wheat halwa simmering with clarified butter and crunchy cashews.', image: 'https://images.unsplash.com/photo-1599488615731-7e5c2823ff28?w=600&auto=format&fit=crop&q=80' },
-      { id: 'sw-9', name: 'Peda', price: 89, rating: 4.7, isVeg: true, restaurant: 'Mathura Peda Store', description: 'Caramelized reduced milk mawa discs with pistachios and nutmeg aroma.', image: 'https://images.unsplash.com/photo-1599488615731-7e5c2823ff28?w=600&auto=format&fit=crop&q=80' },
-      { id: 'sw-10', name: 'Soan Papdi', price: 89, rating: 4.6, isVeg: true, restaurant: 'Haldirams Sweets', description: 'Crisp, flaky and fibrous dessert that melts like cotton in the mouth.', image: 'https://images.unsplash.com/photo-1599488615731-7e5c2823ff28?w=600&auto=format&fit=crop&q=80' }
+      { id: 'sw-5', name: 'Jalebi', price: 69, rating: 4.8, isVeg: true, restaurant: 'Old Famous Jalebi Wala', description: 'Crispy spiral pretzel sweets fried in desi ghee and dipped in hot saffron syrup.', image: 'https://images.unsplash.com/photo-1599488615731-7e5c2823ff28?w=600&fm=webp&fit=crop&q=80' },
+      { id: 'sw-6', name: 'Kaju Katli', price: 199, rating: 4.9, isVeg: true, restaurant: 'Haldirams Sweets', description: 'Diamond cut premium cashew fudge decorated with pure edible silver vark.', image: 'https://images.unsplash.com/photo-1599488615731-7e5c2823ff28?w=600&fm=webp&fit=crop&q=80' },
+      { id: 'sw-7', name: 'Rasgulla', price: 79, rating: 4.8, isVeg: true, restaurant: 'K.C. Das Sweets', description: 'Spongy snow-white chenna balls floating in light cardamom sugar syrup.', image: 'https://images.unsplash.com/photo-1599488615731-7e5c2823ff28?w=600&fm=webp&fit=crop&q=80' },
+      { id: 'sw-8', name: 'Halwa', price: 119, rating: 4.8, isVeg: true, restaurant: 'Tirunelveli Halwa Mess', description: 'Famous dark wheat halwa simmering with clarified butter and crunchy cashews.', image: 'https://images.unsplash.com/photo-1599488615731-7e5c2823ff28?w=600&fm=webp&fit=crop&q=80' },
+      { id: 'sw-9', name: 'Peda', price: 89, rating: 4.7, isVeg: true, restaurant: 'Mathura Peda Store', description: 'Caramelized reduced milk mawa discs with pistachios and nutmeg aroma.', image: 'https://images.unsplash.com/photo-1599488615731-7e5c2823ff28?w=600&fm=webp&fit=crop&q=80' },
+      { id: 'sw-10', name: 'Soan Papdi', price: 89, rating: 4.6, isVeg: true, restaurant: 'Haldirams Sweets', description: 'Crisp, flaky and fibrous dessert that melts like cotton in the mouth.', image: 'https://images.unsplash.com/photo-1599488615731-7e5c2823ff28?w=600&fm=webp&fit=crop&q=80' }
     ]
   },
   {
@@ -432,7 +432,7 @@ export const ALL_30_CATEGORIES = [
       { id: 'cnt-3', name: 'Steak', price: 429, rating: 4.9, isVeg: false, restaurant: 'Smoky Bar & Bistro', description: 'Prime tenderloin steak cooked medium rare with creamy black peppercorn sauce.', image: localImages.heroBurger },
       { id: 'cnt-4', name: 'Mashed Potato', price: 129, rating: 4.7, isVeg: true, restaurant: 'The Bistro', description: 'Silky smooth whipped Idaho potatoes with garlic herb butter and cream.', image: localImages.heroPasta },
       { id: 'cnt-5', name: 'Roasted Vegetables', price: 149, rating: 4.6, isVeg: true, restaurant: 'The Green Bowl', description: 'Oven roasted zucchini, baby carrots, bell peppers and asparagus with thyme.', image: localImages.grocBroccoli },
-      { id: 'cnt-6', name: 'Continental Meals', price: 349, rating: 4.8, isVeg: false, restaurant: 'The Bistro', description: 'Platter of roast chicken, herb garlic rice, sautÃ©ed greens and mushroom jus.', image: localImages.heroPasta },
+      { id: 'cnt-6', name: 'Continental Meals', price: 349, rating: 4.8, isVeg: false, restaurant: 'The Bistro', description: 'Platter of roast chicken, herb garlic rice, sautéed greens and mushroom jus.', image: localImages.heroPasta },
       { id: 'cnt-7', name: 'Baked Dishes', price: 249, rating: 4.8, isVeg: true, restaurant: 'Trattoria Bella', description: 'Creamy au gratin with corn, broccoli, penne pasta and melted parmesan crust.', image: localImages.heroPasta },
       { id: 'cnt-8', name: 'Creamy Soups', price: 139, rating: 4.7, isVeg: true, restaurant: 'The Soup Spoon', description: 'Velvety roasted cream of wild mushroom soup served with warm garlic croutons.', image: localImages.heroPasta }
     ]
@@ -444,10 +444,10 @@ export const ALL_30_CATEGORIES = [
     tagline: 'Handmade pastas, slow-simmered bolognese, creamy alfredo & artisan risotto',
     items: [
       { id: 'it-1', name: 'Pasta', price: 249, rating: 4.8, isVeg: true, restaurant: 'Trattoria Bella', description: 'Al dente penne pasta tossed in fiery arrabbiata tomato sauce with parmesan.', image: localImages.heroPasta },
-      { id: 'it-2', name: 'White Sauce Pasta', price: 269, rating: 4.9, isVeg: true, restaurant: 'Little Italy', description: 'Penne in rich creamy bechamel sauce with sautÃ©ed mushrooms and sweet corn.', image: localImages.catPasta },
+      { id: 'it-2', name: 'White Sauce Pasta', price: 269, rating: 4.9, isVeg: true, restaurant: 'Little Italy', description: 'Penne in rich creamy bechamel sauce with sautéed mushrooms and sweet corn.', image: localImages.catPasta },
       { id: 'it-3', name: 'Red Sauce Pasta', price: 249, rating: 4.7, isVeg: true, restaurant: 'Trattoria Bella', description: 'Spaghetti in San Marzano plum tomato sauce with fresh basil and olive oil.', image: localImages.heroPasta },
       { id: 'it-4', name: 'Alfredo Pasta', price: 289, rating: 4.9, isVeg: false, restaurant: 'Little Italy', description: 'Fettuccine pasta in decadent heavy cream, butter and parmesan with grilled chicken.', image: localImages.catPasta },
-      { id: 'it-5', name: 'Lasagna', price: 319, rating: 4.9, isVeg: false, restaurant: 'Trattoria Bella', description: 'Layered sheet pasta with minced chicken ragÃ¹, bÃ©chamel and bubbling mozzarella.', image: localImages.heroPasta },
+      { id: 'it-5', name: 'Lasagna', price: 319, rating: 4.9, isVeg: false, restaurant: 'Trattoria Bella', description: 'Layered sheet pasta with minced chicken ragù, béchamel and bubbling mozzarella.', image: localImages.heroPasta },
       { id: 'it-6', name: 'Ravioli', price: 299, rating: 4.8, isVeg: true, restaurant: 'Tuscany Garden', description: 'Handmade pasta pillows stuffed with ricotta and spinach in sage butter sauce.', image: localImages.catPasta },
       { id: 'it-7', name: 'Garlic Bread', price: 129, rating: 4.8, isVeg: true, restaurant: 'Trattoria Bella', description: 'Crunchy artisan loaf with roasted garlic herb butter and cheese pull.', image: localImages.grocBaguette },
       { id: 'it-8', name: 'Risotto', price: 329, rating: 4.8, isVeg: true, restaurant: 'Tuscany Garden', description: 'Creamy arborio rice slow cooked with porcini broth, white wine and parmesan.', image: localImages.heroPasta }
@@ -456,54 +456,54 @@ export const ALL_30_CATEGORIES = [
   {
     id: 'mexican',
     name: 'Mexican',
-    image: 'https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=600&auto=format&fit=crop&q=80',
+    image: 'https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=600&fm=webp&fit=crop&q=80',
     tagline: 'Crunchy tacos, stuffed burritos, melted quesadillas & zesty guacamole',
     items: [
-      { id: 'mx-1', name: 'Tacos', price: 169, rating: 4.8, isVeg: false, restaurant: 'Taco Bell Express', description: 'Trio of crispy corn taco shells filled with seasoned beef/chicken, lettuce and cheese.', image: 'https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=600&auto=format&fit=crop&q=80' },
-      { id: 'mx-2', name: 'Burritos', price: 219, rating: 4.9, isVeg: false, restaurant: 'California Burrito', description: 'Giant flour tortilla stuffed with cilantro lime rice, pinto beans, salsa and meat.', image: 'https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=600&auto=format&fit=crop&q=80' },
-      { id: 'mx-3', name: 'Quesadillas', price: 189, rating: 4.8, isVeg: true, restaurant: 'Taco Hub', description: 'Toasted flour tortilla folded over melted Monterey Jack cheese and fajita peppers.', image: 'https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=600&auto=format&fit=crop&q=80' },
+      { id: 'mx-1', name: 'Tacos', price: 169, rating: 4.8, isVeg: false, restaurant: 'Taco Bell Express', description: 'Trio of crispy corn taco shells filled with seasoned beef/chicken, lettuce and cheese.', image: 'https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=600&fm=webp&fit=crop&q=80' },
+      { id: 'mx-2', name: 'Burritos', price: 219, rating: 4.9, isVeg: false, restaurant: 'California Burrito', description: 'Giant flour tortilla stuffed with cilantro lime rice, pinto beans, salsa and meat.', image: 'https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=600&fm=webp&fit=crop&q=80' },
+      { id: 'mx-3', name: 'Quesadillas', price: 189, rating: 4.8, isVeg: true, restaurant: 'Taco Hub', description: 'Toasted flour tortilla folded over melted Monterey Jack cheese and fajita peppers.', image: 'https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=600&fm=webp&fit=crop&q=80' },
       { id: 'mx-4', name: 'Nachos', price: 159, rating: 4.8, isVeg: true, restaurant: 'California Burrito', description: 'Loaded corn tortilla chips with warm queso, black beans, pico de gallo and sour cream.', image: localImages.heroFries },
-      { id: 'mx-5', name: 'Mexican Rice', price: 169, rating: 4.7, isVeg: true, restaurant: 'Taco Hub', description: 'Fragrant long grain rice cooked with tomatoes, jalapeÃ±os, cumin and corn.', image: 'https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=600&auto=format&fit=crop&q=80' },
-      { id: 'mx-6', name: 'Enchiladas', price: 249, rating: 4.8, isVeg: false, restaurant: 'Cantina Mexicana', description: 'Corn tortillas rolled around shredded chicken, baked in red enchilada sauce.', image: 'https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=600&auto=format&fit=crop&q=80' },
-      { id: 'mx-7', name: 'Fajitas', price: 279, rating: 4.9, isVeg: false, restaurant: 'Cantina Mexicana', description: 'Sizzling skillet of sliced chicken/steak with grilled onions, peppers and warm tortillas.', image: 'https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=600&auto=format&fit=crop&q=80' }
+      { id: 'mx-5', name: 'Mexican Rice', price: 169, rating: 4.7, isVeg: true, restaurant: 'Taco Hub', description: 'Fragrant long grain rice cooked with tomatoes, jalapeños, cumin and corn.', image: 'https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=600&fm=webp&fit=crop&q=80' },
+      { id: 'mx-6', name: 'Enchiladas', price: 249, rating: 4.8, isVeg: false, restaurant: 'Cantina Mexicana', description: 'Corn tortillas rolled around shredded chicken, baked in red enchilada sauce.', image: 'https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=600&fm=webp&fit=crop&q=80' },
+      { id: 'mx-7', name: 'Fajitas', price: 279, rating: 4.9, isVeg: false, restaurant: 'Cantina Mexicana', description: 'Sizzling skillet of sliced chicken/steak with grilled onions, peppers and warm tortillas.', image: 'https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=600&fm=webp&fit=crop&q=80' }
     ]
   },
   {
     id: 'japanese',
     name: 'Japanese',
-    image: 'https://images.unsplash.com/photo-1579871494447-9811cf80d66c?w=600&auto=format&fit=crop&q=80',
+    image: 'https://images.unsplash.com/photo-1579871494447-9811cf80d66c?w=600&fm=webp&fit=crop&q=80',
     tagline: 'Artisan sushi rolls, rich ramen broth bowls, crispy tempura & bento boxes',
     items: [
-      { id: 'jp-1', name: 'Sushi', price: 349, rating: 4.9, isVeg: false, restaurant: 'Tokyo Izakaya', description: 'Eight pieces of salmon and avocado maki rolls with pickled ginger and wasabi.', image: 'https://images.unsplash.com/photo-1579871494447-9811cf80d66c?w=600&auto=format&fit=crop&q=80' },
-      { id: 'jp-2', name: 'Ramen', price: 329, rating: 4.9, isVeg: false, restaurant: 'Ramen Ya', description: 'Rich 12-hour tonkotsu or miso broth with ramen noodles, soft boiled egg and nori.', image: 'https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=600&auto=format&fit=crop&q=80' },
-      { id: 'jp-3', name: 'Tempura', price: 289, rating: 4.8, isVeg: false, restaurant: 'Tokyo Izakaya', description: 'Light and airy batter fried prawns and seasonal vegetables with tentsuyu dip.', image: 'https://images.unsplash.com/photo-1579871494447-9811cf80d66c?w=600&auto=format&fit=crop&q=80' },
+      { id: 'jp-1', name: 'Sushi', price: 349, rating: 4.9, isVeg: false, restaurant: 'Tokyo Izakaya', description: 'Eight pieces of salmon and avocado maki rolls with pickled ginger and wasabi.', image: 'https://images.unsplash.com/photo-1579871494447-9811cf80d66c?w=600&fm=webp&fit=crop&q=80' },
+      { id: 'jp-2', name: 'Ramen', price: 329, rating: 4.9, isVeg: false, restaurant: 'Ramen Ya', description: 'Rich 12-hour tonkotsu or miso broth with ramen noodles, soft boiled egg and nori.', image: 'https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=600&fm=webp&fit=crop&q=80' },
+      { id: 'jp-3', name: 'Tempura', price: 289, rating: 4.8, isVeg: false, restaurant: 'Tokyo Izakaya', description: 'Light and airy batter fried prawns and seasonal vegetables with tentsuyu dip.', image: 'https://images.unsplash.com/photo-1579871494447-9811cf80d66c?w=600&fm=webp&fit=crop&q=80' },
       { id: 'jp-4', name: 'Udon Noodles', price: 299, rating: 4.7, isVeg: false, restaurant: 'Ramen Ya', description: 'Thick chewy wheat udon noodles in dashi broth with tempura flakes and scallions.', image: localImages.dishNoodles },
-      { id: 'jp-5', name: 'Bento Box', price: 399, rating: 4.9, isVeg: false, restaurant: 'Tokyo Izakaya', description: 'Complete lunch box with chicken teriyaki, steamed rice, gyoza, salad and miso soup.', image: 'https://images.unsplash.com/photo-1579871494447-9811cf80d66c?w=600&auto=format&fit=crop&q=80' },
+      { id: 'jp-5', name: 'Bento Box', price: 399, rating: 4.9, isVeg: false, restaurant: 'Tokyo Izakaya', description: 'Complete lunch box with chicken teriyaki, steamed rice, gyoza, salad and miso soup.', image: 'https://images.unsplash.com/photo-1579871494447-9811cf80d66c?w=600&fm=webp&fit=crop&q=80' },
       { id: 'jp-6', name: 'Teriyaki Chicken', price: 279, rating: 4.8, isVeg: false, restaurant: 'Bento Express', description: 'Grilled chicken glazed with sweet savory mirin teriyaki glaze with sesame seeds.', image: localImages.dishWings }
     ]
   },
   {
     id: 'korean',
     name: 'Korean',
-    image: 'https://images.unsplash.com/photo-1553163147-622ab57be1c7?w=600&auto=format&fit=crop&q=80',
+    image: 'https://images.unsplash.com/photo-1553163147-622ab57be1c7?w=600&fm=webp&fit=crop&q=80',
     tagline: 'Crispy double-fried Korean chicken, sizzling bibimbap, spicy tteokbokki & BBQ',
     items: [
-      { id: 'kr-1', name: 'Korean Fried Chicken', price: 299, rating: 4.9, isVeg: false, restaurant: 'K-Town Chicken', description: 'Ultra-crunchy double fried chicken tossed in sweet spicy gochujang glaze.', image: 'https://images.unsplash.com/photo-1553163147-622ab57be1c7?w=600&auto=format&fit=crop&q=80' },
+      { id: 'kr-1', name: 'Korean Fried Chicken', price: 299, rating: 4.9, isVeg: false, restaurant: 'K-Town Chicken', description: 'Ultra-crunchy double fried chicken tossed in sweet spicy gochujang glaze.', image: 'https://images.unsplash.com/photo-1553163147-622ab57be1c7?w=600&fm=webp&fit=crop&q=80' },
       { id: 'kr-2', name: 'Korean Noodles', price: 249, rating: 4.8, isVeg: false, restaurant: 'Seoul Street Food', description: 'Spicy Shin Ramyun style noodles with egg, kimchi and spring onions.', image: localImages.dishNoodles },
-      { id: 'kr-3', name: 'Kimchi Rice', price: 219, rating: 4.8, isVeg: true, restaurant: 'K-Town Chicken', description: 'Wok tossed rice with aged spicy kimchi, sesame oil and topped with fried egg.', image: 'https://images.unsplash.com/photo-1553163147-622ab57be1c7?w=600&auto=format&fit=crop&q=80' },
-      { id: 'kr-4', name: 'Bibimbap', price: 289, rating: 4.9, isVeg: false, restaurant: 'Seoul Kitchen', description: 'Warm rice bowl topped with seasoned vegetables, beef/tofu and fried egg with gochujang.', image: 'https://images.unsplash.com/photo-1553163147-622ab57be1c7?w=600&auto=format&fit=crop&q=80' },
-      { id: 'kr-5', name: 'Korean BBQ', price: 399, rating: 4.9, isVeg: false, restaurant: 'Seoul BBQ House', description: 'Marinated beef bulgogi or pork belly strips with lettuce wraps and ssamjang.', image: 'https://images.unsplash.com/photo-1553163147-622ab57be1c7?w=600&auto=format&fit=crop&q=80' },
-      { id: 'kr-6', name: 'Tteokbokki', price: 229, rating: 4.7, isVeg: true, restaurant: 'Seoul Street Food', description: 'Chewy cylinder rice cakes and fish cakes simmered in sweet spicy red chilli sauce.', image: 'https://images.unsplash.com/photo-1553163147-622ab57be1c7?w=600&auto=format&fit=crop&q=80' }
+      { id: 'kr-3', name: 'Kimchi Rice', price: 219, rating: 4.8, isVeg: true, restaurant: 'K-Town Chicken', description: 'Wok tossed rice with aged spicy kimchi, sesame oil and topped with fried egg.', image: 'https://images.unsplash.com/photo-1553163147-622ab57be1c7?w=600&fm=webp&fit=crop&q=80' },
+      { id: 'kr-4', name: 'Bibimbap', price: 289, rating: 4.9, isVeg: false, restaurant: 'Seoul Kitchen', description: 'Warm rice bowl topped with seasoned vegetables, beef/tofu and fried egg with gochujang.', image: 'https://images.unsplash.com/photo-1553163147-622ab57be1c7?w=600&fm=webp&fit=crop&q=80' },
+      { id: 'kr-5', name: 'Korean BBQ', price: 399, rating: 4.9, isVeg: false, restaurant: 'Seoul BBQ House', description: 'Marinated beef bulgogi or pork belly strips with lettuce wraps and ssamjang.', image: 'https://images.unsplash.com/photo-1553163147-622ab57be1c7?w=600&fm=webp&fit=crop&q=80' },
+      { id: 'kr-6', name: 'Tteokbokki', price: 229, rating: 4.7, isVeg: true, restaurant: 'Seoul Street Food', description: 'Chewy cylinder rice cakes and fish cakes simmered in sweet spicy red chilli sauce.', image: 'https://images.unsplash.com/photo-1553163147-622ab57be1c7?w=600&fm=webp&fit=crop&q=80' }
     ]
   },
   {
     id: 'arabian',
     name: 'Arabian',
-    image: 'https://images.unsplash.com/photo-1544025162-d76694265947?w=600&auto=format&fit=crop&q=80',
+    image: 'https://images.unsplash.com/photo-1544025162-d76694265947?w=600&fm=webp&fit=crop&q=80',
     tagline: 'Smoky charcoal mandi, juicy rotisserie shawarma, tender kabsa & creamy hummus',
     items: [
-      { id: 'ar-1', name: 'Chicken Shawarma', price: 149, rating: 4.9, isVeg: false, restaurant: 'Al Taza Shawarma', description: 'Thinly sliced spit-roasted chicken rolled in rumali roti with garlic toum and pickles.', image: 'https://images.unsplash.com/photo-1544025162-d76694265947?w=600&auto=format&fit=crop&q=80' },
-      { id: 'ar-2', name: 'Beef Shawarma', price: 169, rating: 4.8, isVeg: false, restaurant: 'Al Taza Shawarma', description: 'Juicy spiced beef strips with tahini sauce and sumac onions in pita bread.', image: 'https://images.unsplash.com/photo-1544025162-d76694265947?w=600&auto=format&fit=crop&q=80' },
+      { id: 'ar-1', name: 'Chicken Shawarma', price: 149, rating: 4.9, isVeg: false, restaurant: 'Al Taza Shawarma', description: 'Thinly sliced spit-roasted chicken rolled in rumali roti with garlic toum and pickles.', image: 'https://images.unsplash.com/photo-1544025162-d76694265947?w=600&fm=webp&fit=crop&q=80' },
+      { id: 'ar-2', name: 'Beef Shawarma', price: 169, rating: 4.8, isVeg: false, restaurant: 'Al Taza Shawarma', description: 'Juicy spiced beef strips with tahini sauce and sumac onions in pita bread.', image: 'https://images.unsplash.com/photo-1544025162-d76694265947?w=600&fm=webp&fit=crop&q=80' },
       { id: 'ar-3', name: 'Chicken Mandi', price: 319, rating: 4.9, isVeg: false, restaurant: 'Bait Al Mandi', description: 'Traditional Yemeni smoked rice cooked over pit with tender fall-off-the-bone chicken.', image: localImages.catBiryani },
       { id: 'ar-4', name: 'Mutton Mandi', price: 429, rating: 4.9, isVeg: false, restaurant: 'Bait Al Mandi', description: 'Slow cooked tender lamb shank over aromatic long grain spiced mandi rice.', image: localImages.resBiryani },
       { id: 'ar-5', name: 'Chicken Kabsa', price: 299, rating: 4.8, isVeg: false, restaurant: 'Arabian Nights', description: 'Saudi national dish of fragrant tomato-spiced rice with roasted half chicken.', image: localImages.catBiryani },
@@ -524,12 +524,12 @@ export const ALL_30_CATEGORIES = [
       { id: 'cb-2', name: 'Burger Combo', price: 249, rating: 4.8, isVeg: false, restaurant: 'Burger Barn & Grill', description: 'Crispy Chicken Burger + Medium Peri Peri Fries + 300ml Cold Drink.', image: localImages.heroBurger },
       { id: 'cb-3', name: 'Pizza Combo', price: 429, rating: 4.9, isVeg: true, restaurant: 'Trattoria Bella', description: 'Medium Farmhouse Pizza + Cheesy Garlic Bread (4 pcs) + Coke Can.', image: localImages.catPizza },
       { id: 'cb-4', name: 'Fried Chicken Combo', price: 379, rating: 4.9, isVeg: false, restaurant: 'Crunchy Shack', description: '4 Pcs Crispy Fried Chicken + Fries + Coleslaw + 2 Dips + 2 Drinks.', image: localImages.dishWings },
-      { id: 'cb-5', name: 'Meals Combo', price: 229, rating: 4.8, isVeg: true, restaurant: 'Saravana Bhavan', description: 'Mini Thali + Medu Vada + Gulab Jamun + Filter Coffee.', image: 'https://images.unsplash.com/photo-1610057099443-fde8c4d50f91?w=600&auto=format&fit=crop&q=80' },
-      { id: 'cb-6', name: 'Breakfast Combo', price: 149, rating: 4.8, isVeg: true, restaurant: 'MTR 1924', description: 'Masala Dosa + 1 Idli + 1 Medu Vada + Filter Coffee.', image: 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=600&auto=format&fit=crop&q=80' },
+      { id: 'cb-5', name: 'Meals Combo', price: 229, rating: 4.8, isVeg: true, restaurant: 'Saravana Bhavan', description: 'Mini Thali + Medu Vada + Gulab Jamun + Filter Coffee.', image: 'https://images.unsplash.com/photo-1610057099443-fde8c4d50f91?w=600&fm=webp&fit=crop&q=80' },
+      { id: 'cb-6', name: 'Breakfast Combo', price: 149, rating: 4.8, isVeg: true, restaurant: 'MTR 1924', description: 'Masala Dosa + 1 Idli + 1 Medu Vada + Filter Coffee.', image: 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=600&fm=webp&fit=crop&q=80' },
       { id: 'cb-7', name: 'Family Combo', price: 899, rating: 4.9, isVeg: false, restaurant: 'Feast Mega Buckets', description: '2 Large Biryanis + 1 Tandoori Chicken + 4 Rotis + 4 Soft Drinks + 4 Gulab Jamuns.', image: localImages.catBiryani },
       { id: 'cb-8', name: 'Couple Combo', price: 499, rating: 4.9, isVeg: false, restaurant: 'The Smash Club', description: '2 Gourmet Burgers + Loaded Cheese Fries + 2 Milkshakes of choice.', image: localImages.heroBurger },
       { id: 'cb-9', name: 'Student Combo', price: 149, rating: 4.7, isVeg: true, restaurant: 'Rolls Mania', description: '1 Paneer Roll + French Fries + Soft Drink with student savings.', image: localImages.catRolls },
-      { id: 'cb-10', name: 'Budget Combo', price: 99, rating: 4.6, isVeg: true, restaurant: 'Chaat Bazaar', description: 'Vada Pav + Samosa + Hot Masala Chai.', image: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?w=600&auto=format&fit=crop&q=80' }
+      { id: 'cb-10', name: 'Budget Combo', price: 99, rating: 4.6, isVeg: true, restaurant: 'Chaat Bazaar', description: 'Vada Pav + Samosa + Hot Masala Chai.', image: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?w=600&fm=webp&fit=crop&q=80' }
     ]
   }
 ];

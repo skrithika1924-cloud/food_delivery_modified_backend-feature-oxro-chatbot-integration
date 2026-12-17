@@ -82,7 +82,7 @@ router.post('/auth/register', async (req, res) => {
       baseDeliveryFee: 0,
       offer: '20% OFF Welcome Deal',
       pureVeg: restaurantType === 'Veg',
-      image: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=600&auto=format&fit=crop&q=80',
+      image: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=600&fm=webp&fit=crop&q=80',
       menu: [
         {
           id: `item-${newId}-1`,
@@ -91,7 +91,7 @@ router.post('/auth/register', async (req, res) => {
           rating: 5.0,
           isVeg: restaurantType === 'Veg',
           description: 'Specialty creation freshly prepared using authentic house ingredients.',
-          image: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&auto=format&fit=crop&q=80'
+          image: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&fm=webp&fit=crop&q=80'
         }
       ]
     };
@@ -289,7 +289,7 @@ router.post('/menu', authenticatePartner, async (req, res) => {
       categoryName: categoryName || 'Main Dishes',
       rating: 5.0,
       isAvailable: true,
-      image: image || 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&auto=format&fit=crop&q=80'
+      image: image || 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&fm=webp&fit=crop&q=80'
     };
 
     if (!discoveryData.restaurants[restIndex].menu) {

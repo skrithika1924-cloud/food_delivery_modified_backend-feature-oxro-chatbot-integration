@@ -1,7 +1,7 @@
 import express from 'express';
 import { getAuthenticatedSupabaseClient, getSupabaseClient } from '../config/db.js';
 import { requireSupabaseAuth } from '../middleware/authMiddleware.js';
-import { resolveCustomerId } from '../data/customerSync.js';
+import { resolveCustomerId, syncCustomerRecord } from '../data/customerSync.js';
 
 const TABLE = 'customer_addresses';
 
@@ -218,18 +218,18 @@ router.post('/', async (req, res) => {
         const client = getSupabaseClient();
         const custId = resolveCustomerId({ customerId: userId, email: req.authUser?.email });
 
-        // Ensure customer record exists to satisfy foreign key constraint
-        try {
-          await client.from('customers').upsert({
-            customer_id: custId,
-            email: req.authUser?.email || null,
-            name: address.full_name || null,
-            phone: address.phone || null,
-            updated_at: new Date().toISOString()
-          }, { onConflict: 'customer_id' });
-        } catch (custErr) {
-          console.warn('Customer upsert notice:', custErr.message);
-        }
+        // Ensure customer record exists to satisfy foreign key constraint without overwriting profile details
+        const { data: existingCust } = await client
+          .from('customers')
+          .select('customer_id, name, phone')
+          .eq('customer_id', custId)
+          .maybeSingle();
+        await syncCustomerRecord({
+          customerId: custId,
+          email: req.authUser?.email,
+          name: existingCust?.name || address.full_name,
+          phone: existingCust?.phone || address.phone
+        });
 
         const rowId = String(Date.now() * 1000 + Math.floor(Math.random() * 1000));
         const { data: fallbackData, error: fallbackErr } = await client
@@ -254,6 +254,13 @@ router.post('/', async (req, res) => {
           .single();
         if (fallbackErr) throw fallbackErr;
         savedRow = toApiFromAddressesRow(fallbackData);
+        if (isDefault) {
+          await syncCustomerRecord({
+            customerId: custId,
+            email: req.authUser?.email,
+            defaultAddressId: savedRow.id
+          });
+        }
       } else {
         throw insertErr;
       }
@@ -342,6 +349,13 @@ router.put('/:id', async (req, res) => {
           .single();
         if (fbErr) throw fbErr;
         updated = toApiFromAddressesRow(fbUpdated);
+        if (isDefault) {
+          await syncCustomerRecord({
+            customerId: resolveCustomerId({ customerId: userId, email: req.authUser?.email }),
+            email: req.authUser?.email,
+            defaultAddressId: updated.id
+          });
+        }
       } else {
         throw updateErr;
       }
@@ -403,6 +417,11 @@ router.put('/:id/default', async (req, res) => {
           .from('addresses')
           .update({ is_default: true, updated_at: new Date().toISOString() })
           .eq('id', req.params.id);
+        await syncCustomerRecord({
+          customerId: resolveCustomerId({ customerId: userId, email: req.authUser?.email }),
+          email: req.authUser?.email,
+          defaultAddressId: req.params.id
+        });
       } else {
         throw err;
       }
@@ -487,6 +506,14 @@ router.delete('/:id', async (req, res) => {
         }
       }
       addresses = await loadAddresses(supabase, userId, req.authUser.email);
+    }
+
+    if (existing.is_default) {
+      await syncCustomerRecord({
+        customerId: resolveCustomerId({ customerId: userId, email: req.authUser?.email }),
+        email: req.authUser?.email,
+        defaultAddressId: addresses.length > 0 ? addresses[0].id : null
+      });
     }
 
     return res.json({ success: true, addresses });

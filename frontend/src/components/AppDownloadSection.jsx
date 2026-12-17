@@ -171,7 +171,7 @@ export const AppDownloadSection = () => {
               >
                 {/* 3D Commercial Art Image */}
                 <img
-                  src="/app-promo-orange.jpg"
+                  src="/app-promo-orange.webp"
                   alt="oxro Mobile App 3D Showcase"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 select-none"
                   loading="lazy"

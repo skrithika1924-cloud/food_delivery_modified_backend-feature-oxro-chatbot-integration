@@ -5,12 +5,6 @@
  */
 
 import { getStoredToken, getStoredUser } from './authService.js';
-import {
-  calculateDeliveryFeeFromDistance,
-  calculateOrderFees,
-  resolveDistanceKm
-} from './pricing.js';
-import { RESTAURANTS } from '../data/mockData.js';
 
 const API_BASE_URL = (typeof import.meta !== 'undefined' && import.meta?.env?.VITE_API_URL) ||
   (typeof import.meta !== 'undefined' && import.meta?.env?.VITE_API_BASE_URL) ||
@@ -119,138 +113,18 @@ export async function createPaymentOrder(orderPayload) {
     const data = await res.json();
     return { status: res.status, ok: res.ok, ...data };
   } catch (error) {
-    console.warn('[Razorpay Service] Backend server unreachable. Engaging seamless local checkout fallback:', error.message);
-    
-    // Client-side fallback calculation matching backend logic
-    let subtotal = 0;
-    const sanitizedItems = (orderPayload.items || []).map((item) => {
-      const price = Math.max(0, Number(item.price) || 0);
-      const quantity = Math.max(1, Math.floor(Number(item.quantity) || 1));
-      subtotal += price * quantity;
-      return {
-        id: item.id || `dish-${Date.now()}`,
-        name: item.name || 'Food Item',
-        price,
-        quantity,
-        image: item.image || null,
-        restaurantId: item.restaurantId,
-        restaurantName: item.restaurantName
-      };
-    });
-
-    const distanceKm = resolveDistanceKm({
-      items: sanitizedItems,
-      restaurantId: orderPayload.restaurantId,
-      restaurantName: orderPayload.restaurantName,
-      deliveryLat: orderPayload.deliveryLat,
-      deliveryLng: orderPayload.deliveryLng,
-      distanceKm: orderPayload.distanceKm,
-      restaurants: RESTAURANTS
-    });
-    const rawDeliveryFee = calculateDeliveryFeeFromDistance(distanceKm);
-    const baseSmallCartFee = subtotal === 0 || subtotal >= 99 ? 0 : (subtotal < 50 ? 20 : (subtotal <= 69 ? 15 : 10));
-    const {
-      deliveryFee,
-      smallCartFee,
-      platformFee,
-      taxesAndCharges
-    } = calculateOrderFees({
-      subtotal,
-      deliveryFee: rawDeliveryFee,
-      smallCartFee: baseSmallCartFee
-    });
-    const cleanTip = Math.max(0, Math.floor(Number(orderPayload.tip) || 0));
-    const cleanDonation = Math.max(0, Math.floor(Number(orderPayload.donation) || 0));
-    const discount = Math.max(0, Number(orderPayload.appliedDiscount) || 0);
-    const totalAmount = Number(
-      Math.max(0, subtotal - discount + deliveryFee + platformFee + smallCartFee + taxesAndCharges + cleanTip + cleanDonation).toFixed(2)
-    );
-    const cleanWalletUsed = Math.max(0, Number(orderPayload.walletAmountUsed) || 0);
-    const remainingToPay = Number(Math.max(0, totalAmount - cleanWalletUsed).toFixed(2));
-    const internalOrderId = `OXRO-${Math.floor(100000 + Math.random() * 900000)}`;
-
-    const fallbackOrder = {
-      orderId: internalOrderId,
-      customerId: getStoredUser()?.id || 'guest',
-      customerName: orderPayload.customerName || getStoredUser()?.name || 'Valued Customer',
-      customerEmail: orderPayload.customerEmail || getStoredUser()?.email || 'customer@example.com',
-      customerPhone: orderPayload.customerPhone || getStoredUser()?.phone || '+91 98765 43210',
-      items: sanitizedItems,
-      subtotal,
-      discount,
-      couponCode: orderPayload.couponCode || null,
-      deliveryFee,
-      smallCartFee,
-      platformFee,
-      tip: cleanTip,
-      donation: cleanDonation,
-      taxesAndCharges,
-      totalAmount,
-      walletAmountUsed: cleanWalletUsed,
-      remainingAmountToPay: remainingToPay,
-      currency: 'INR',
-      deliveryAddress: orderPayload.deliveryAddress || 'Indiranagar, Bengaluru',
-      paymentMethod: orderPayload.paymentMethod,
-      paymentStatus: (orderPayload.paymentMethod === 'cod' || orderPayload.paymentMethod === 'wallet' || remainingToPay === 0) ? 'paid' : 'created',
-      status: 'confirmed',
-      createdAt: new Date().toISOString()
-    };
-
-    saveLocalOrder(fallbackOrder);
-
-    if (orderPayload.paymentMethod === 'wallet' || cleanWalletUsed >= totalAmount) {
-      return {
-        status: 201,
-        ok: true,
-        success: true,
-        fullyPaidByWallet: true,
-        orderId: internalOrderId,
-        order: fallbackOrder,
-        isClientFallback: true
-      };
-    }
-
-    if (orderPayload.paymentMethod === 'cod') {
-      return {
-        status: 201,
-        ok: true,
-        success: true,
-        isCod: true,
-        orderId: internalOrderId,
-        order: fallbackOrder,
-        isClientFallback: true
-      };
-    }
-
+    console.error('[Razorpay Service] Backend server unreachable:', error.message);
     return {
-      status: 201,
-      ok: true,
-      success: true,
-      orderId: internalOrderId,
-      razorpayOrderId: `order_sim_${Date.now()}`,
-      amount: Math.round(remainingToPay * 100),
-      currency: 'INR',
-      keyId: 'rzp_test_5173oxroFoodDemo',
-      customer: {
-        name: fallbackOrder.customerName,
-        email: fallbackOrder.customerEmail,
-        phone: fallbackOrder.customerPhone
-      },
-      totalAmount,
-      walletAmountUsed: cleanWalletUsed,
-      remainingAmountToPay: remainingToPay,
-      items: sanitizedItems,
-      deliveryAddress: fallbackOrder.deliveryAddress,
-      isSimulated: true,
-      isClientFallback: true,
-      order: fallbackOrder
+      status: 503,
+      ok: false,
+      success: false,
+      message: 'Cannot connect to the backend server to save your order in Supabase. Please start the backend server and try again.'
     };
   }
 }
 
 /**
  * Cryptographically verify payment on backend
- * Includes graceful local fallback if backend is offline
  * @param {Object} verificationPayload
  */
 export async function verifyPayment(verificationPayload) {
@@ -267,28 +141,17 @@ export async function verifyPayment(verificationPayload) {
       body: JSON.stringify(verificationPayload)
     });
     const data = await res.json();
+    if (res.ok && data.success && data.order) {
+      saveLocalOrder(data.order);
+    }
     return { status: res.status, ok: res.ok, ...data };
   } catch (error) {
-    console.warn('[Razorpay Service] Server verification unreachable. Verifying locally:', error.message);
-    const localOrders = getLocalOrders();
-    const existing = localOrders.find((o) => o?.orderId === verificationPayload.orderId);
-    const updated = {
-      ...(existing || {}),
-      orderId: verificationPayload.orderId,
-      paymentStatus: 'paid',
-      status: 'confirmed',
-      razorpayPaymentId: verificationPayload.razorpayPaymentId || `pay_sim_${Date.now()}`,
-      razorpayOrderId: verificationPayload.razorpayOrderId || 'order_sim',
-      paidAt: new Date().toISOString()
-    };
-    saveLocalOrder(updated);
+    console.error('[Razorpay Service] Server verification unreachable:', error.message);
     return {
-      status: 200,
-      ok: true,
-      success: true,
-      isClientFallback: true,
-      message: '🎉 Payment verified successfully! Your order has been placed.',
-      order: updated
+      status: 503,
+      ok: false,
+      success: false,
+      message: 'Cannot reach the backend server to verify payment and save to Supabase. Please check your backend server and retry.'
     };
   }
 }
@@ -323,27 +186,17 @@ export async function simulateOrderPayment(orderId) {
       body: JSON.stringify({ orderId })
     });
     const data = await res.json();
+    if (res.ok && data.success && data.order) {
+      saveLocalOrder(data.order);
+    }
     return { status: res.status, ok: res.ok, ...data };
   } catch (error) {
-    console.warn('[Razorpay Service] Server simulation unreachable. Completing locally:', error.message);
-    const localOrders = getLocalOrders();
-    const existing = localOrders.find((o) => o?.orderId === orderId);
-    const updated = {
-      ...(existing || {}),
-      orderId,
-      paymentStatus: 'paid',
-      status: 'confirmed',
-      razorpayPaymentId: `pay_sim_${Date.now()}`,
-      paidAt: new Date().toISOString()
-    };
-    saveLocalOrder(updated);
+    console.error('[Razorpay Service] Server simulation unreachable:', error.message);
     return {
-      status: 200,
-      ok: true,
-      success: true,
-      isClientFallback: true,
-      message: 'Payment verified successfully.',
-      order: updated
+      status: 503,
+      ok: false,
+      success: false,
+      message: 'Cannot reach the backend server to save test payment in Supabase. Please check your backend server and retry.'
     };
   }
 }
@@ -392,7 +245,7 @@ export async function launchRazorpayCheckout({
     name: 'Oxro Food Delivery',
     description: `Order #${orderData.orderId}`,
     order_id: orderData.razorpayOrderId,
-    image: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=120&auto=format&fit=crop&q=80',
+    image: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=120&fm=webp&fit=crop&q=80',
     prefill: {
       name: finalCustomer.name,
       email: finalCustomer.email,

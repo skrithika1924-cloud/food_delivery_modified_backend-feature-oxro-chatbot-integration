@@ -28,6 +28,7 @@ import {
   detectCurrentCoordinates,
   reverseGeocodeCoordinates,
   geocodeAddressApi,
+  locateCustomTypedAddress,
   searchDeliveryAddress,
   getDetailsFromPlace,
   fetchSavedAddressesApi,
@@ -55,6 +56,7 @@ export const LocationModal = ({
   const [isSearching, setIsSearching] = useState(false);
   const [hasSearched, setHasSearched] = useState(false);
   const [searchError, setSearchError] = useState(null);
+  const [isLocatingTyped, setIsLocatingTyped] = useState(false);
   const searchTimeoutRef = useRef(null);
 
   // GPS Geolocation state
@@ -274,27 +276,98 @@ export const LocationModal = ({
       lng: validLng
     };
 
-    setActiveCoords({ lat: validLat, lng: validLng });
-    setCurrentAddressMeta(meta);
-    setSelectedAddressBanner(meta.formattedAddress);
+    applyLocatedMetaToMap(meta);
     setSearchTerm('');
     setSearchResults([]);
     setHasSearched(false);
     setSearchError(null);
+  };
 
-    // Pre-fill address form fields with resolved place components
-    setNewAddrForm((prev) => ({
-      ...prev,
-      street: meta.street || prev.street,
-      area: meta.area || meta.name || prev.area,
-      city: meta.city || prev.city,
-      state: meta.state || prev.state,
-      pincode: meta.pincode || prev.pincode,
-      landmark: meta.landmark || prev.landmark
-    }));
-
-    // If on mobile, switch to map view to display pin
+  function applyLocatedMetaToMap(meta, { prefillForm = true, recordRecent = true } = {}) {
+    setActiveCoords({ lat: Number(meta.lat), lng: Number(meta.lng) });
+    setCurrentAddressMeta(meta);
+    setSelectedAddressBanner(meta.formattedAddress || meta.name);
+    if (recordRecent) {
+      const updatedRecent = saveRecentLocation(meta);
+      if (Array.isArray(updatedRecent)) setRecentLocations(updatedRecent);
+    }
+    if (prefillForm) {
+      setNewAddrForm((prev) => ({
+        ...prev,
+        street: meta.street || prev.street,
+        area: meta.area || meta.name || prev.area,
+        city: meta.city || prev.city,
+        state: meta.state || prev.state,
+        pincode: meta.pincode || prev.pincode,
+        landmark: meta.landmark || prev.landmark
+      }));
+    }
     setMobileView('map');
+  }
+
+  // Locate a custom typed address directly from the search bar and optionally open Save form
+  const handleLocateTypedSearch = async ({ openSaveForm = false } = {}) => {
+    const clean = searchTerm.trim();
+    if (clean.length < 3) return;
+
+    setIsLocatingTyped(true);
+    setSearchError(null);
+    try {
+      const located = await locateCustomTypedAddress(clean);
+      if (!located) {
+        setSearchError(
+          'Could not pinpoint that typed address. Include an area, city, or 6-digit PIN code.'
+        );
+        return;
+      }
+
+      applyLocatedMetaToMap(located);
+      setSearchResults([]);
+      setHasSearched(false);
+
+      if (openSaveForm && user) {
+        setEditingAddressId(null);
+        setFormError(null);
+        setIsAddingAddress(true);
+      }
+    } catch (err) {
+      setSearchError(err.message || 'Could not locate that typed address.');
+    } finally {
+      setIsLocatingTyped(false);
+    }
+  };
+
+  // Locate the typed fields in "+ Add New Delivery Address" on the map before saving
+  const handleLocateFormAddress = async () => {
+    const parts = [newAddrForm.street, newAddrForm.area, newAddrForm.city, newAddrForm.state, newAddrForm.pincode]
+      .map((p) => p.trim())
+      .filter(Boolean);
+    if (parts.length === 0) {
+      setFormError('Enter your street, area, city, or PIN code to locate on the map.');
+      return null;
+    }
+
+    setIsLocatingTyped(true);
+    setFormError(null);
+    try {
+      const located = await locateCustomTypedAddress(parts.join(', '), { enrichMissing: false });
+      if (!located) {
+        setFormError('Could not auto-locate that exact street; you can drag the map pin manually.');
+        return null;
+      }
+      const formFull = [newAddrForm.flat, ...parts].filter(Boolean).join(', ');
+      applyLocatedMetaToMap(
+        {
+          ...located,
+          name: newAddrForm.area.trim() || located.name,
+          formattedAddress: formFull || located.formattedAddress
+        },
+        { prefillForm: false, recordRecent: false }
+      );
+      return located;
+    } finally {
+      setIsLocatingTyped(false);
+    }
   };
 
   // 3. Select Saved Address: move map to address point
@@ -404,28 +477,47 @@ export const LocationModal = ({
       return;
     }
 
-    const newAddressItem = {
-      label: newAddrForm.label,
-      recipientName: newAddrForm.recipientName.trim(),
-      phoneNumber: newAddrForm.phoneNumber.trim(),
-      flat: newAddrForm.flat.trim(),
-      street: newAddrForm.street.trim(),
-      area: newAddrForm.area.trim(),
-      landmark: newAddrForm.landmark.trim(),
-      city: newAddrForm.city.trim(),
-      state: newAddrForm.state.trim(),
-      pincode: newAddrForm.pincode.trim(),
-      fullAddress: [newAddrForm.flat, newAddrForm.street, newAddrForm.area, newAddrForm.city, newAddrForm.state, newAddrForm.pincode]
-        .map((part) => part.trim())
-        .filter(Boolean)
-        .join(', '),
-      lat: activeCoords.lat,
-      lng: activeCoords.lng,
-      isDefault: newAddrForm.isDefault
-    };
+    let resolvedLat = activeCoords.lat;
+    let resolvedLng = activeCoords.lng;
+
+    const lookupQuery = [
+      newAddrForm.street.trim(),
+      newAddrForm.area.trim(),
+      newAddrForm.city.trim(),
+      newAddrForm.state.trim(),
+      newAddrForm.pincode.trim()
+    ]
+      .filter(Boolean)
+      .join(', ');
 
     setIsSavingAddress(true);
     try {
+      const located = await locateCustomTypedAddress(lookupQuery, { enrichMissing: false });
+      if (located && Number.isFinite(located.lat) && Number.isFinite(located.lng)) {
+        resolvedLat = located.lat;
+        resolvedLng = located.lng;
+      }
+
+      const newAddressItem = {
+        label: newAddrForm.label,
+        recipientName: newAddrForm.recipientName.trim(),
+        phoneNumber: newAddrForm.phoneNumber.trim(),
+        flat: newAddrForm.flat.trim(),
+        street: newAddrForm.street.trim(),
+        area: newAddrForm.area.trim(),
+        landmark: newAddrForm.landmark.trim(),
+        city: newAddrForm.city.trim(),
+        state: newAddrForm.state.trim(),
+        pincode: newAddrForm.pincode.trim(),
+        fullAddress: [newAddrForm.flat, newAddrForm.street, newAddrForm.area, newAddrForm.city, newAddrForm.state, newAddrForm.pincode]
+          .map((part) => part.trim())
+          .filter(Boolean)
+          .join(', '),
+        lat: resolvedLat,
+        lng: resolvedLng,
+        isDefault: newAddrForm.isDefault
+      };
+
       const updated = editingAddressId
         ? await updateAddressApi(editingAddressId, newAddressItem)
         : await saveAddressApi(newAddressItem);
@@ -437,7 +529,20 @@ export const LocationModal = ({
       const savedAddress = updated.find((address) =>
         address.fullAddress === newAddressItem.fullAddress && address.recipientName === newAddressItem.recipientName
       );
-      if (savedAddress) handleSelectSavedAddress(savedAddress);
+      if (savedAddress) {
+        handleSelectSavedAddress(savedAddress);
+        const updatedRecent = saveRecentLocation({
+          name: `${savedAddress.label}: ${savedAddress.area || savedAddress.city}`,
+          formattedAddress: savedAddress.fullAddress,
+          area: savedAddress.area,
+          city: savedAddress.city,
+          state: savedAddress.state,
+          pincode: savedAddress.pincode,
+          lat: savedAddress.lat,
+          lng: savedAddress.lng
+        });
+        if (Array.isArray(updatedRecent)) setRecentLocations(updatedRecent);
+      }
     } catch (error) {
       setFormError(error.message || 'Could not save this address.');
     } finally {
@@ -575,10 +680,16 @@ export const LocationModal = ({
                     placeholder="Search street, apartment, landmark, or PIN code"
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' && searchTerm.trim().length >= 3) {
+                        e.preventDefault();
+                        handleLocateTypedSearch();
+                      }
+                    }}
                     className="w-full pl-10 pr-10 py-2.5 sm:py-3 rounded-2xl border border-gray-200 text-xs sm:text-sm bg-gray-50/80 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-orange font-medium transition shadow-inner"
                     autoFocus
                   />
-                  {isSearching ? (
+                  {isSearching || isLocatingTyped ? (
                     <Loader2 className="w-4 h-4 text-brand-orange animate-spin absolute right-3.5 top-1/2 transform -translate-y-1/2" />
                   ) : searchTerm ? (
                     <button
@@ -586,6 +697,7 @@ export const LocationModal = ({
                         setSearchTerm('');
                         setSearchResults([]);
                         setHasSearched(false);
+                        setSearchError(null);
                       }}
                       className="absolute right-3.5 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600 p-0.5 cursor-pointer"
                       aria-label="Clear search"
@@ -594,6 +706,30 @@ export const LocationModal = ({
                     </button>
                   ) : null}
                 </div>
+                {searchTerm.trim().length >= 3 && (
+                  <div className="flex items-center gap-2 pt-1">
+                    <button
+                      type="button"
+                      onClick={() => handleLocateTypedSearch({ openSaveForm: false })}
+                      disabled={isLocatingTyped}
+                      className="flex-1 py-1.5 px-2.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-brand-orange text-[11px] font-bold border border-blue-200 flex items-center justify-center gap-1.5 transition cursor-pointer disabled:opacity-60"
+                    >
+                      <MapPin className="w-3.5 h-3.5" />
+                      <span>{isLocatingTyped ? 'Locating...' : 'Locate Typed Address on Map'}</span>
+                    </button>
+                    {user && (
+                      <button
+                        type="button"
+                        onClick={() => handleLocateTypedSearch({ openSaveForm: true })}
+                        disabled={isLocatingTyped}
+                        className="py-1.5 px-2.5 rounded-xl bg-brand-orange hover:bg-blue-950 text-white text-[11px] font-bold flex items-center gap-1 transition cursor-pointer disabled:opacity-60"
+                      >
+                        <Bookmark className="w-3 h-3" />
+                        <span>Locate &amp; Save</span>
+                      </button>
+                    )}
+                  </div>
+                )}
               </div>
 
               {/* Selected Address Banner below search field */}
@@ -644,7 +780,7 @@ export const LocationModal = ({
               )}
 
               {/* Empty Search Results State */}
-              {hasSearched && !isSearching && searchResults.length === 0 && (
+              {hasSearched && !isSearching && !searchError && searchResults.length === 0 && (
                 <div className="p-3 rounded-2xl bg-gray-50 border border-gray-200 text-center animate-in fade-in">
                   <p className="text-xs font-bold text-gray-700">No matching places found</p>
                   <p className="text-[11px] text-gray-500 mt-0.5">
@@ -883,14 +1019,25 @@ export const LocationModal = ({
                     Set as my default address
                   </label>
 
-                  <button
-                    type="submit"
-                    disabled={isSavingAddress}
-                    className="w-full py-2.5 rounded-xl bg-brand-orange hover:bg-blue-950 text-white font-bold text-xs shadow-md transition active:scale-95 flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-60"
-                  >
-                    {isSavingAddress ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Check className="w-3.5 h-3.5" />}
-                    {isSavingAddress ? 'Saving address...' : editingAddressId ? 'Update Address' : 'Save Address'}
-                  </button>
+                  <div className="flex gap-2">
+                    <button
+                      type="button"
+                      onClick={handleLocateFormAddress}
+                      disabled={isLocatingTyped || isSavingAddress}
+                      className="flex-1 py-2.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-brand-orange border border-blue-200 font-bold text-xs transition active:scale-95 flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-60"
+                    >
+                      {isLocatingTyped ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <MapPin className="w-3.5 h-3.5" />}
+                      <span>{isLocatingTyped ? 'Locating...' : 'Locate on Map'}</span>
+                    </button>
+                    <button
+                      type="submit"
+                      disabled={isSavingAddress || isLocatingTyped}
+                      className="flex-1 py-2.5 rounded-xl bg-brand-orange hover:bg-blue-950 text-white font-bold text-xs shadow-md transition active:scale-95 flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-60"
+                    >
+                      {isSavingAddress ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Check className="w-3.5 h-3.5" />}
+                      {isSavingAddress ? 'Locating & Saving...' : editingAddressId ? 'Update Address' : 'Save Address'}
+                    </button>
+                  </div>
                 </form>
               ) : user ? (
                 /* Add New Address Trigger Button */

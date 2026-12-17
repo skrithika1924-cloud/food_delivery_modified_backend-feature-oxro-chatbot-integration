@@ -922,7 +922,7 @@ export const walletStore = {
     };
 
     ledger.unshift(txnRecord);
-    await saveLedger();
+    await saveLedger(txnRecord);
 
     delete pendingAuthRequests[orderId];
     await savePendingAuthRequests();

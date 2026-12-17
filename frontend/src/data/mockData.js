@@ -399,7 +399,7 @@ export const RESTAURANTS = [
         price: 220,
         rating: 4.7,
         description: 'Tender chicken morsels sauteed in fresh crushed black Tellicherry peppercorns and curry leaves.',
-        image: localImages.dishWings || 'https://images.unsplash.com/photo-1610057099443-fde8c4d50f91?w=600&auto=format&fit=crop&q=80',
+        image: localImages.dishWings || 'https://images.unsplash.com/photo-1610057099443-fde8c4d50f91?w=600&fm=webp&fit=crop&q=80',
         isVeg: false,
         category: 'Starters'
       }
@@ -438,9 +438,9 @@ export const DINEOUT_RESTAURANTS = [
     image: localImages.dineSeafood,
     images: [
       { url: localImages.dineSeafood, title: 'Oceanic Dining' },
-      { url: 'https://images.unsplash.com/photo-1544025162-d76694265947?w=1200&auto=format&fit=crop&q=80', title: 'Fresh Grilled Seafood' },
-      { url: 'https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=1200&auto=format&fit=crop&q=80', title: 'Wine Cellar & Bar' },
-      { url: 'https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?w=1200&auto=format&fit=crop&q=80', title: 'Chef Special Platter' }
+      { url: 'https://images.unsplash.com/photo-1544025162-d76694265947?w=1200&fm=webp&fit=crop&q=80', title: 'Fresh Grilled Seafood' },
+      { url: 'https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=1200&fm=webp&fit=crop&q=80', title: 'Wine Cellar & Bar' },
+      { url: 'https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?w=1200&fm=webp&fit=crop&q=80', title: 'Chef Special Platter' }
     ],
     tags: ['Fine Dining', 'Chef Curated', 'Wine Cellar']
   },
@@ -456,9 +456,9 @@ export const DINEOUT_RESTAURANTS = [
     image: localImages.dineCourtyard,
     images: [
       { url: localImages.dineCourtyard, title: 'Heritage Courtyard' },
-      { url: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&auto=format&fit=crop&q=80', title: 'Al Fresco Garden' },
-      { url: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1200&auto=format&fit=crop&q=80', title: 'Royal Mughlai Kebabs' },
-      { url: 'https://images.unsplash.com/photo-1543007630-9710e4a00a20?w=1200&auto=format&fit=crop&q=80', title: 'Courtyard Craft Bar' }
+      { url: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&fm=webp&fit=crop&q=80', title: 'Al Fresco Garden' },
+      { url: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1200&fm=webp&fit=crop&q=80', title: 'Royal Mughlai Kebabs' },
+      { url: 'https://images.unsplash.com/photo-1543007630-9710e4a00a20?w=1200&fm=webp&fit=crop&q=80', title: 'Courtyard Craft Bar' }
     ],
     tags: ['Open Courtyard', 'Family Friendly', 'Craft Beers']
   },
@@ -471,7 +471,7 @@ export const DINEOUT_RESTAURANTS = [
     offer: 'Flat 50% Off Total Bill via Dineout Club',
     timing: '12:00 PM - 12:00 AM',
     priceForTwo: '₹2,200 for two',
-    image: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800&auto=format&fit=crop&q=80',
+    image: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800&fm=webp&fit=crop&q=80',
     tags: ['Rooftop View', 'Live Acoustic', 'Valet Parking']
   },
   {
@@ -483,7 +483,7 @@ export const DINEOUT_RESTAURANTS = [
     offer: 'Flat 30% Off Food & Complimentary Dessert',
     timing: '12:30 PM - 11:00 PM',
     priceForTwo: '₹1,400 for two',
-    image: 'https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=800&auto=format&fit=crop&q=80',
+    image: 'https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=800&fm=webp&fit=crop&q=80',
     tags: ['Royal Dining', 'Kebab Platters', 'Family Friendly']
   },
   {
@@ -495,7 +495,7 @@ export const DINEOUT_RESTAURANTS = [
     offer: '1+1 on Coastal Cocktails + 25% Off Dining',
     timing: '1:00 PM - 11:30 PM',
     priceForTwo: '₹1,600 for two',
-    image: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=800&auto=format&fit=crop&q=80',
+    image: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=800&fm=webp&fit=crop&q=80',
     tags: ['Fresh Catch', 'Cocktails', 'Sea Breeze Decor']
   }
 ];

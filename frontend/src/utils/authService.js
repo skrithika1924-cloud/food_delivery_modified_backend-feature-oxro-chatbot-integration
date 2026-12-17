@@ -158,12 +158,12 @@ export async function login({ name, email }) {
   }
 }
 
-export async function loginWithGoogle({ email, name, avatar, googleId } = {}) {
+export async function loginWithGoogle({ email, name, avatar, googleId, accessToken, credential } = {}) {
   try {
     const res = await fetch(`${API_BASE_URL}/auth/google`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email, name, avatar, googleId })
+      body: JSON.stringify({ email, name, avatar, googleId, accessToken, credential })
     });
     const data = await res.json();
     if (res.ok && data.success && data.token && data.user) {

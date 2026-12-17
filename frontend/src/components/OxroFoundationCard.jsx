@@ -81,13 +81,13 @@ export const OxroFoundationCard = ({
           <div className="relative shrink-0">
             <div className="w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-xl overflow-hidden bg-blue-50/60 flex items-center justify-center border border-blue-100 shadow-2xs">
               <img
-                src="/oxro-foundation-kids.png"
+                src="/oxro-foundation-kids.webp"
                 alt="OXRO Foundation - Good Food. Brighter Futures."
                 className="w-full h-full object-cover object-center"
                 loading="lazy"
                 onError={(e) => {
                   e.target.onerror = null;
-                  e.target.src = '/delivery-partner-tip.jpg';
+                  e.target.src = '/delivery-partner-tip.webp';
                 }}
               />
             </div>

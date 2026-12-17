@@ -1,11 +1,14 @@
 import React, { useState } from 'react';
-import { ReceiptText, Copy, Check, CreditCard, MapPin, User } from 'lucide-react';
+import { ReceiptText, Copy, Check, CreditCard, MapPin, User, ChevronDown } from 'lucide-react';
 
 const formatCurrency = (amount) => `₹${(Number(amount) || 0).toFixed(2)}`;
 
 export const BillSummaryCard = ({
   itemTotal = 0,
   gstAmount = 0,
+  restaurantGst = null,
+  platformGst = null,
+  deliveryGst = null,
   deliveryFee = 0,
   platformFee = 0,
   smallCartFee = 0,
@@ -18,6 +21,8 @@ export const BillSummaryCard = ({
   walletUsed = 0,
   totalAmount = null
 }) => {
+  const [isGstExpanded, setIsGstExpanded] = useState(false);
+
   const safeItemTotal = Number(itemTotal) || 0;
   const safeGst = Number(gstAmount) || 0;
   const safeDeliveryFee = Number(deliveryFee) || 0;
@@ -28,6 +33,34 @@ export const BillSummaryCard = ({
   const safeTip = Number(tip) || 0;
   const safeDonation = Number(donation) || 0;
   const safeWalletUsed = Number(walletUsed) || 0;
+
+  const expectedRestGst = Number((safeItemTotal * 0.05).toFixed(2));
+  const expectedPlatGst = Number((safePlatformFee * 0.18).toFixed(2));
+  const expectedDelGst = Number((safeDeliveryFee * 0.05).toFixed(2));
+
+  let resolvedRestGst = 0;
+  let resolvedPlatGst = 0;
+  let resolvedDelGst = 0;
+
+  if (safeGst > 0) {
+    if (restaurantGst !== null && platformGst !== null && deliveryGst !== null) {
+      resolvedRestGst = Number(restaurantGst) || 0;
+      resolvedPlatGst = Number(platformGst) || 0;
+      resolvedDelGst = Number(deliveryGst) || 0;
+    } else if (Math.abs(expectedRestGst + expectedPlatGst + expectedDelGst - safeGst) <= 0.02) {
+      resolvedRestGst = expectedRestGst;
+      resolvedPlatGst = expectedPlatGst;
+      resolvedDelGst = expectedDelGst;
+    } else if (Math.abs(expectedPlatGst + expectedDelGst - safeGst) <= 0.02) {
+      resolvedRestGst = 0;
+      resolvedPlatGst = expectedPlatGst;
+      resolvedDelGst = expectedDelGst;
+    } else {
+      resolvedPlatGst = Math.min(safeGst, expectedPlatGst);
+      resolvedDelGst = Math.min(Number((safeGst - resolvedPlatGst).toFixed(2)), expectedDelGst);
+      resolvedRestGst = Number(Math.max(0, safeGst - resolvedPlatGst - resolvedDelGst).toFixed(2));
+    }
+  }
 
   const computedTotal = Math.max(
     0,
@@ -63,9 +96,40 @@ export const BillSummaryCard = ({
           <span className="font-medium text-gray-900 tabular-nums">{formatCurrency(safeItemTotal)}</span>
         </div>
 
-        <div className="flex items-center justify-between text-gray-600">
-          <span>GST (govt. taxes)</span>
-          <span className="font-medium text-gray-900 tabular-nums">{formatCurrency(safeGst)}</span>
+        <div className="space-y-1.5">
+          <button
+            type="button"
+            onClick={() => setIsGstExpanded((prev) => !prev)}
+            aria-expanded={isGstExpanded}
+            className="w-full flex items-center justify-between text-gray-600 hover:text-gray-900 transition cursor-pointer"
+          >
+            <span className="inline-flex items-center gap-1">
+              <span>GST (govt. taxes)</span>
+              <ChevronDown
+                className={`w-3.5 h-3.5 text-gray-400 transition-transform duration-200 ${
+                  isGstExpanded ? 'rotate-180 text-gray-700' : ''
+                }`}
+              />
+            </span>
+            <span className="font-medium text-gray-900 tabular-nums">{formatCurrency(safeGst)}</span>
+          </button>
+
+          {isGstExpanded && (
+            <div className="rounded-xl bg-gray-50 border border-gray-100 px-3 py-2 space-y-1.5 text-[11px] sm:text-xs text-gray-600">
+              <div className="flex items-center justify-between">
+                <span>Restaurant GST (5%)</span>
+                <span className="font-medium text-gray-800 tabular-nums">{formatCurrency(resolvedRestGst)}</span>
+              </div>
+              <div className="flex items-center justify-between">
+                <span>Platform fee GST (18%)</span>
+                <span className="font-medium text-gray-800 tabular-nums">{formatCurrency(resolvedPlatGst)}</span>
+              </div>
+              <div className="flex items-center justify-between">
+                <span>Delivery partner GST (5%)</span>
+                <span className="font-medium text-gray-800 tabular-nums">{formatCurrency(resolvedDelGst)}</span>
+              </div>
+            </div>
+          )}
         </div>
 
         <div className="flex items-center justify-between text-gray-600">

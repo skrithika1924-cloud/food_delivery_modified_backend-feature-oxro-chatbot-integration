@@ -637,7 +637,7 @@ export const Footer = ({
               {/* Featured Illustration */}
               <div className="w-full aspect-[2.69/1] max-h-52 rounded-2xl overflow-hidden bg-blue-50 border border-blue-100">
                 <img
-                  src="/oxro-foundation-school-meals.png"
+                  src="/oxro-foundation-school-meals.webp"
                   alt="OXRO school meal program delivering fresh, nutritious meals to students"
                   className="h-full w-full object-contain"
                   loading="lazy"

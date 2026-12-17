@@ -1,4 +1,5 @@
 export const PLATFORM_FEE = 14.39;
+export const RESTAURANT_GST_RATE = 0.05;
 export const PLATFORM_GST_RATE = 0.18;
 export const DELIVERY_GST_RATE = 0.05;
 
@@ -82,14 +83,16 @@ export function calculateOrderFees({ subtotal, deliveryFee = 0, smallCartFee = 0
   const safeSubtotal = Math.max(0, Number(subtotal) || 0);
   const safeDeliveryFee = safeSubtotal > 0 ? Math.max(0, Number(deliveryFee) || 0) : 0;
   const platformFee = safeSubtotal > 0 ? PLATFORM_FEE : 0;
+  const restaurantGst = Number((safeSubtotal * RESTAURANT_GST_RATE).toFixed(2));
   const platformGst = Number((platformFee * PLATFORM_GST_RATE).toFixed(2));
   const deliveryGst = Number((safeDeliveryFee * DELIVERY_GST_RATE).toFixed(2));
-  const taxesAndCharges = Number((platformGst + deliveryGst).toFixed(2));
+  const taxesAndCharges = Number((restaurantGst + platformGst + deliveryGst).toFixed(2));
 
   return {
     deliveryFee: safeDeliveryFee,
     smallCartFee: Number(smallCartFee) || 0,
     platformFee,
+    restaurantGst,
     platformGst,
     deliveryGst,
     taxesAndCharges

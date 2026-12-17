@@ -27,12 +27,12 @@ export const RESTAURANTS = [
     offer: '50% OFF UP TO ₹100',
     isPromoted: true,
     pureVeg: false,
-    image: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&auto=format&fit=crop&q=80',
+    image: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&fm=webp&fit=crop&q=80',
     badge: 'Bestseller',
     menu: [
-      { id: 'bb-1', name: 'Truffle Bacon & Melted Cheddar Burger', price: 249, rating: 4.8, isVeg: false, description: 'Double smashed patty, oak-smoked bacon, melted sharp cheddar, truffle aioli.', image: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&auto=format&fit=crop&q=80' },
-      { id: 'bb-2', name: 'Crispy Peri-Peri Loaded Fries', price: 129, rating: 4.6, isVeg: true, description: 'Golden skin-on russet fries dusted with fiery peri-peri seasoning and garlic dip.', image: 'https://images.unsplash.com/photo-1576107232684-1279f3908594?w=600&auto=format&fit=crop&q=80' },
-      { id: 'bb-3', name: 'Creamy Oreo Vanilla Shake', price: 149, rating: 4.7, isVeg: true, description: 'Velvety milkshake blended with real oreo cookie crumbles and whipped cream.', image: 'https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=600&auto=format&fit=crop&q=80' }
+      { id: 'bb-1', name: 'Truffle Bacon & Melted Cheddar Burger', price: 249, rating: 4.8, isVeg: false, description: 'Double smashed patty, oak-smoked bacon, melted sharp cheddar, truffle aioli.', image: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&fm=webp&fit=crop&q=80' },
+      { id: 'bb-2', name: 'Crispy Peri-Peri Loaded Fries', price: 129, rating: 4.6, isVeg: true, description: 'Golden skin-on russet fries dusted with fiery peri-peri seasoning and garlic dip.', image: 'https://images.unsplash.com/photo-1576107232684-1279f3908594?w=600&fm=webp&fit=crop&q=80' },
+      { id: 'bb-3', name: 'Creamy Oreo Vanilla Shake', price: 149, rating: 4.7, isVeg: true, description: 'Velvety milkshake blended with real oreo cookie crumbles and whipped cream.', image: 'https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=600&fm=webp&fit=crop&q=80' }
     ]
   },
   {
@@ -62,11 +62,11 @@ export const RESTAURANTS = [
     offer: 'Free Chicken 65 on orders above ₹499',
     isPromoted: true,
     pureVeg: false,
-    image: 'https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=600&auto=format&fit=crop&q=80',
+    image: 'https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=600&fm=webp&fit=crop&q=80',
     badge: 'Popular',
     menu: [
-      { id: 'pb-1', name: 'Hyderabadi Chicken Dum Biryani', price: 299, rating: 4.9, isVeg: false, description: 'Long grain aged basmati rice cooked on slow charcoal dum with marinated chicken.', image: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=600&auto=format&fit=crop&q=80' },
-      { id: 'pb-2', name: 'Paneer Butter Masala', price: 239, rating: 4.7, isVeg: true, description: 'Cottage cheese cubes cooked in velvety rich cashew-tomato makhani gravy.', image: 'https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=600&auto=format&fit=crop&q=80' }
+      { id: 'pb-1', name: 'Hyderabadi Chicken Dum Biryani', price: 299, rating: 4.9, isVeg: false, description: 'Long grain aged basmati rice cooked on slow charcoal dum with marinated chicken.', image: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=600&fm=webp&fit=crop&q=80' },
+      { id: 'pb-2', name: 'Paneer Butter Masala', price: 239, rating: 4.7, isVeg: true, description: 'Cottage cheese cubes cooked in velvety rich cashew-tomato makhani gravy.', image: 'https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=600&fm=webp&fit=crop&q=80' }
     ]
   },
   {
@@ -96,11 +96,11 @@ export const RESTAURANTS = [
     offer: '20% OFF using code CRAVE',
     isPromoted: false,
     pureVeg: false,
-    image: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600&auto=format&fit=crop&q=80',
+    image: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600&fm=webp&fit=crop&q=80',
     badge: 'Chef Special',
     menu: [
-      { id: 'ap-1', name: 'Neapolitan Margherita Pizza', price: 349, rating: 4.8, isVeg: true, description: 'San Marzano tomatoes, fresh buffalo mozzarella, virgin olive oil, sweet basil.', image: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600&auto=format&fit=crop&q=80' },
-      { id: 'ap-2', name: 'Smoked Pepperoni Feast', price: 449, rating: 4.9, isVeg: false, description: 'Loaded with authentic spicy cured pork pepperoni and hot honey drizzle.', image: 'https://images.unsplash.com/photo-1628840042765-356cda07504e?w=600&auto=format&fit=crop&q=80' }
+      { id: 'ap-1', name: 'Neapolitan Margherita Pizza', price: 349, rating: 4.8, isVeg: true, description: 'San Marzano tomatoes, fresh buffalo mozzarella, virgin olive oil, sweet basil.', image: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600&fm=webp&fit=crop&q=80' },
+      { id: 'ap-2', name: 'Smoked Pepperoni Feast', price: 449, rating: 4.9, isVeg: false, description: 'Loaded with authentic spicy cured pork pepperoni and hot honey drizzle.', image: 'https://images.unsplash.com/photo-1628840042765-356cda07504e?w=600&fm=webp&fit=crop&q=80' }
     ]
   },
   {
@@ -130,10 +130,10 @@ export const RESTAURANTS = [
     offer: 'FREE DELIVERY on all bowls',
     isPromoted: false,
     pureVeg: true,
-    image: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600&auto=format&fit=crop&q=80',
+    image: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600&fm=webp&fit=crop&q=80',
     badge: 'Healthy Choice',
     menu: [
-      { id: 'gr-1', name: 'Avocado Quinoa Power Salad', price: 229, rating: 4.7, isVeg: true, description: 'Hass avocado slices, organic tri-color quinoa, baby spinach, cherry tomatoes, and lemon-tahini dressing.', image: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600&auto=format&fit=crop&q=80' }
+      { id: 'gr-1', name: 'Avocado Quinoa Power Salad', price: 229, rating: 4.7, isVeg: true, description: 'Hass avocado slices, organic tri-color quinoa, baby spinach, cherry tomatoes, and lemon-tahini dressing.', image: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600&fm=webp&fit=crop&q=80' }
     ]
   },
   {
@@ -163,11 +163,11 @@ export const RESTAURANTS = [
     offer: 'FLAT ₹50 OFF on Special Ghee Roast',
     isPromoted: true,
     pureVeg: true,
-    image: 'https://images.unsplash.com/photo-1610192244261-3f33de3f55e4?w=600&auto=format&fit=crop&q=80',
+    image: 'https://images.unsplash.com/photo-1610192244261-3f33de3f55e4?w=600&fm=webp&fit=crop&q=80',
     badge: 'Salem Legend',
     menu: [
-      { id: 'sb-1', name: 'Crispy Ghee Podi Masala Dosa', price: 110, rating: 4.9, isVeg: true, description: 'Golden crispy dosa roasted in pure desi ghee topped with spicy gun powder and potato masala.', image: 'https://images.unsplash.com/photo-1668236543090-82eba5ee5976?w=600&auto=format&fit=crop&q=80' },
-      { id: 'sb-2', name: 'Special Mini Tiffin Combo', price: 160, rating: 4.8, isVeg: true, description: '1 ghee idli, 1 medu vada, mini masala dosa, and sweet rava kesari with 3 varieties of chutneys.', image: 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=600&auto=format&fit=crop&q=80' }
+      { id: 'sb-1', name: 'Crispy Ghee Podi Masala Dosa', price: 110, rating: 4.9, isVeg: true, description: 'Golden crispy dosa roasted in pure desi ghee topped with spicy gun powder and potato masala.', image: 'https://images.unsplash.com/photo-1668236543090-82eba5ee5976?w=600&fm=webp&fit=crop&q=80' },
+      { id: 'sb-2', name: 'Special Mini Tiffin Combo', price: 160, rating: 4.8, isVeg: true, description: '1 ghee idli, 1 medu vada, mini masala dosa, and sweet rava kesari with 3 varieties of chutneys.', image: 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=600&fm=webp&fit=crop&q=80' }
     ]
   },
   {
@@ -197,11 +197,11 @@ export const RESTAURANTS = [
     offer: '20% OFF on Mutton Sukka & Biryani',
     isPromoted: true,
     pureVeg: false,
-    image: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=600&auto=format&fit=crop&q=80',
+    image: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=600&fm=webp&fit=crop&q=80',
     badge: 'Authentic Taste',
     menu: [
-      { id: 'sm-1', name: 'Salem Seeraga Samba Mutton Biryani', price: 320, rating: 4.9, isVeg: false, description: 'Authentic Tamil Nadu fragrant short-grain seeraga samba rice cooked with tender hill-country mutton.', image: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=600&auto=format&fit=crop&q=80' },
-      { id: 'sm-2', name: 'Chettinad Pepper Chicken Fry', price: 220, rating: 4.7, isVeg: false, description: 'Tender chicken morsels sauteed in fresh crushed black Tellicherry peppercorns and curry leaves.', image: 'https://images.unsplash.com/photo-1610057099443-fde8c4d50f91?w=600&auto=format&fit=crop&q=80' }
+      { id: 'sm-1', name: 'Salem Seeraga Samba Mutton Biryani', price: 320, rating: 4.9, isVeg: false, description: 'Authentic Tamil Nadu fragrant short-grain seeraga samba rice cooked with tender hill-country mutton.', image: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=600&fm=webp&fit=crop&q=80' },
+      { id: 'sm-2', name: 'Chettinad Pepper Chicken Fry', price: 220, rating: 4.7, isVeg: false, description: 'Tender chicken morsels sauteed in fresh crushed black Tellicherry peppercorns and curry leaves.', image: 'https://images.unsplash.com/photo-1610057099443-fde8c4d50f91?w=600&fm=webp&fit=crop&q=80' }
     ]
   },
   {
@@ -231,10 +231,10 @@ export const RESTAURANTS = [
     offer: 'Flat ₹100 OFF on orders above ₹399',
     isPromoted: false,
     pureVeg: false,
-    image: 'https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=600&auto=format&fit=crop&q=80',
+    image: 'https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=600&fm=webp&fit=crop&q=80',
     badge: 'Popular',
     menu: [
-      { id: 'asb-1', name: 'Ambur Special Chicken Dum Biryani', price: 260, rating: 4.8, isVeg: false, description: 'Mild spiced traditional Ambur biryani with brinjal gravy (dalcha) and onion raita.', image: 'https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=600&auto=format&fit=crop&q=80' }
+      { id: 'asb-1', name: 'Ambur Special Chicken Dum Biryani', price: 260, rating: 4.8, isVeg: false, description: 'Mild spiced traditional Ambur biryani with brinjal gravy (dalcha) and onion raita.', image: 'https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=600&fm=webp&fit=crop&q=80' }
     ]
   },
   {
@@ -264,10 +264,10 @@ export const RESTAURANTS = [
     offer: 'BUY 1 GET 1 FREE on Cupcakes',
     isPromoted: false,
     pureVeg: true,
-    image: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600&auto=format&fit=crop&q=80',
+    image: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600&fm=webp&fit=crop&q=80',
     badge: 'Top Rated',
     menu: [
-      { id: 'st-1', name: 'Belgium Dark Chocolate Truffle Cake', price: 299, rating: 4.9, isVeg: true, description: 'Decadent moist chocolate sponge filled and frosted with 70% dark Belgian chocolate ganache.', image: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600&auto=format&fit=crop&q=80' }
+      { id: 'st-1', name: 'Belgium Dark Chocolate Truffle Cake', price: 299, rating: 4.9, isVeg: true, description: 'Decadent moist chocolate sponge filled and frosted with 70% dark Belgian chocolate ganache.', image: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600&fm=webp&fit=crop&q=80' }
     ]
   },
   {
@@ -351,7 +351,7 @@ export const DINEOUT_RESTAURANTS = [
     reviews: '1,240 reviews',
     priceForTwo: '₹2,200 for two',
     offer: 'Flat 50% Off Total Bill via Dineout Club',
-    image: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800&auto=format&fit=crop&q=80',
+    image: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800&fm=webp&fit=crop&q=80',
     tags: ['Rooftop View', 'Live Acoustic', 'Valet Parking', 'Craft Cocktails'],
     menu: [
       { name: 'Chef Signature Truffle Risotto', price: '₹480', desc: 'Slow simmered arborio rice with black summer truffle, wild mushrooms and aged parmesan.', isVeg: true },
@@ -368,7 +368,7 @@ export const DINEOUT_RESTAURANTS = [
     reviews: '3,890 reviews',
     priceForTwo: '₹1,400 for two',
     offer: 'Flat 30% Off Food & Complimentary Dessert',
-    image: 'https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=800&auto=format&fit=crop&q=80',
+    image: 'https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=800&fm=webp&fit=crop&q=80',
     tags: ['Royal Dining', 'Kebab Platters', 'Family Friendly', 'Private Dining Room'],
     menu: [
       { name: 'Kakori Melt-in-Mouth Kebab', price: '₹460', desc: 'Finely minced mutton with 24 secret royal spices roasted on silver skewers.', isVeg: false },
@@ -384,7 +384,7 @@ export const DINEOUT_RESTAURANTS = [
     reviews: '2,150 reviews',
     priceForTwo: '₹1,600 for two',
     offer: '1+1 on Coastal Cocktails + 25% Off Dining',
-    image: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=800&auto=format&fit=crop&q=80',
+    image: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=800&fm=webp&fit=crop&q=80',
     tags: ['Fresh Catch of Day', 'Cocktails', 'Sea Breeze Decor', 'Live Sports'],
     menu: [
       { name: 'Butter Garlic Crab', price: '₹750', desc: 'Fresh mud crab tossed in clarified butter, roasted garlic flakes and cracked black pepper.', isVeg: false },

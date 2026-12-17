@@ -1,4 +1,5 @@
 export const PLATFORM_FEE = 14.39;
+export const RESTAURANT_GST_RATE = 0.05;
 export const PLATFORM_GST_RATE = 0.18;
 export const DELIVERY_GST_RATE = 0.05;
 
@@ -92,6 +93,7 @@ export function resolveDistanceKm({ items = [], restaurantId, restaurantName, de
 
 /**
  * Calculate order fees and GST:
+ * - Restaurant GST: 5% on item subtotal
  * - Platform fee: ₹14.39 + 18% GST (₹2.59)
  * - Delivery fee: distance-based + 5% GST
  */
@@ -100,14 +102,16 @@ export function calculateOrderFees({ subtotal, deliveryFee = 0 }) {
   const safeDeliveryFee = safeSubtotal > 0 ? Math.max(0, Number(deliveryFee) || 0) : 0;
   const smallCartFee = calculateSmallCartFee(safeSubtotal);
   const platformFee = safeSubtotal > 0 ? PLATFORM_FEE : 0;
+  const restaurantGst = Number((safeSubtotal * RESTAURANT_GST_RATE).toFixed(2));
   const platformGst = Number((platformFee * PLATFORM_GST_RATE).toFixed(2));
   const deliveryGst = Number((safeDeliveryFee * DELIVERY_GST_RATE).toFixed(2));
-  const taxesAndCharges = Number((platformGst + deliveryGst).toFixed(2));
+  const taxesAndCharges = Number((restaurantGst + platformGst + deliveryGst).toFixed(2));
 
   return {
     deliveryFee: safeDeliveryFee,
     smallCartFee,
     platformFee,
+    restaurantGst,
     platformGst,
     deliveryGst,
     taxesAndCharges

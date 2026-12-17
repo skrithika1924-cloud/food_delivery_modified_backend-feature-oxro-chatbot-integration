@@ -286,7 +286,7 @@ export const WalletPage = ({
         currency: orderData.currency || 'INR',
         name: 'OXRO Food Delivery',
         description: `Add ₹${amt} to OXRO Digital Wallet`,
-        image: 'https://cdn-icons-png.flaticon.com/512/857/857681.png',
+        image: '/logo.webp',
         order_id: orderData.razorpayOrderId,
         prefill: {
           name: currentUser?.name || 'Valued Customer',

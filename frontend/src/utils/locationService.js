@@ -481,26 +481,32 @@ export const searchDeliveryAddress = async (query) => {
     });
     if (res.ok) {
       const data = await res.json();
-      if (data.success && Array.isArray(data.predictions) && data.predictions.length > 0) {
-        return data.predictions.map((p, idx) => ({
-          id: p.placeId || `pred-${idx}`,
-          placeId: p.placeId,
-          name: p.mainText || p.description.split(',')[0],
-          mainText: p.mainText || p.description.split(',')[0],
-          secondaryText: p.secondaryText || '',
-          formattedAddress: p.description,
-          area: p.mainText,
-          city: p.secondaryText?.split(',')[0] || '',
-          state: '',
-          pincode: '',
-          lat: p.lat,
-          lng: p.lng,
-          isPopular: p.placeId?.startsWith('hub-'),
-          provider: data.provider || 'backend'
-        }));
+      if (data.success && Array.isArray(data.predictions)) {
+        if (data.predictions.length > 0) {
+          return data.predictions.map((p, idx) => ({
+            id: p.placeId || `pred-${idx}`,
+            placeId: p.placeId,
+            name: p.mainText || p.description.split(',')[0],
+            mainText: p.mainText || p.description.split(',')[0],
+            secondaryText: p.secondaryText || '',
+            formattedAddress: p.description,
+            area: p.mainText,
+            city: p.secondaryText?.split(',')[0] || '',
+            state: '',
+            pincode: '',
+            lat: p.lat,
+            lng: p.lng,
+            isPopular: p.placeId?.startsWith('hub-'),
+            provider: data.provider || 'backend'
+          }));
+        }
+        // Backend responded 200 OK cleanly with zero remote matches; fall back to local zones without flagging backend down.
+      } else {
+        backendUnavailable = true;
       }
+    } else {
+      backendUnavailable = true;
     }
-    backendUnavailable = true;
   } catch (e) {
     backendUnavailable = true;
     console.warn('Backend /api/location/places error, using local zones:', e);
@@ -607,6 +613,87 @@ export const geocodeAddressApi = async (address) => {
     console.warn('Backend geocode API error:', err.message);
   }
   return null;
+};
+
+/**
+ * Locate any custom typed address string on the map, enriching missing city/state/PIN components.
+ */
+export const locateCustomTypedAddress = async (rawAddress, { enrichMissing = true } = {}) => {
+  const clean = String(rawAddress || '').trim();
+  if (clean.length < 2) return null;
+
+  const pinMatch = clean.match(/\b([1-9]\d{5})\b/);
+  const extractedPin = pinMatch ? pinMatch[1] : '';
+  const commaParts = clean
+    .split(',')
+    .map((p) => p.replace(/\b[1-9]\d{5}\b/g, '').trim())
+    .filter(Boolean);
+
+  let geocoded = await geocodeAddressApi(clean);
+
+  // Offline / local hub fallback if backend geocoding did not resolve
+  if (!geocoded) {
+    const lower = clean.toLowerCase();
+    const matchedZone = POPULAR_ZONES.find(
+      (z) =>
+        (extractedPin && z.pincode === extractedPin) ||
+        lower.includes(z.area.toLowerCase().split('&')[0].trim()) ||
+        lower.includes(z.city.toLowerCase()) ||
+        lower.includes(z.name.toLowerCase().split(',')[0].trim())
+    );
+    if (matchedZone) {
+      geocoded = {
+        formattedAddress: clean,
+        lat: matchedZone.lat,
+        lng: matchedZone.lng,
+        city: matchedZone.city,
+        state: matchedZone.state,
+        pincode: matchedZone.pincode,
+        area: matchedZone.area,
+        approximate: true
+      };
+    }
+  }
+
+  if (!geocoded || !Number.isFinite(Number(geocoded.lat)) || !Number.isFinite(Number(geocoded.lng))) {
+    return null;
+  }
+
+  const lat = Number(geocoded.lat);
+  const lng = Number(geocoded.lng);
+  let reverseMeta = null;
+
+  if (enrichMissing && (!geocoded.city || !geocoded.state || !extractedPin)) {
+    try {
+      reverseMeta = await reverseGeocodeCoordinates(lat, lng);
+    } catch {
+      // Optional enrichment only
+    }
+  }
+
+  const guessedArea = commaParts[0] || reverseMeta?.area || geocoded.area || clean;
+  const guessedCity =
+    geocoded.city ||
+    (commaParts.length >= 2 ? commaParts[commaParts.length - 1] : '') ||
+    reverseMeta?.city ||
+    '';
+  const guessedState = geocoded.state || reverseMeta?.state || '';
+  const finalPin = extractedPin || geocoded.pincode || reverseMeta?.pincode || '';
+
+  return {
+    name: guessedArea,
+    typedAddress: clean,
+    formattedAddress: clean,
+    resolvedMapAddress: geocoded.formattedAddress || reverseMeta?.formattedAddress || clean,
+    street: commaParts.length >= 2 ? commaParts[0] : '',
+    area: commaParts.length >= 3 ? commaParts[1] : guessedArea,
+    city: guessedCity,
+    state: guessedState,
+    pincode: finalPin,
+    lat,
+    lng,
+    approximate: Boolean(geocoded.approximate)
+  };
 };
 
 /**

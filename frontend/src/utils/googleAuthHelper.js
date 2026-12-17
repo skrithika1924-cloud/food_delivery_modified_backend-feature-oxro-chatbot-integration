@@ -5,7 +5,7 @@
 
 export const GOOGLE_CLIENT_ID =
   (typeof import.meta !== 'undefined' && import.meta?.env?.VITE_GOOGLE_CLIENT_ID) ||
-  '270107069776-bkr57upln3gk4gmr5afuljiot5qs4lpp.apps.googleusercontent.com';
+  '301166797048-abio94r4ol29e322koa0f9go3noih6u3.apps.googleusercontent.com';
 
 /**
  * Safely parse a Google JWT ID Token without third-party dependencies
@@ -34,15 +34,23 @@ export function parseGoogleJwt(token) {
 /**
  * Wait for Google Identity Services script (window.google) to load
  */
-export function waitForGoogleScript(timeoutMs = 4000) {
+export function waitForGoogleScript(timeoutMs = 6000) {
   return new Promise((resolve) => {
-    if (typeof window !== 'undefined' && window.google?.accounts?.id) {
+    if (typeof window !== 'undefined' && window.google?.accounts?.oauth2) {
       return resolve(window.google);
+    }
+
+    if (typeof document !== 'undefined' && !document.querySelector('script[src*="accounts.google.com/gsi/client"]')) {
+      const script = document.createElement('script');
+      script.src = 'https://accounts.google.com/gsi/client';
+      script.async = true;
+      script.defer = true;
+      document.head.appendChild(script);
     }
 
     const startTime = Date.now();
     const interval = setInterval(() => {
-      if (typeof window !== 'undefined' && window.google?.accounts?.id) {
+      if (typeof window !== 'undefined' && (window.google?.accounts?.oauth2 || window.google?.accounts?.id)) {
         clearInterval(interval);
         return resolve(window.google);
       }
@@ -58,31 +66,19 @@ export function waitForGoogleScript(timeoutMs = 4000) {
  * Trigger official Google Sign-In flow
  * 1. Checks if Google Identity Services is available
  * 2. Initializes with the configured Client ID
- * 3. Handles prompt, OAuth token client, or fallback
+ * 3. Handles OAuth token client popup or One Tap ID credential
  */
 export async function triggerGoogleSignIn({ onCredential, onError, autoPrompt = true }) {
   const google = await waitForGoogleScript();
 
-  if (!google || !google.accounts?.id) {
-    console.warn('Google Identity Services script not ready. Using secure fallback.');
-    // Prompt for quick account verification or demo account
-    const enteredEmail = window.prompt(
-      'Google Identity Services is loading. Enter your Google account email to sign in:',
-      'google.user@oxro.in'
-    );
-    if (!enteredEmail || !enteredEmail.trim()) {
-      if (onError) onError('Google Sign-In cancelled.');
-      return;
+  if (!google || (!google.accounts?.oauth2 && !google.accounts?.id)) {
+    const currentOrigin = typeof window !== 'undefined' ? window.location.origin : 'http://localhost:5173';
+    if (onError) {
+      onError(
+        `Google Sign-In could not connect to Google (${currentOrigin}). Check your internet/ad-blocker and Authorized JavaScript origins in Google Cloud Console.`
+      );
     }
-    const cleanEmail = enteredEmail.trim().toLowerCase();
-    const mockUser = {
-      name: cleanEmail.split('@')[0],
-      email: cleanEmail,
-      avatar: `https://ui-avatars.com/api/?name=${encodeURIComponent(cleanEmail.split('@')[0])}&background=4285F4&color=fff`,
-      googleId: 'g_' + Date.now(),
-      isGoogleVerified: true
-    };
-    return onCredential(mockUser);
+    return;
   }
 
   let settled = false;

@@ -26,9 +26,18 @@ export function resolveCustomerId({ customerId, email, fallbackId = 'cust-guest'
 
 /**
  * Upsert a customer profile into Supabase `public.customers` so signups,
- * logins, orders, wallets, addresses, and bookings stay synchronized.
+ * logins, profile updates, orders, wallets, addresses, and bookings stay synchronized.
  */
-export async function syncCustomerRecord({ customerId, email, name, phone, avatar, emailVerifiedAt } = {}) {
+export async function syncCustomerRecord({
+  customerId,
+  email,
+  name,
+  phone,
+  avatar,
+  emailVerifiedAt,
+  phoneVerifiedAt,
+  defaultAddressId
+} = {}) {
   if (!dbState.isConnected || process.env.NODE_ENV === 'test') {
     return null;
   }
@@ -50,12 +59,12 @@ export async function syncCustomerRecord({ customerId, email, name, phone, avata
   }
 
   const cleanName = typeof name === 'string' ? name.trim() : '';
-  if (cleanName && cleanName !== 'Valued Customer') {
+  if (cleanName && cleanName !== 'Valued Customer' && cleanName !== 'null') {
     payload.name = cleanName;
   }
 
   const cleanPhone = typeof phone === 'string' ? phone.trim() : '';
-  if (cleanPhone) {
+  if (cleanPhone && cleanPhone !== 'null') {
     payload.phone = cleanPhone;
   }
 
@@ -66,6 +75,14 @@ export async function syncCustomerRecord({ customerId, email, name, phone, avata
 
   if (emailVerifiedAt) {
     payload.email_verified_at = emailVerifiedAt;
+  }
+
+  if (phoneVerifiedAt) {
+    payload.phone_verified_at = phoneVerifiedAt;
+  }
+
+  if (defaultAddressId !== undefined) {
+    payload.default_address_id = defaultAddressId || null;
   }
 
   const { data, error } = await getSupabaseClient()

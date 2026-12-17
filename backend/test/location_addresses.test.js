@@ -114,6 +114,16 @@ async function runTests() {
     const placesRes = await request('/api/location/places?input=Indiranagar');
     assert(placesRes.status === 200 && Array.isArray(placesRes.data.predictions), 'GET /api/location/places returns autocomplete predictions');
 
+    // 10b. Test GET /api/location/geocode progressive fallback for custom street addresses
+    const customGeocodeRes = await request('/api/location/geocode?address=27%2F5%20abirami%20garden%2C%20Fairlands%2C%20Salem%20636016');
+    assert(
+      customGeocodeRes.status === 200 &&
+      customGeocodeRes.data.success &&
+      Number.isFinite(Number(customGeocodeRes.data.location?.lat)) &&
+      Number.isFinite(Number(customGeocodeRes.data.location?.lng)),
+      'GET /api/location/geocode locates custom typed street + PIN address'
+    );
+
     // 11. Test POST /api/location/check-service (serviceable area)
     const serviceRes = await request('/api/location/check-service', {
       method: 'POST',

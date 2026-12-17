@@ -44,7 +44,7 @@ export const AllDineoutPage = ({
       isVeg: true,
       cuisine: 'Modern European',
       description: 'Slow-simmered carnaroli rice with black summer truffle, wild porcini and 24-month aged parmesan.',
-      image: 'https://images.unsplash.com/photo-1633964913295-ceb43826e7c9?w=800&auto=format&fit=crop&q=80',
+      image: 'https://images.unsplash.com/photo-1633964913295-ceb43826e7c9?w=800&fm=webp&fit=crop&q=80',
       offer: 'Flat 50% Off via Dineout Club'
     },
     {
@@ -57,7 +57,7 @@ export const AllDineoutPage = ({
       isVeg: true,
       cuisine: 'Italian & Woodfired',
       description: 'San Marzano tomato coulis, fresh creamy Pugliese burrata globe, sweet basil and cold-pressed extra virgin olive oil.',
-      image: 'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=800&auto=format&fit=crop&q=80',
+      image: 'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=800&fm=webp&fit=crop&q=80',
       offer: 'Flat 25% Off on Food & Drinks'
     },
     {
@@ -70,7 +70,7 @@ export const AllDineoutPage = ({
       isVeg: false,
       cuisine: 'Grill & Smokehouse',
       description: 'Slow flame-smoked prime ribs glazed with cider bourbon glaze, served with seasoned potato wedges.',
-      image: 'https://images.unsplash.com/photo-1544025162-d76694265947?w=800&auto=format&fit=crop&q=80',
+      image: 'https://images.unsplash.com/photo-1544025162-d76694265947?w=800&fm=webp&fit=crop&q=80',
       offer: 'Flat 30% Off with oxro Gold'
     },
     {
@@ -83,7 +83,7 @@ export const AllDineoutPage = ({
       isVeg: false,
       cuisine: 'Coastal Seafood',
       description: 'Charcoal grilled jumbo Arabian sea prawns tossed in lemon herb garlic butter with crusty sourdough bread.',
-      image: 'https://images.unsplash.com/photo-1559737558-245cb311a2f6?w=800&auto=format&fit=crop&q=80',
+      image: 'https://images.unsplash.com/photo-1559737558-245cb311a2f6?w=800&fm=webp&fit=crop&q=80',
       offer: '1+1 Cocktails + 25% Off Dining'
     },
     {
@@ -96,7 +96,7 @@ export const AllDineoutPage = ({
       isVeg: false,
       cuisine: 'Awadhi & Mughlai',
       description: 'Fragrant basmati rice layered with succulent saffron lamb cuts sealed in purdah with fresh mint raita.',
-      image: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=800&auto=format&fit=crop&q=80',
+      image: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=800&fm=webp&fit=crop&q=80',
       offer: 'Flat 30% Off + Free Dessert'
     },
     {
@@ -109,7 +109,7 @@ export const AllDineoutPage = ({
       isVeg: true,
       cuisine: 'Desserts & Bakes',
       description: 'Decadent 70% dark Belgian chocolate sponge cake with gooey lava core and Madagascar vanilla bean gelato.',
-      image: 'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=800&auto=format&fit=crop&q=80',
+      image: 'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=800&fm=webp&fit=crop&q=80',
       offer: 'Buy 1 Buffet Get 1 Free'
     }
   ];

@@ -419,8 +419,10 @@ router.post('/login', async (req, res) => {
       await syncCustomerRecord({
         email: user.email,
         name: cleanName.length >= 2 ? cleanName : user.name,
+        phone: user.phone,
         avatar: user.avatar,
-        emailVerifiedAt: user.createdAt
+        emailVerifiedAt: user.createdAt,
+        phoneVerifiedAt: user.phoneVerifiedAt
       });
     }
 
@@ -542,7 +544,79 @@ router.patch('/profile', handleProfileUpdate);
  */
 router.post('/google', async (req, res) => {
   try {
-    const { email, name, avatar, googleId } = req.body;
+    let { email, name, avatar, googleId, accessToken, credential, code, redirectUri } = req.body;
+    const configuredClientId = process.env.GOOGLE_CLIENT_ID;
+    const configuredClientSecret = process.env.GOOGLE_CLIENT_SECRET;
+
+    if (code && typeof code === 'string' && configuredClientId && configuredClientSecret) {
+      const exchangeRes = await fetch('https://oauth2.googleapis.com/token', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams({
+          code,
+          client_id: configuredClientId,
+          client_secret: configuredClientSecret,
+          redirect_uri: redirectUri || process.env.CLIENT_URL || 'http://localhost:5173',
+          grant_type: 'authorization_code'
+        })
+      });
+      if (!exchangeRes.ok) {
+        return res.status(401).json({
+          success: false,
+          message: 'Google authorization code exchange failed.'
+        });
+      }
+      const exchanged = await exchangeRes.json();
+      accessToken = exchanged.access_token || accessToken;
+      credential = exchanged.id_token || credential;
+    }
+
+    // Verify Google token against Google Cloud OAuth endpoints when provided
+    if (credential && typeof credential === 'string') {
+      const verifyRes = await fetch(
+        `https://oauth2.googleapis.com/tokeninfo?id_token=${encodeURIComponent(credential)}`
+      );
+      if (!verifyRes.ok) {
+        return res.status(401).json({
+          success: false,
+          message: 'Google sign-in token could not be verified.'
+        });
+      }
+      const tokenInfo = await verifyRes.json();
+      if (configuredClientId && tokenInfo.aud && tokenInfo.aud !== configuredClientId) {
+        return res.status(401).json({
+          success: false,
+          message: 'Google Client ID mismatch.'
+        });
+      }
+      email = tokenInfo.email || email;
+      name = tokenInfo.name || name;
+      avatar = tokenInfo.picture || avatar;
+      googleId = tokenInfo.sub || googleId;
+    } else if (accessToken && typeof accessToken === 'string') {
+      const tokenInfoRes = await fetch(
+        `https://www.googleapis.com/oauth2/v3/tokeninfo?access_token=${encodeURIComponent(accessToken)}`
+      );
+      if (!tokenInfoRes.ok) {
+        return res.status(401).json({
+          success: false,
+          message: 'Google access token could not be verified.'
+        });
+      }
+      const tokenInfo = await tokenInfoRes.json();
+      const audience = tokenInfo.aud || tokenInfo.azp;
+      if (configuredClientId && audience && audience !== configuredClientId) {
+        return res.status(401).json({
+          success: false,
+          message: 'Google Client ID mismatch.'
+        });
+      }
+      if (!email && tokenInfo.email) {
+        email = tokenInfo.email;
+      }
+      googleId = tokenInfo.sub || googleId;
+    }
+
     if (!email || typeof email !== 'string' || !email.trim()) {
       return res.status(400).json({
         success: false,
