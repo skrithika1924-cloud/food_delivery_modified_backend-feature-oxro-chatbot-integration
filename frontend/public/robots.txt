@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+
+# API endpoints are JSON-only - never index
+Disallow: /api/
+
+# SPA fallback generates a 200 for any path; keep Google off generated junk
+Disallow: /404
+
+Sitemap: https://oxro.in/sitemap.xml

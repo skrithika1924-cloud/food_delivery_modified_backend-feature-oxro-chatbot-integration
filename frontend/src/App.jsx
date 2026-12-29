@@ -1,74 +1,69 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 import Navbar from "./components/Navbar";
-import HeroSection from "./components/HeroSection";
-import CategoryBar from "./components/CategoryBar";
-import RestaurantGrid from "./components/RestaurantGrid";
-import DineoutSection from "./components/DineoutSection";
-import AppDownloadSection from "./components/AppDownloadSection";
 import CartDrawer from "./components/CartDrawer";
 import MenuModal from "./components/MenuModal";
 import LocationModal from "./components/LocationModal";
 import AuthModal from "./components/AuthModal";
-import SignupPage from "./components/SignupPage";
 import OrderTracker from "./components/OrderTracker";
 import CheckoutModal from "./components/CheckoutModal";
-import NotFoundPage from "./components/NotFoundPage";
 import Footer from "./components/Footer";
+import AppRoutes from "./routes/AppRoutes";
 import {
   getStoredUser,
   clearAuthSession,
   fetchCurrentUser,
 } from "./utils/authService";
 import { RESTAURANTS } from "./data/mockData";
-import { ALL_30_CATEGORIES } from "./data/categoriesData";
-import FoodCategoryPage from "./components/FoodCategoryPage";
-import RestaurantDetailPage from "./components/RestaurantDetailPage";
-import DineoutDetailPage from "./components/DineoutDetailPage";
-import AllDeliveryPage from "./components/AllDeliveryPage";
-import AllDineoutPage from "./components/AllDineoutPage";
-import HotOffersPage from "./components/HotOffersPage";
-import TermsPage from "./components/TermsPage";
 import AllCategoriesModal from "./components/AllCategoriesModal";
-import FoodBackgroundAnimation from "./components/FoodBackgroundAnimation";
 import { Sparkles, CheckCircle2 } from "lucide-react";
 import {
   getStoredLocation,
   persistSelectedLocation,
 } from "./utils/locationService";
 import { API_BASE_URL } from "./utils/apiConfig";
-import WalletPage from "./components/WalletPage";
 import WalletModal from "./components/WalletModal";
 import AdminSmartChangePanel from "./components/AdminSmartChangePanel";
 import DeliveryPartnerPortal from "./components/DeliveryPartnerPortal";
 import { getWalletBalance } from "./utils/walletService";
 import AIChatbot from "./components/AIChatbot";
 import { getWishlistItemKey } from "./utils/wishlist";
-import InfoPage from "./components/InfoPage";
-import {
-  routeFromPath,
-  pathFromView,
-  stateFromRoute,
-  normalizePath,
-} from "./routes";
 
-/**
- * Resolved once at module load from the URL the visitor actually landed on.
- * Legacy hash deep-links (#404, #terms) are honoured so existing shared links
- * keep working after the move to real paths.
- */
-const INITIAL_ROUTE = (() => {
-  if (typeof window === "undefined") return routeFromPath("/");
-  const hash = window.location.hash || "";
-  if (hash === "#404") return routeFromPath("/404");
-  if (hash.startsWith("#terms")) return routeFromPath("/terms");
-  return routeFromPath(window.location.pathname);
-})();
+const KNOWN_ROUTE_PATHS = new Set([
+  "/",
+  "/home",
+  "/dineout",
+  "/about",
+  "/privacy-policy",
+  "/privacy",
+  "/account-deletion",
+  "/terms",
+]);
 
-const INITIAL_VIEW = stateFromRoute(INITIAL_ROUTE);
+function usePageMeta({ title, description, path = "/home" }) {
+  useEffect(() => {
+    const normalizedPath = path.startsWith("/") ? path : `/${path}`;
+    const canonicalUrl = `https://oxro.in${normalizedPath === "/" ? "/home" : normalizedPath}`;
+    if (title) document.title = title;
+    const descEl = document.querySelector('meta[name="description"]');
+    if (descEl && description) descEl.setAttribute("content", description);
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    if (ogTitle && title) ogTitle.setAttribute("content", title);
+    const ogDesc = document.querySelector('meta[property="og:description"]');
+    if (ogDesc && description) ogDesc.setAttribute("content", description);
+    const ogUrl = document.querySelector('meta[property="og:url"]');
+    if (ogUrl) ogUrl.setAttribute("content", canonicalUrl);
+    const canonicalEl = document.querySelector('link[rel="canonical"]');
+    if (canonicalEl) canonicalEl.setAttribute("href", canonicalUrl);
+  }, [title, description, path]);
+}
 
 export function App() {
+  const location = useLocation();
+  const navigate = useNavigate();
+
   // Navigation & View state
-  const [activeTab, setActiveTab] = useState(INITIAL_VIEW.activeTab);
+  const [activeTab, setActiveTab] = useState("home");
   const [activeService, setActiveService] = useState("food");
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("all");
@@ -114,12 +109,8 @@ export function App() {
   const [selectedFoodCategory, setSelectedFoodCategory] = useState(null);
   const [selectedDineoutRestaurant, setSelectedDineoutRestaurant] =
     useState(null);
-  const [viewAllSection, setViewAllSection] = useState(
-    INITIAL_VIEW.viewAllSection,
-  ); // 'delivery' | 'dineout' | 'offers' | null
-  const [isAllCategoriesOpen, setIsAllCategoriesOpen] = useState(
-    INITIAL_VIEW.isAllCategoriesOpen,
-  );
+  const [viewAllSection, setViewAllSection] = useState(null); // 'delivery' | 'dineout' | null
+  const [isAllCategoriesOpen, setIsAllCategoriesOpen] = useState(false);
 
   // Modals & Auth state
   const [user, setUser] = useState(() => getStoredUser());
@@ -136,26 +127,59 @@ export function App() {
   const [selectedMenuRestaurant, setSelectedMenuRestaurant] = useState(null);
   const [isCheckoutModalOpen, setIsCheckoutModalOpen] = useState(false);
   const [checkoutData, setCheckoutData] = useState(null);
-  const [isNotFoundPageOpen, setIsNotFoundPageOpen] = useState(
-    INITIAL_VIEW.isNotFoundPageOpen,
-  );
-  const [infoPage, setInfoPage] = useState(INITIAL_VIEW.infoPage);
-  const [isTermsPageOpen, setIsTermsPageOpen] = useState(
-    INITIAL_VIEW.isTermsPageOpen,
-  );
-  const [termsInitialSection, setTermsInitialSection] = useState(
-    INITIAL_VIEW.termsInitialSection,
-  );
 
-  // About / Foundation modals. These used to live inside Footer, which meant
-  // their URLs could not be deep-linked or restored on reload - state is
-  // lifted here so /about and /foundation behave like real routes.
-  const [isAboutModalOpen, setIsAboutModalOpen] = useState(
-    INITIAL_VIEW.isAboutModalOpen,
-  );
-  const [isFoundationModalOpen, setIsFoundationModalOpen] = useState(
-    INITIAL_VIEW.isFoundationModalOpen,
-  );
+  const isNotFoundRoute = !KNOWN_ROUTE_PATHS.has(location.pathname);
+
+  const activePageMeta = isNotFoundRoute
+    ? {
+        title: "Page Not Found — oxro",
+        description:
+          "The requested page could not be found on oxro. Explore local restaurants and order food online.",
+        path: "/404",
+      }
+    : location.pathname === "/account-deletion"
+      ? {
+          title: "Account Deletion Policy — oxro",
+          description:
+            "Permanently delete your oxro account and personal data under Google Play, DPDP Act 2023, and IT (SPDI) Rules 2011 guidelines.",
+          path: "/account-deletion",
+        }
+      : location.pathname === "/privacy-policy" || location.pathname === "/privacy"
+        ? {
+            title: "Privacy Policy — oxro",
+            description:
+              "Read OXRO Private Limited's Privacy Policy covering personal data protection, location usage, payments, and user rights.",
+            path: "/privacy-policy",
+          }
+        : location.pathname === "/terms"
+          ? {
+              title: "Terms of Service — oxro",
+              description:
+                "Read OXRO Private Limited's Terms of Service, Privacy Policy, cancellation rules, food safety standards, and grievance redressal policy.",
+              path: "/terms",
+            }
+          : location.pathname === "/dineout"
+            ? {
+                title: "Dineout — Table Reservations & Offers | oxro",
+                description:
+                  "Discover top restaurants, reserve tables, and unlock dining offers on oxro Dineout.",
+                path: "/dineout",
+              }
+            : location.pathname === "/about"
+              ? {
+                  title: "About Us — Crave It. Tap It. Love It. | oxro",
+                  description:
+                    "Learn about OXRO — food delivery, zero-fee dineout reservations, hygiene-first kitchens and exclusive member offers in one simple app.",
+                  path: "/about",
+                }
+              : {
+                title: "oxro — Food Delivery, Order Food Online",
+                description:
+                  "oxro - Your everyday food partner. Order delicious meals from top restaurants delivered hot in minutes.",
+                path: "/home",
+              };
+
+  usePageMeta(activePageMeta);
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark-theme", theme === "dark");
@@ -169,104 +193,17 @@ export function App() {
     useState(false);
   const [walletBalance, setWalletBalance] = useState(0);
 
-  // ---------------------------------------------------------------------------
-  // Routing: URL -> state
-  // ---------------------------------------------------------------------------
-  // Applies a pathname to the view state. `stateFromRoute` always returns a
-  // full patch, so navigating can never leave a stale modal or detail view
-  // behind on screen.
-  const applyRoute = (route) => {
-    const next = stateFromRoute(route);
-    setIsNotFoundPageOpen(next.isNotFoundPageOpen);
-    setInfoPage(next.infoPage);
-    setIsTermsPageOpen(next.isTermsPageOpen);
-    setTermsInitialSection(next.termsInitialSection);
-    setIsAboutModalOpen(next.isAboutModalOpen);
-    setIsFoundationModalOpen(next.isFoundationModalOpen);
-    setIsAllCategoriesOpen(next.isAllCategoriesOpen);
-    setIsSignupPageOpen(next.isSignupPageOpen);
-    setSelectedFoodCategory(next.selectedFoodCategory);
-    setSelectedMenuRestaurant(next.selectedMenuRestaurant);
-    setSelectedDineoutRestaurant(next.selectedDineoutRestaurant);
-    setViewAllSection(next.viewAllSection);
-    setActiveTab(next.activeTab);
-  };
-
-  // Legacy hash deep-links (#404, #terms) that were shared before this change.
+  // Support legacy hash URLs by migrating cleanly to path routes
   useEffect(() => {
-    const hash = window.location.hash || "";
-    if (hash === "#404") applyRoute(routeFromPath("/404"));
-    else if (hash.startsWith("#terms")) applyRoute(routeFromPath("/terms"));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  // Browser back / forward.
-  useEffect(() => {
-    const handlePopState = () => {
-      // A legacy hash deep-link may be the entry we are stepping back to.
-      const hash = window.location.hash || "";
-      if (hash === "#404") applyRoute(routeFromPath("/404"));
-      else if (hash.startsWith("#terms")) applyRoute(routeFromPath("/terms"));
-      else applyRoute(routeFromPath(window.location.pathname));
-    };
-    window.addEventListener("popstate", handlePopState);
-    window.addEventListener("hashchange", handlePopState);
-    return () => {
-      window.removeEventListener("popstate", handlePopState);
-      window.removeEventListener("hashchange", handlePopState);
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  // ---------------------------------------------------------------------------
-  // Routing: state -> URL
-  // ---------------------------------------------------------------------------
-  // The view state stays the single source of truth; this mirrors it onto the
-  // address bar. Because every setter change funnels through here, all
-  // existing navigation call sites (Navbar, Footer, in-page buttons) pick up
-  // correct URLs without being rewritten one by one.
-  const routeSynced = useRef(false);
-  useEffect(() => {
-    const path = pathFromView({
-      isNotFoundPageOpen,
-      infoPage,
-      isTermsPageOpen,
-      termsInitialSection,
-      isAboutModalOpen,
-      isFoundationModalOpen,
-      isAllCategoriesOpen,
-      viewAllSection,
-      activeTab,
-    });
-    const current = normalizePath(window.location.pathname);
-    if (path === current) {
-      routeSynced.current = true;
-      return;
+    const h = location.hash;
+    if (h === "#404") {
+      navigate("/404", { replace: true });
+    } else if (h === "#account-deletion") {
+      navigate("/account-deletion", { replace: true });
+    } else if (h.startsWith("#terms")) {
+      navigate("/terms", { replace: true });
     }
-    // First pass: leave the URL the visitor landed on untouched, then start
-    // writing history entries from the next navigation onwards. The one
-    // exception is a legacy hash deep-link (#terms, #404), which we quietly
-    // rewrite to its canonical path so the address bar matches the screen.
-    if (!routeSynced.current) {
-      routeSynced.current = true;
-      const hash = window.location.hash || "";
-      if (hash === "#404" || hash.startsWith("#terms")) {
-        window.history.replaceState(null, "", path);
-      }
-      return;
-    }
-    window.history.pushState(null, "", path);
-  }, [
-    isNotFoundPageOpen,
-    infoPage,
-    isTermsPageOpen,
-    termsInitialSection,
-    isAboutModalOpen,
-    isFoundationModalOpen,
-    isAllCategoriesOpen,
-    viewAllSection,
-    activeTab,
-  ]);
+  }, [location.hash, navigate]);
 
   // Sync wallet balance in real-time
   useEffect(() => {
@@ -471,20 +408,45 @@ export function App() {
     showToast(`📍 Delivery location set to ${newLocName}`);
   };
 
+  const resetHomeSubViews = () => {
+    setSelectedFoodCategory(null);
+    setSelectedDineoutRestaurant(null);
+    setSelectedMenuRestaurant(null);
+    setViewAllSection(null);
+    setIsSignupPageOpen(false);
+  };
+
   const handleSelectService = (serviceId) => {
     setActiveService(serviceId);
     if (serviceId === "food") {
-      // In-page jump: land on the home view first, because the section anchors
-      // only exist there and any routed overlay (info/terms/404) must clear.
-      applyRoute(routeFromPath("/"));
-      const el = document.getElementById("food-section");
-      if (el) el.scrollIntoView({ behavior: "smooth" });
+      setViewAllSection(null);
+      if (location.pathname !== "/home") {
+        navigate("/home");
+        setTimeout(() => {
+          document.getElementById("food-section")?.scrollIntoView({ behavior: "smooth" });
+        }, 80);
+      } else {
+        document.getElementById("food-section")?.scrollIntoView({ behavior: "smooth" });
+      }
     } else if (serviceId === "dineout") {
-      applyRoute(routeFromPath("/"));
-      const el = document.getElementById("dineout-section");
-      if (el) el.scrollIntoView({ behavior: "smooth" });
+      setViewAllSection(null);
+      if (location.pathname !== "/home") {
+        navigate("/home");
+        setTimeout(() => {
+          document.getElementById("dineout-section")?.scrollIntoView({ behavior: "smooth" });
+        }, 80);
+      } else {
+        document.getElementById("dineout-section")?.scrollIntoView({ behavior: "smooth" });
+      }
     } else if (serviceId === "offers") {
-      applyRoute(routeFromPath("/offers"));
+      setSelectedFoodCategory(null);
+      setSelectedDineoutRestaurant(null);
+      setSelectedMenuRestaurant(null);
+      setViewAllSection("offers");
+      setActiveTab("offers");
+      if (location.pathname !== "/home") {
+        navigate("/home");
+      }
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
   };
@@ -495,26 +457,44 @@ export function App() {
     0,
   );
 
+  const navActiveTab =
+    location.pathname === "/about"
+      ? "about"
+      : location.pathname === "/dineout"
+        ? "dineout"
+        : location.pathname === "/home" && activeTab === "about"
+          ? "home"
+          : activeTab;
+
   return (
     <div className="min-h-screen bg-white text-[#1E1E24] flex flex-col font-sans selection:bg-brand-orange selection:text-white relative w-full max-w-full overflow-x-hidden">
       {/* Navigation Bar */}
-      {!isNotFoundPageOpen && (
+      {!isNotFoundRoute && (
         <Navbar
-          activeTab={activeTab}
+          activeTab={navActiveTab}
           setActiveTab={(tab) => {
+            resetHomeSubViews();
             setActiveTab(tab);
-            setIsTermsPageOpen(false);
-            setSelectedFoodCategory(null);
-            setSelectedDineoutRestaurant(null);
-            if (tab === "home") {
-              setViewAllSection(null);
+            if (tab === "dineout") {
+              navigate("/dineout");
               window.scrollTo({ top: 0, behavior: "smooth" });
+              return;
             }
-            if (tab === "food") handleSelectService("food");
-            if (tab === "dineout") handleSelectService("dineout");
-            if (tab === "offers") handleSelectService("offers");
-            if (tab === "wallet") {
-              setViewAllSection(null);
+            if (tab === "about") {
+              navigate("/about");
+              window.scrollTo({ top: 0, behavior: "smooth" });
+              return;
+            }
+            if (location.pathname !== "/home") {
+              navigate("/home");
+            }
+            if (tab === "home") {
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            } else if (tab === "food") {
+              handleSelectService("food");
+            } else if (tab === "offers") {
+              handleSelectService("offers");
+            } else if (tab === "wallet") {
               window.scrollTo({ top: 0, behavior: "smooth" });
             }
           }}
@@ -534,284 +514,81 @@ export function App() {
           isSolid={
             !!selectedFoodCategory ||
             !!selectedDineoutRestaurant ||
+            !!selectedMenuRestaurant ||
             !!viewAllSection ||
             isSignupPageOpen ||
-            isTermsPageOpen ||
-            activeTab === "wallet"
+            activeTab === "wallet" ||
+            location.pathname !== "/home"
           }
         />
       )}
 
       {/* Main Content Area */}
       <main className="flex-1">
-        {isNotFoundPageOpen ? (
-          <NotFoundPage
-            onGoHome={() => {
-              setIsNotFoundPageOpen(false);
-              setActiveTab("home");
-              setViewAllSection(null);
-              setSelectedFoodCategory(null);
-              setSelectedDineoutRestaurant(null);
+        <AppRoutes
+          homeProps={{
+            user,
+            setUser,
+            showToast,
+            activeTab,
+            setActiveTab,
+            activeService,
+            handleSelectService,
+            searchQuery,
+            setSearchQuery,
+            selectedCategory,
+            setSelectedCategory,
+            selectedLocation,
+            locationDetails,
+            restaurants,
+            isRestaurantsLoading,
+            wishlist,
+            toggleWishlist,
+            cartItems,
+            handleAddToCart,
+            handleUpdateQuantity,
+            appliedCoupon,
+            setAppliedCoupon,
+            isSignupPageOpen,
+            setIsSignupPageOpen,
+            selectedFoodCategory,
+            setSelectedFoodCategory,
+            selectedMenuRestaurant,
+            setSelectedMenuRestaurant,
+            selectedDineoutRestaurant,
+            setSelectedDineoutRestaurant,
+            viewAllSection,
+            setViewAllSection,
+            setIsAllCategoriesOpen,
+            setIsCartOpen,
+            setIsLocationModalOpen,
+            handleOpenAuthModal,
+            onOpenDineout: () => {
+              resetHomeSubViews();
+              setActiveTab("dineout");
+              navigate("/dineout");
               window.scrollTo({ top: 0, behavior: "smooth" });
-            }}
-            onBack={() => {
-              setIsNotFoundPageOpen(false);
-              if (window.history.length > 1) {
-                window.history.back();
-              } else {
-                setActiveTab("home");
-              }
-            }}
-            onSearchFood={(query) => {
-              setIsNotFoundPageOpen(false);
-              setSearchQuery(query);
-              setActiveTab("home");
-              setViewAllSection(null);
-              window.scrollTo({ top: 0, behavior: "smooth" });
-            }}
-          />
-        ) : isSignupPageOpen ? (
-          <SignupPage
-            onSignupSuccess={(newUser) => {
-              setUser(newUser);
-              setIsSignupPageOpen(false);
-              showToast(`🎉 Welcome to Oxro, ${newUser.name}!`);
-              window.scrollTo({ top: 0, behavior: "smooth" });
-            }}
-            onSwitchToLogin={() => {
-              setIsSignupPageOpen(false);
-              handleOpenAuthModal("login");
-            }}
-            onBackToHome={() => {
-              setIsSignupPageOpen(false);
-              window.scrollTo({ top: 0, behavior: "smooth" });
-            }}
-          />
-        ) : isTermsPageOpen ? (
-          <TermsPage
-            initialSectionId={termsInitialSection}
-            onBack={() => {
-              setIsTermsPageOpen(false);
-              window.scrollTo({ top: 0, behavior: "smooth" });
-            }}
-            onGoHome={() => {
-              setIsTermsPageOpen(false);
-              setActiveTab("home");
-              setViewAllSection(null);
-              setSelectedFoodCategory(null);
-              setSelectedDineoutRestaurant(null);
-              setIsSignupPageOpen(false);
-              window.scrollTo({ top: 0, behavior: "smooth" });
-            }}
-          />
-        ) : infoPage ? (
-          <InfoPage
-            page={infoPage}
-            onGoHome={() => {
-              setInfoPage(null);
-              setActiveTab("home");
-              setViewAllSection(null);
-              window.scrollTo({ top: 0, behavior: "smooth" });
-            }}
-          />
-        ) : activeTab === "wallet" ? (
-          <WalletPage
-            onNavigateToHome={() => {
-              setActiveTab("home");
-              window.scrollTo({ top: 0, behavior: "smooth" });
-            }}
-          />
-        ) : selectedFoodCategory ? (
-          <FoodCategoryPage
-            category={selectedFoodCategory}
-            wishlist={wishlist}
-            onToggleWishlist={toggleWishlist}
-            onBack={() => {
-              setSelectedFoodCategory(null);
-              window.scrollTo({ top: 0, behavior: "smooth" });
-            }}
-            onAddToCart={handleAddToCart}
-            onUpdateQuantity={handleUpdateQuantity}
-            cartItems={cartItems}
-            onOpenCart={() => setIsCartOpen(true)}
-            onSelectCategory={(cat) => {
-              setSelectedFoodCategory(cat);
-              window.scrollTo({ top: 0, behavior: "smooth" });
-            }}
-            allCategories={ALL_30_CATEGORIES}
-          />
-        ) : selectedMenuRestaurant ? (
-          <RestaurantDetailPage
-            restaurant={selectedMenuRestaurant}
-            wishlist={wishlist}
-            onToggleWishlist={toggleWishlist}
-            onBack={() => {
-              setSelectedMenuRestaurant(null);
-              window.scrollTo({ top: 0, behavior: "smooth" });
-            }}
-            onAddToCart={handleAddToCart}
-            onUpdateQuantity={handleUpdateQuantity}
-            cartItems={cartItems}
-            onOpenCart={() => setIsCartOpen(true)}
-            selectedLocation={selectedLocation}
-            appliedCoupon={appliedCoupon}
-            onApplyCoupon={(c) => {
-              setAppliedCoupon(c);
-              showToast(
-                `🎉 Coupon ${c.code} applied! Saved ₹${c.discountAmount}`,
-              );
-            }}
-            onRemoveCoupon={() => {
-              setAppliedCoupon(null);
-              showToast("Coupon removed");
-            }}
-          />
-        ) : selectedDineoutRestaurant ? (
-          <DineoutDetailPage
-            restaurant={selectedDineoutRestaurant}
-            onBack={() => {
-              setSelectedDineoutRestaurant(null);
-              window.scrollTo({ top: 0, behavior: "smooth" });
-            }}
-            onBookTableSuccess={(resName) =>
-              showToast(
-                `🎉 Table confirmed at ${resName}! Check SMS for details.`,
-              )
-            }
-          />
-        ) : viewAllSection === "delivery" ? (
-          <AllDeliveryPage
-            restaurants={restaurants}
-            wishlist={wishlist}
-            onToggleWishlist={toggleWishlist}
-            onBack={() => {
-              setViewAllSection(null);
-              setActiveTab("home");
-              window.scrollTo({ top: 0, behavior: "smooth" });
-            }}
-            onOpenMenu={(res) => {
-              setSelectedMenuRestaurant(res);
-              window.scrollTo({ top: 0, behavior: "smooth" });
-            }}
-            onAddToCart={handleAddToCart}
-            onUpdateQuantity={handleUpdateQuantity}
-            cartItems={cartItems}
-            onOpenCart={() => setIsCartOpen(true)}
-            selectedLocation={selectedLocation}
-            locationDetails={locationDetails}
-            onOpenLocationModal={() => setIsLocationModalOpen(true)}
-          />
-        ) : viewAllSection === "dineout" ? (
-          <AllDineoutPage
-            onBack={() => {
-              setViewAllSection(null);
-              setActiveTab("home");
-              window.scrollTo({ top: 0, behavior: "smooth" });
-            }}
-            onSelectRestaurant={(res) => {
-              setSelectedDineoutRestaurant(res);
-              window.scrollTo({ top: 0, behavior: "smooth" });
-            }}
-            onBookTableSuccess={(resName) =>
-              showToast(
-                `🎉 Table confirmed at ${resName}! Check SMS for details.`,
-              )
-            }
-          />
-        ) : viewAllSection === "offers" ? (
-          <HotOffersPage
-            restaurants={restaurants}
-            onBack={() => {
-              setViewAllSection(null);
-              setActiveTab("home");
-              window.scrollTo({ top: 0, behavior: "smooth" });
-            }}
-            onOpenMenu={(res) => setSelectedMenuRestaurant(res)}
-            onAddToCart={handleAddToCart}
-            onUpdateQuantity={handleUpdateQuantity}
-            cartItems={cartItems}
-            onOpenCart={() => setIsCartOpen(true)}
-            selectedLocation={selectedLocation}
-            locationDetails={locationDetails}
-            onOpenLocationModal={() => setIsLocationModalOpen(true)}
-          />
-        ) : (
-          <div className="relative bg-white overflow-hidden">
-            {/* Elegant Floating Vector Food Background Animation */}
-            <FoodBackgroundAnimation />
-
-            {/* Home Page Content on Top of Background */}
-            <div className="relative z-10">
-              {/* Exact Hero Section as requested in user design */}
-              <HeroSection
-                searchQuery={searchQuery}
-                setSearchQuery={setSearchQuery}
-                selectedLocation={selectedLocation}
-                onOpenLocationModal={() => setIsLocationModalOpen(true)}
-                onSelectService={handleSelectService}
-                activeService={activeService}
-              />
-
-              {/* Category Scroll Strip with All 30 Categories & See All */}
-              <CategoryBar
-                selectedCategory={selectedCategory}
-                setSelectedCategory={setSelectedCategory}
-                onSelectCategory={(cat) => {
-                  setSelectedFoodCategory(cat);
-                  window.scrollTo({ top: 0, behavior: "smooth" });
-                }}
-                onOpenAllCategories={() => setIsAllCategoriesOpen(true)}
-                onOpenOffers={() => handleSelectService("offers")}
-              />
-
-              {/* Restaurant Delivery Section */}
-              <div id="food-section">
-                <RestaurantGrid
-                  restaurants={restaurants}
-                  wishlist={wishlist}
-                  onToggleWishlist={toggleWishlist}
-                  isLoading={isRestaurantsLoading}
-                  onOpenMenu={(res) => {
-                    setSelectedMenuRestaurant(res);
-                    window.scrollTo({ top: 0, behavior: "smooth" });
-                  }}
-                  onAddToCart={handleAddToCart}
-                  searchQuery={searchQuery}
-                  selectedCategory={selectedCategory}
-                  selectedLocation={selectedLocation}
-                  locationDetails={locationDetails}
-                  onOpenLocationModal={() => setIsLocationModalOpen(true)}
-                  onViewAll={() => {
-                    setViewAllSection("delivery");
-                    window.scrollTo({ top: 0, behavior: "smooth" });
-                  }}
-                />
-              </div>
-
-              {/* Dineout Table Reservation & Offers Section */}
-              <div id="dineout-section">
-                <DineoutSection
-                  onSelectRestaurant={(res) => {
-                    setSelectedDineoutRestaurant(res);
-                    window.scrollTo({ top: 0, behavior: "smooth" });
-                  }}
-                  onBookTableSuccess={(resName) =>
-                    showToast(
-                      `Table confirmed at ${resName}! Check SMS for details.`,
-                    )
-                  }
-                  onViewAll={() => {
-                    setViewAllSection("dineout");
-                    window.scrollTo({ top: 0, behavior: "smooth" });
-                  }}
-                />
-              </div>
-
-              {/* Standalone Mobile App Download Section */}
-              <AppDownloadSection />
-            </div>
-          </div>
-        )}
+            },
+          }}
+          dineoutProps={{
+            selectedDineoutRestaurant,
+            setSelectedDineoutRestaurant,
+            showToast,
+          }}
+          onResetHomeState={() => {
+            resetHomeSubViews();
+            setActiveTab("home");
+          }}
+          onOpenOffers={() => {
+            resetHomeSubViews();
+            handleSelectService("offers");
+          }}
+          onSearchFoodFrom404={(query) => {
+            setSearchQuery(query);
+            setActiveTab("home");
+            setViewAllSection(null);
+          }}
+        />
       </main>
 
       {/* All 30 Categories Directory Modal */}
@@ -957,6 +734,8 @@ export function App() {
         onClose={() => setIsWalletModalOpen(false)}
         userId={user?.id}
         userName={user?.name}
+        user={user}
+        onOpenAuthModal={() => handleOpenAuthModal("login")}
         onOpenDeliveryPartnerPortal={() => {
           setIsWalletModalOpen(false);
           setIsDeliveryPartnerPortalOpen(true);
@@ -976,47 +755,54 @@ export function App() {
       />
 
       {/* Footer */}
-      {!isNotFoundPageOpen && (
+      {!isNotFoundRoute && (
         <Footer
           onGoHome={() => {
-            applyRoute(routeFromPath("/"));
+            resetHomeSubViews();
+            setActiveTab("home");
+            navigate("/home");
             window.scrollTo({ top: 0, behavior: "smooth" });
           }}
           onOpenRestaurants={() => {
-            applyRoute(routeFromPath("/restaurants"));
+            resetHomeSubViews();
+            setViewAllSection("delivery");
+            setActiveTab("food");
+            navigate("/home");
             window.scrollTo({ top: 0, behavior: "smooth" });
           }}
           onOpenCuisines={() => {
-            applyRoute(routeFromPath("/cuisines"));
+            setIsAllCategoriesOpen(true);
           }}
-          onOpenAIChat={() => setAiChatOpenRequest((request) => request + 1)}
           onOpenOffers={() => {
+            resetHomeSubViews();
             handleSelectService("offers");
           }}
           onOpenDineout={() => {
-            applyRoute(routeFromPath("/dineout"));
+            resetHomeSubViews();
+            setActiveTab("dineout");
+            navigate("/dineout");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }}
+          onOpenAboutUs={() => {
+            resetHomeSubViews();
+            navigate("/about");
             window.scrollTo({ top: 0, behavior: "smooth" });
           }}
           onOpen404={() => {
-            applyRoute(routeFromPath("/404"));
+            navigate("/404");
             window.scrollTo({ top: 0, behavior: "smooth" });
           }}
           onOpenTerms={(secId) => {
-            applyRoute(routeFromPath(secId === 13 ? "/privacy" : "/terms"));
+            resetHomeSubViews();
+            navigate(secId === 13 ? "/privacy-policy" : "/terms");
             window.scrollTo({ top: 0, behavior: "smooth" });
           }}
-          // About / Foundation modal state lives in App so /about and
-          // /foundation are real, reloadable routes.
-          isAboutModalOpen={isAboutModalOpen}
-          setIsAboutModalOpen={setIsAboutModalOpen}
-          isFoundationModalOpen={isFoundationModalOpen}
-          setIsFoundationModalOpen={setIsFoundationModalOpen}
-          // Generic route navigation for the Footer's "For Restaurants" links,
-          // which were dead href="#" anchors before the route table existed.
-          onNavigate={(path) => {
-            applyRoute(routeFromPath(path));
+          onOpenAccountDeletion={() => {
+            resetHomeSubViews();
+            navigate("/account-deletion");
             window.scrollTo({ top: 0, behavior: "smooth" });
           }}
+          onOpenAIChat={() => setAiChatOpenRequest((request) => request + 1)}
         />
       )}
 

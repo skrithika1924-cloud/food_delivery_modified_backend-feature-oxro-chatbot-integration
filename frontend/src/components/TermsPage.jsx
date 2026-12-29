@@ -905,7 +905,7 @@ export const TermsPage = ({
         <button
           type="button"
           onClick={scrollToTop}
-          className="fixed bottom-6 right-6 z-40 w-11 h-11 rounded-full bg-[#1E3A8A] text-white shadow-xl hover:bg-blue-950 transition-all flex items-center justify-center cursor-pointer active:scale-95 border-2 border-white"
+          className="fixed bottom-24 right-5 z-40 w-11 h-11 rounded-full bg-[#1E3A8A] text-white shadow-xl hover:bg-blue-950 transition-all flex items-center justify-center cursor-pointer active:scale-95 border-2 border-white"
           title="Back to Top"
           aria-label="Back to top"
         >

@@ -1,5 +1,6 @@
-import React from 'react';
-import { Home, Headphones, Store, Smartphone, Truck, ShieldCheck, Users, X, Clock, Heart, Award } from 'lucide-react';
+import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { Home, Headphones, Store, Smartphone, Truck, Users, X, Heart } from 'lucide-react';
 import Logo from './Logo';
 
 /**
@@ -17,25 +18,22 @@ export const Footer = ({
   onOpenDineout,
   onOpenAboutUs,
   onOpenTerms,
+  onOpenAccountDeletion,
   onOpenAIChat,
-  onNavigate,
-  // About / Foundation modal state is owned by App rather than local state so
-  // that /about and /foundation behave like real, reloadable routes. The
-  // setters are passed straight through so the handlers below are unchanged.
-  isAboutModalOpen,
-  setIsAboutModalOpen,
-  isFoundationModalOpen,
-  setIsFoundationModalOpen,
 }) => {
+  const navigate = useNavigate();
+  const [isFoundationModalOpen, setIsFoundationModalOpen] = useState(false);
+
   const handleOpenTermsPage = (secId = 1) => {
     if (onOpenTerms) {
       onOpenTerms(secId);
     }
   };
 
-  /** Navigate to a path listed in routes.js from a plain link. */
-  const go = (path) => {
-    if (onNavigate) onNavigate(path);
+  const handleOpenAccountDeletionPage = () => {
+    if (onOpenAccountDeletion) {
+      onOpenAccountDeletion();
+    }
   };
   return (
     <footer className="w-full bg-gray-200 relative overflow-hidden text-black selection:bg-blue-900 selection:text-white border-t border-gray-300">
@@ -231,7 +229,9 @@ export const Footer = ({
             <div className="flex items-center gap-3 pt-1">
               {/* Facebook */}
               <a
-                href="#"
+                href="https://www.facebook.com/share/1A4nRvmQvv/?mibextid=wwXIfr"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="w-8 h-8 rounded-full bg-[#1877F2] text-white flex items-center justify-center shadow-sm hover:scale-110 hover:shadow-md transition-transform"
                 aria-label="Facebook"
               >
@@ -242,7 +242,9 @@ export const Footer = ({
 
               {/* Instagram */}
               <a
-                href="#"
+                href="https://www.instagram.com/oxro.in?lqvp=dW42dnZkYjlraDJ5&utm_source=qr"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="w-8 h-8 rounded-full bg-gradient-to-tr from-[#F58529] via-[#DD2A7B] to-[#8134AF] text-white flex items-center justify-center shadow-sm hover:scale-110 hover:shadow-md transition-transform"
                 aria-label="Instagram"
               >
@@ -253,7 +255,9 @@ export const Footer = ({
 
               {/* LinkedIn */}
               <a
-                href="#"
+                href="https://www.linkedin.com/company/oxro-in/"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="w-8 h-8 rounded-full bg-[#0A66C2] text-white flex items-center justify-center shadow-sm hover:scale-110 hover:shadow-md transition-transform"
                 aria-label="LinkedIn"
               >
@@ -264,7 +268,9 @@ export const Footer = ({
 
               {/* YouTube */}
               <a
-                href="#"
+                href="https://www.youtube.com/channel/UC2Kj3PpTc8K5Fh3HW1tUBkw"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="w-8 h-8 rounded-full bg-[#FF0000] text-white flex items-center justify-center shadow-sm hover:scale-110 hover:shadow-md transition-transform"
                 aria-label="YouTube"
               >
@@ -350,8 +356,12 @@ export const Footer = ({
                 <button
                   type="button"
                   onClick={() => {
-                    if (onOpenAboutUs) onOpenAboutUs();
-                    setIsAboutModalOpen(true);
+                    if (onOpenAboutUs) {
+                      onOpenAboutUs();
+                    } else {
+                      navigate('/about');
+                      window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }
                   }}
                   className="hover:text-[#0062E0] transition-colors text-left"
                 >
@@ -404,6 +414,15 @@ export const Footer = ({
                   Privacy Policy
                 </button>
               </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={handleOpenAccountDeletionPage}
+                  className="hover:text-[#0062E0] transition-colors cursor-pointer text-left"
+                >
+                  Account Deletion
+                </button>
+              </li>
             </ul>
           </div>
 
@@ -414,42 +433,8 @@ export const Footer = ({
               <span>For Restaurants</span>
             </h4>
             <ul className="space-y-2 text-xs sm:text-sm text-black font-normal">
-              <li>
-                <button
-                  type="button"
-                  onClick={() => go('/restaurant-partner')}
-                  className="hover:text-[#0062E0] transition-colors text-left"
-                >
-                  Partner with Us
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={() => go('/restaurant-partner')}
-                  className="hover:text-[#0062E0] transition-colors text-left"
-                >
-                  Restaurant Login
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={() => go('/business-solutions')}
-                  className="hover:text-[#0062E0] transition-colors text-left"
-                >
-                  Business Solutions
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={() => go('/support')}
-                  className="hover:text-[#0062E0] transition-colors text-left"
-                >
-                  Restaurant Support
-                </button>
-              </li>
+              <li><a href="#" className="hover:text-[#0062E0] transition-colors">Partner with Us</a></li>
+              <li><a href="#" className="hover:text-[#0062E0] transition-colors">Restaurant Login</a></li>
             </ul>
           </div>
 
@@ -582,75 +567,6 @@ export const Footer = ({
 
         </div>
       </div>
-
-      {/* ===================== ABOUT US MODAL ===================== */}
-      {isAboutModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fade-in text-gray-900">
-          <div className="bg-white w-full max-w-lg rounded-3xl shadow-2xl border border-gray-100 overflow-hidden relative animate-scale-up">
-            {/* Header Banner */}
-            <div className="bg-gradient-to-r from-brand-orange via-blue-950 to-rose-600 p-6 text-white relative">
-              <button
-                type="button"
-                onClick={() => setIsAboutModalOpen(false)}
-                className="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/20 hover:bg-black/40 text-white flex items-center justify-center transition-colors cursor-pointer"
-                aria-label="Close"
-              >
-                <X className="w-5 h-5" />
-              </button>
-              <div className="mb-2">
-                <Logo variant="light" />
-              </div>
-              <h3 className="text-2xl font-black font-display tracking-tight text-white">
-                Crave It. Tap It. Love It.
-              </h3>
-              <p className="text-xs text-white/90 mt-1 max-w-sm">
-                Oxro connects you to Bengaluru’s best cloud kitchens, gourmet dine-in restaurants, and exclusive dining deals.
-              </p>
-            </div>
-
-            {/* Body */}
-            <div className="p-6 space-y-4 max-h-[70vh] overflow-y-auto">
-              <div className="grid grid-cols-2 gap-3 text-left">
-                <div className="p-3 rounded-2xl bg-blue-50 border border-blue-100/60">
-                  <Clock className="w-5 h-5 text-brand-orange mb-1.5" />
-                  <h4 className="font-extrabold text-xs text-gray-900">30-Min Delivery</h4>
-                  <p className="text-[11px] text-gray-600 mt-0.5">Hyperlocal courier routing with live temperature-controlled packing.</p>
-                </div>
-                <div className="p-3 rounded-2xl bg-emerald-50 border border-emerald-100/60">
-                  <ShieldCheck className="w-5 h-5 text-emerald-600 mb-1.5" />
-                  <h4 className="font-extrabold text-xs text-gray-900">Hygiene First</h4>
-                  <p className="text-[11px] text-gray-600 mt-0.5">Every kitchen is audited for certified food preparation standards.</p>
-                </div>
-                <div className="p-3 rounded-2xl bg-rose-50 border border-rose-100/60">
-                  <Heart className="w-5 h-5 text-rose-600 mb-1.5" />
-                  <h4 className="font-extrabold text-xs text-gray-900">Zero-Fee Dineout</h4>
-                  <p className="text-[11px] text-gray-600 mt-0.5">Reserve premium lounge and terrace tables at ₹0 booking charge.</p>
-                </div>
-                <div className="p-3 rounded-2xl bg-blue-50 border border-blue-100/60">
-                  <Award className="w-5 h-5 text-[#0062E0] mb-1.5" />
-                  <h4 className="font-extrabold text-xs text-gray-900">Member Privileges</h4>
-                  <p className="text-[11px] text-gray-600 mt-0.5">Flat discounts, chef surprises, and 1+1 offers on food and drinks.</p>
-                </div>
-              </div>
-
-              <div className="bg-gray-50 p-4 rounded-2xl border border-gray-100 text-xs text-gray-600 space-y-1.5 text-left">
-                <p className="font-bold text-gray-900 text-sm">About Oxro</p>
-                <p className="leading-relaxed">
-                  Founded with a passion for great taste, Oxro empowers diners to enjoy delicious food wherever they are. Whether you crave a late-night biryani, artisanal pizza, or a scenic rooftop table reservation, we have got you covered.
-                </p>
-              </div>
-
-              <button
-                type="button"
-                onClick={() => setIsAboutModalOpen(false)}
-                className="w-full py-3 rounded-2xl bg-gray-900 hover:bg-black text-white font-extrabold text-xs transition cursor-pointer"
-              >
-                Close
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
 
       {/* ===================== OXRO FOUNDATION MODAL ===================== */}
       {isFoundationModalOpen && (

@@ -8,6 +8,7 @@ import {
   Menu,
   X,
   Home,
+  Info,
   Utensils,
   Soup,
   Percent,
@@ -66,7 +67,8 @@ export const Navbar = ({
   }, [isMobileMenuOpen]);
 
   const navLinks = [
-    { id: 'home', label: 'Home', icon: Home },
+    { id: 'home', label: 'Home', shortLabel: 'Home', icon: Home },
+    { id: 'about', label: 'About Us', shortLabel: 'About', icon: Info },
     { id: 'food', label: 'Food Delivery', shortLabel: 'Food', icon: Utensils },
     { id: 'dineout', label: 'Dineout', shortLabel: 'Dineout', icon: Soup },
     { id: 'offers', label: 'Offers', shortLabel: 'Offers', icon: Sparkles, badge: 'HOT' },
@@ -102,7 +104,7 @@ export const Navbar = ({
         }`}
       >
         <div className="max-w-7xl mx-auto px-2 xs:px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between gap-1.5 sm:gap-3">
+          <div className="flex items-center justify-between gap-1.5 sm:gap-2 lg:gap-3">
             
             {/* Left: Brand Identity */}
             <div
@@ -119,14 +121,14 @@ export const Navbar = ({
             </div>
 
             {/* Center: Desktop Navigation Links */}
-            <nav className="hidden md:flex items-center gap-6 lg:gap-8">
+            <nav className="hidden md:flex items-center gap-3 lg:gap-7 xl:gap-8">
               {navLinks.map((link) => {
                 const isActive = activeTab === link.id;
                 return (
                   <button
                     key={link.id}
                     onClick={() => handleNavClick(link.id)}
-                    className={`relative text-sm lg:text-[15px] font-semibold transition-all duration-200 flex items-center gap-1.5 py-1 ${
+                    className={`relative whitespace-nowrap text-[13px] lg:text-[15px] font-semibold transition-all duration-200 flex items-center gap-1.5 py-1 ${
                       isActive
                         ? 'text-white font-bold'
                         : 'text-white/80 hover:text-white'
@@ -173,17 +175,17 @@ export const Navbar = ({
                 <div className="w-8 h-8 rounded-xl bg-white/15 group-hover:bg-brand-orange text-brand-orange group-hover:text-white flex items-center justify-center transition-colors shrink-0">
                   <MapPin className="w-4 h-4 stroke-[2.5]" />
                 </div>
-                <div className="flex flex-col min-w-0">
+                <div className="flex flex-col min-w-0 md:hidden lg:flex">
                   <div className="flex items-center gap-1.5">
                     <span className="text-[10px] font-extrabold uppercase tracking-wider text-white/70 group-hover:text-amber-300 transition-colors">
                       Delivering to
                     </span>
-                    <span className="text-[9px] font-bold px-1 py-0.2 rounded bg-white/15 text-white/90 group-hover:bg-brand-orange group-hover:text-white transition-colors">
+                    <span className="hidden lg:inline text-[9px] font-bold px-1 py-0.2 rounded bg-white/15 text-white/90 group-hover:bg-brand-orange group-hover:text-white transition-colors">
                       Update
                     </span>
                   </div>
                   <div className="flex items-center gap-1">
-                    <span className="text-xs sm:text-sm font-bold text-white max-w-[120px] md:max-w-[160px] lg:max-w-[200px] truncate leading-tight">
+                    <span className="text-xs sm:text-sm font-bold text-white max-w-[120px] md:max-w-[90px] lg:max-w-[200px] truncate leading-tight">
                       {selectedLocation || 'Select Location'}
                     </span>
                     <ChevronDown className="w-3.5 h-3.5 text-white/70 group-hover:translate-y-0.5 transition-transform shrink-0" />
