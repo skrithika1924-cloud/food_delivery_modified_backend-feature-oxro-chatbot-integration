@@ -121,7 +121,9 @@ function Wallet3DIllustration({ className = "w-44 h-40" }) {
 export const WalletPage = ({
   onClose,
   isModal = false,
-  onNavigateToHome
+  onNavigateToHome,
+  user = null,
+  onOpenAuthModal
 }) => {
   const [wallet, setWallet] = useState(null);
   const [transactions, setTransactions] = useState([]);
@@ -149,8 +151,19 @@ export const WalletPage = ({
 
   const customInputRef = useRef(null);
 
-  const currentUser = getStoredUser();
+  const currentUser = user || getStoredUser();
+  const isSignedIn = Boolean(currentUser?.id);
   const userId = currentUser?.id || 'guest';
+
+  const promptSignIn = () => {
+    setTopUpError('Please sign in first to add money to your wallet.');
+    if (isModal && onClose) {
+      onClose();
+    }
+    if (onOpenAuthModal) {
+      onOpenAuthModal();
+    }
+  };
 
   // Load Wallet Summary
   const fetchWallet = async () => {
@@ -186,6 +199,9 @@ export const WalletPage = ({
   };
 
   useEffect(() => {
+    if (isSignedIn) {
+      setTopUpError('');
+    }
     fetchWallet();
     fetchTransactions(1, activeFilter, searchQuery);
 
@@ -245,6 +261,11 @@ export const WalletPage = ({
 
   // Add Money Execution via Razorpay
   const handleProceedAddMoney = async () => {
+    if (!isSignedIn) {
+      promptSignIn();
+      return;
+    }
+
     setTopUpError('');
     const amt = effectiveAmount;
 
@@ -345,6 +366,11 @@ export const WalletPage = ({
   };
 
   const handleSimulateAddMoney = async () => {
+    if (!isSignedIn) {
+      promptSignIn();
+      return;
+    }
+
     setTopUpError('');
     setTopUpProcessing(true);
     try {
@@ -368,6 +394,10 @@ export const WalletPage = ({
   };
 
   const focusAddMoneyInput = () => {
+    if (!isSignedIn) {
+      promptSignIn();
+      return;
+    }
     if (customInputRef.current) {
       customInputRef.current.focus();
     }
@@ -547,8 +577,23 @@ export const WalletPage = ({
             {/* Header */}
             <div>
               <h3 className="text-base font-extrabold text-gray-900">Add Money</h3>
-              <p className="text-xs text-gray-500 mt-0.5">Choose an amount to add to your wallet</p>
+              <p className="text-xs text-gray-500 mt-0.5">
+                {isSignedIn ? 'Choose an amount to add to your wallet' : 'Sign in to add money to your wallet'}
+              </p>
             </div>
+
+            {!isSignedIn && (
+              <div className="mt-3 p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 flex items-center justify-between gap-2">
+                <span className="font-semibold">Please sign in to add money to your OXRO Wallet.</span>
+                <button
+                  type="button"
+                  onClick={promptSignIn}
+                  className="shrink-0 px-3 py-1 rounded-lg bg-[#1E3A8A] hover:bg-[#0A2540] text-white font-bold text-[11px] cursor-pointer transition"
+                >
+                  Sign In
+                </button>
+              </div>
+            )}
 
             {/* Preset Amount Buttons */}
             <div className="grid grid-cols-2 xs:grid-cols-4 gap-2 my-4">
@@ -614,7 +659,7 @@ export const WalletPage = ({
                   <AlertCircle className="w-4 h-4 shrink-0 text-rose-600" />
                   <span>{topUpError}</span>
                 </p>
-                {import.meta.env.DEV && (
+                {isSignedIn && import.meta.env.DEV && (
                   <button
                     type="button"
                     onClick={handleSimulateAddMoney}
@@ -636,22 +681,33 @@ export const WalletPage = ({
               </div>
             )}
 
-            {/* Continue to Payment Button */}
-            <button
-              type="button"
-              onClick={handleProceedAddMoney}
-              disabled={topUpProcessing}
-              className="w-full mt-4 py-3 rounded-xl bg-[#1E3A8A] hover:bg-[#E04800] text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md shadow-blue-900/20 active:scale-98 transition cursor-pointer disabled:opacity-60"
-            >
-              {topUpProcessing ? (
-                <span>Processing Razorpay...</span>
-              ) : (
-                <>
-                  <span>Continue to Payment</span>
-                  <ArrowRight className="w-4 h-4 stroke-[2.5]" />
-                </>
-              )}
-            </button>
+            {/* Continue to Payment / Sign In Button */}
+            {!isSignedIn ? (
+              <button
+                type="button"
+                onClick={promptSignIn}
+                className="w-full mt-4 py-3 rounded-xl bg-[#1E3A8A] hover:bg-[#0A2540] text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md shadow-blue-900/20 active:scale-98 transition cursor-pointer"
+              >
+                <span>Sign In to Add Money</span>
+                <ArrowRight className="w-4 h-4 stroke-[2.5]" />
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={handleProceedAddMoney}
+                disabled={topUpProcessing}
+                className="w-full mt-4 py-3 rounded-xl bg-[#1E3A8A] hover:bg-[#E04800] text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md shadow-blue-900/20 active:scale-98 transition cursor-pointer disabled:opacity-60"
+              >
+                {topUpProcessing ? (
+                  <span>Processing Razorpay...</span>
+                ) : (
+                  <>
+                    <span>Continue to Payment</span>
+                    <ArrowRight className="w-4 h-4 stroke-[2.5]" />
+                  </>
+                )}
+              </button>
+            )}
 
           </div>
         </div>

@@ -599,6 +599,8 @@ export function App() {
           />
         ) : activeTab === "wallet" ? (
           <WalletPage
+            user={user}
+            onOpenAuthModal={() => handleOpenAuthModal("login")}
             onNavigateToHome={() => {
               setActiveTab("home");
               window.scrollTo({ top: 0, behavior: "smooth" });
@@ -940,6 +942,8 @@ export function App() {
         onClose={() => setIsWalletModalOpen(false)}
         userId={user?.id}
         userName={user?.name}
+        user={user}
+        onOpenAuthModal={() => handleOpenAuthModal("login")}
         onOpenDeliveryPartnerPortal={() => {
           setIsWalletModalOpen(false);
           setIsDeliveryPartnerPortalOpen(true);

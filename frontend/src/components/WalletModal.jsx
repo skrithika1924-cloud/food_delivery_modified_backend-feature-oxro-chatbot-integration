@@ -6,6 +6,8 @@ export const WalletModal = ({
   onClose,
   userId,
   userName,
+  user = null,
+  onOpenAuthModal,
   onOpenDeliveryPartnerPortal
 }) => {
   if (!isOpen) return null;
@@ -14,6 +16,8 @@ export const WalletModal = ({
     <WalletPage
       isModal={true}
       onClose={onClose}
+      user={user}
+      onOpenAuthModal={onOpenAuthModal}
       onOpenDeliveryPartnerPortal={onOpenDeliveryPartnerPortal}
     />
   );

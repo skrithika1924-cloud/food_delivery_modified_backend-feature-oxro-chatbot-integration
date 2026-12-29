@@ -20,7 +20,7 @@ const DOCUMENT_CONTROL = [
   { field: 'App name', detail: 'oxro' },
   { field: 'Website', detail: 'oxro.in' },
   { field: 'Applies to', detail: 'oxro App · Website oxro.in · customer, rider and restaurant accounts' },
-  { field: 'Support & privacy email', detail: 'care@oxro.in', isEmail: true },
+  { field: 'Support & privacy email', detail: 'info@oxro.in', isEmail: true },
   { field: 'Registered office', detail: '27/5, Abirami Garden, Chinnathirupathi, Salem – 636008, Tamil Nadu, India' },
   {
     field: 'Governing frameworks',
@@ -190,7 +190,7 @@ const LEGAL_FRAMEWORK_ROWS = [
 ];
 
 const GRIEVANCE_ROWS = [
-  { item: 'Grievance Officer', detail: 'care@oxro.in — designated under the IT (SPDI) Rules, 2011. Name and direct particulars available on request.' },
+  { item: 'Grievance Officer', detail: 'info@oxro.in — designated under the IT (SPDI) Rules, 2011. Name and direct particulars available on request.' },
   { item: 'Subject line', detail: 'oxro – Data Grievance (or oxro – Account Deletion Request for a deletion request)' },
   { item: 'Acknowledgement', detail: 'Within 48 hours, with a reference number' },
   { item: 'Resolution', detail: 'Within 30 days of receipt — the one-month outer limit under Rule 5(9), IT (SPDI) Rules, 2011' },
@@ -244,7 +244,7 @@ export const AccountDeletionPage = ({ onBack, onGoHome, onOpenPrivacyPolicy }) =
     }).catch(() => {});
   };
 
-  const mailtoHref = `mailto:care@oxro.in?subject=${encodeURIComponent(SUBJECT_LINE)}&body=${encodeURIComponent(
+  const mailtoHref = `mailto:info@oxro.in?subject=${encodeURIComponent(SUBJECT_LINE)}&body=${encodeURIComponent(
     'Hello oxro Support Team,\n\nI want to permanently delete my oxro account and the personal data associated with it.\n\nRegistered Phone Number: \nRegistered Email Address: \nReason (optional): \n\nThank you.'
   )}`;
 
@@ -303,7 +303,7 @@ export const AccountDeletionPage = ({ onBack, onGoHome, onOpenPrivacyPolicy }) =
                 className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#1E3A8A] hover:bg-[#0A2540] text-white font-bold transition shadow-xs"
               >
                 <Mail className="w-3.5 h-3.5" />
-                <span>Request Deletion via care@oxro.in</span>
+                <span>Request Deletion via info@oxro.in</span>
               </a>
             </div>
           </div>
@@ -423,7 +423,7 @@ export const AccountDeletionPage = ({ onBack, onGoHome, onOpenPrivacyPolicy }) =
                   <p className="text-sm text-gray-700 leading-relaxed">
                     Send an email to{' '}
                     <a href={mailtoHref} className="font-bold text-[#1E3A8A] hover:underline">
-                      care@oxro.in
+                      info@oxro.in
                     </a>{' '}
                     from, or quoting, the contact details registered to your oxro account — your{' '}
                     <strong className="text-gray-900">registered phone number</strong> and{' '}
@@ -752,7 +752,7 @@ export const AccountDeletionPage = ({ onBack, onGoHome, onOpenPrivacyPolicy }) =
                 <h3 className="text-base font-extrabold text-[#1E3A8A]">8.3 How to request deletion</h3>
                 <ol className="list-decimal pl-5 space-y-1.5 text-sm text-gray-700 leading-relaxed">
                   <li>
-                    Email <strong className="text-gray-900">care@oxro.in</strong> using, or quoting, your registered contact details.
+                    Email <strong className="text-gray-900">info@oxro.in</strong> using, or quoting, your registered contact details.
                   </li>
                   <li>
                     Subject: <strong className="text-gray-900">oxro – Account Deletion Request</strong>
@@ -814,14 +814,14 @@ export const AccountDeletionPage = ({ onBack, onGoHome, onOpenPrivacyPolicy }) =
                   Alongside deletion you hold the <strong className="text-gray-900">right to access</strong> (s.11), the <strong className="text-gray-900">right to correction and erasure</strong> (s.12), the <strong className="text-gray-900">right of grievance redressal</strong> (s.13), the <strong className="text-gray-900">right to nominate</strong> (s.14), and the <strong className="text-gray-900">right to withdraw consent</strong> (s.6) — summarised in section 5.
                 </p>
                 <p className="text-sm text-gray-700 leading-relaxed">
-                  Access and correction requests go to <strong className="text-gray-900">care@oxro.in</strong>. We respond in plain language, within a reasonable period, and charge nothing for a first request.
+                  Access and correction requests go to <strong className="text-gray-900">info@oxro.in</strong>. We respond in plain language, within a reasonable period, and charge nothing for a first request.
                 </p>
               </div>
 
               <div className="space-y-2">
                 <h3 className="text-base font-extrabold text-[#1E3A8A]">8.8 Grievance redressal and external complaints</h3>
                 <p className="text-sm text-gray-700 leading-relaxed">
-                  Write to the Grievance Officer at <strong className="text-gray-900">care@oxro.in</strong>. We acknowledge <strong className="text-gray-900">within 48 hours</strong> and resolve <strong className="text-gray-900">within 30 days</strong> — the one-month outer limit under Rule 5(9) of the IT (SPDI) Rules, 2011. If unresolved after 30 days you may escalate to the Head of Compliance, and thereafter to the <strong className="text-gray-900">Data Protection Board of India</strong> once its complaint procedures are in force, or to the Consumer Commission under the Consumer Protection Act, 2019.
+                  Write to the Grievance Officer at <strong className="text-gray-900">info@oxro.in</strong>. We acknowledge <strong className="text-gray-900">within 48 hours</strong> and resolve <strong className="text-gray-900">within 30 days</strong> — the one-month outer limit under Rule 5(9) of the IT (SPDI) Rules, 2011. If unresolved after 30 days you may escalate to the Head of Compliance, and thereafter to the <strong className="text-gray-900">Data Protection Board of India</strong> once its complaint procedures are in force, or to the Consumer Commission under the Consumer Protection Act, 2019.
                 </p>
                 <p className="text-sm text-gray-700 leading-relaxed">
                   Nothing here limits your right to approach a statutory authority.
@@ -836,8 +836,8 @@ export const AccountDeletionPage = ({ onBack, onGoHome, onOpenPrivacyPolicy }) =
                 </p>
                 <p className="text-sm text-gray-700 leading-relaxed">
                   <strong className="text-gray-900">Support &amp; privacy:</strong>{' '}
-                  <a href="mailto:care@oxro.in" className="text-[#1E3A8A] font-semibold hover:underline">
-                    care@oxro.in
+                  <a href="mailto:info@oxro.in" className="text-[#1E3A8A] font-semibold hover:underline">
+                    info@oxro.in
                   </a>{' '}
                   &nbsp;|&nbsp; <strong className="text-gray-900">General enquiries:</strong>{' '}
                   <a href="mailto:info@oxro.in" className="text-[#1E3A8A] font-semibold hover:underline">
