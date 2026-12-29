@@ -32,14 +32,9 @@ export default function AIChatbot({ openRequest = 0 }) {
   const [hasOpened, setHasOpened] = useState(false);
   const [isLauncherDismissed, setIsLauncherDismissed] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
-  const [footerElement, setFooterElement] = useState(null);
   const controllerRef = useRef(null);
   const messageEndRef = useRef(null);
   const inputRef = useRef(null);
-
-  useEffect(() => {
-    setFooterElement(document.querySelector('footer'));
-  }, []);
 
   useEffect(() => {
     if (isOpen && !isMinimized) {
@@ -289,10 +284,13 @@ export default function AIChatbot({ openRequest = 0 }) {
     </div>
   );
 
-  const launcher = !isOpen && !isLauncherDismissed && footerElement && createPortal(
+  // Floating launcher: fixed to the viewport (bottom-right) on every page and
+  // while scrolling. Portaled to <body> so it never depends on the current
+  // route's layout (e.g. pages without a <footer>).
+  const launcher = !isOpen && !isLauncherDismissed && createPortal(
     <div
       style={{ animation: 'oxro-chat-enter 220ms cubic-bezier(0.2, 0.8, 0.2, 1) both' }}
-      className="absolute bottom-6 right-6 z-[80] h-16 w-16"
+      className="fixed bottom-[calc(1.5rem_+_env(safe-area-inset-bottom))] right-6 z-[80] h-16 w-16"
     >
       <button
         type="button"
@@ -318,7 +316,7 @@ export default function AIChatbot({ openRequest = 0 }) {
         </button>
       </span>
     </div>,
-    footerElement,
+    document.body,
   );
 
   return (

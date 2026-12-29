@@ -4,9 +4,10 @@
  */
 
 import { getStoredToken, getStoredUser } from './authService';
+import { API_BASE_URL } from './apiConfig';
 
-const API_BASE = 'http://localhost:5000/api/coupons';
-const ADMIN_API_BASE = 'http://localhost:5000/api/admin/coupons';
+const API_BASE = `${API_BASE_URL}/coupons`;
+const ADMIN_API_BASE = `${API_BASE_URL}/admin/coupons`;
 
 function getAuthHeaders() {
   const headers = {

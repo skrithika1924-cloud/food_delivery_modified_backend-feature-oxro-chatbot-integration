@@ -46,6 +46,7 @@ import { RESTAURANTS } from "../data/mockData";
 import { couponService } from "../utils/couponService";
 import { getWishlistItemKey } from "../utils/wishlist";
 import { getStoredUser, updateProfile } from "../utils/authService";
+import { API_BASE_URL } from "../utils/apiConfig";
 import BillSummaryCard, { OrderBillDetails } from "./BillSummaryCard";
 
 export const CartDrawer = ({
@@ -124,7 +125,7 @@ export const CartDrawer = ({
 
       let remoteOrders = [];
       try {
-        const res = await fetch("http://localhost:5000/api/orders");
+        const res = await fetch(`${API_BASE_URL}/orders`);
         if (res.ok) {
           const data = await res.json();
           if (Array.isArray(data.orders)) {

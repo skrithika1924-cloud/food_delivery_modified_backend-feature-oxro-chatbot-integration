@@ -5,10 +5,8 @@
  */
 
 import { getStoredToken, getStoredUser } from './authService.js';
+import { API_BASE_URL } from './apiConfig.js';
 
-const API_BASE_URL = (typeof import.meta !== 'undefined' && import.meta?.env?.VITE_API_URL) ||
-  (typeof import.meta !== 'undefined' && import.meta?.env?.VITE_API_BASE_URL) ||
-  'http://localhost:5000/api';
 const RAZORPAY_CHECKOUT_SCRIPT_URL = 'https://checkout.razorpay.com/v1/checkout.js';
 
 let razorpayScriptPromise = null;

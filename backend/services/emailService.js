@@ -231,7 +231,7 @@ function generateOtpHtmlTemplate({ otp, maskedEmail, expiryMinutes, purpose }) {
 
       <div class="footer">
         <p style="margin: 0 0 6px;">&copy; ${new Date().getFullYear()} Oxro Technologies Inc. All rights reserved.</p>
-        <p style="margin: 0;">Indiranagar, Bengaluru, Karnataka 560038 &bull; <a href="http://localhost:5173">oxrofood.com</a></p>
+        <p style="margin: 0;">Indiranagar, Bengaluru, Karnataka 560038 &bull; <a href="${process.env.CLIENT_URL || 'https://oxro.com'}">oxrofood.com</a></p>
       </div>
     </div>
   </div>

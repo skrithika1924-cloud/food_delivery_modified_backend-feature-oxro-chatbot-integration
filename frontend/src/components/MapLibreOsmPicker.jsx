@@ -18,27 +18,10 @@ import {
   checkDeliveryServiceabilityApi
 } from '../utils/locationService';
 
-const OSM_MAPLIBRE_STYLE = {
-  version: 8,
-  sources: {
-    osm: {
-      type: 'raster',
-      tiles: ['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],
-      tileSize: 256,
-      maxzoom: 19,
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-    }
-  },
-  layers: [
-    {
-      id: 'osm-tiles',
-      type: 'raster',
-      source: 'osm',
-      minzoom: 0,
-      maxzoom: 19
-    }
-  ]
-};
+// OpenFreeMap - free, no API key, no registration, no usage limits, commercial use allowed.
+// Same style the mobile app already uses (location_picker_screen.dart, tracking_screen.dart).
+// MapLibre fetches tiles, glyphs, sprites and layers from this style automatically.
+const OSM_MAPLIBRE_STYLE = 'https://tiles.openfreemap.org/styles/liberty';
 
 const createDeliveryMarkerElement = (label = 'Deliver Here') => {
   const container = document.createElement('div');
@@ -165,7 +148,7 @@ export const MapLibreOsmPicker = ({
     }
   };
 
-  // Initialize MapLibre GL JS with OpenStreetMap tiles
+  // Initialize MapLibre GL JS with OpenFreeMap tiles
   useEffect(() => {
     if (!mapContainerRef.current) return undefined;
 
@@ -233,7 +216,7 @@ export const MapLibreOsmPicker = ({
       fetchAddressForCoords(startLat, startLng, targetCoords);
     } catch (err) {
       console.error('MapLibre initialization error:', err);
-      setMapInitError(err.message || 'Could not initialize the OpenStreetMap MapLibre view.');
+      setMapInitError(err.message || 'Could not initialize the OpenFreeMap MapLibre view.');
       fetchAddressForCoords(startLat, startLng, targetCoords);
     }
 

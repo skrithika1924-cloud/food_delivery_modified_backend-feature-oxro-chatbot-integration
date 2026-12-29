@@ -4,8 +4,9 @@
  */
 
 import { getStoredToken, getStoredUser } from './authService';
+import { API_BASE_URL } from './apiConfig';
 
-const API_BASE = `${((typeof import.meta !== 'undefined' && import.meta?.env?.VITE_API_URL) || (typeof import.meta !== 'undefined' && import.meta?.env?.VITE_API_BASE_URL) || 'http://localhost:5000/api').replace(/\/+$/, '')}/wallet`;
+const API_BASE = `${API_BASE_URL}/wallet`;
 const LOCAL_STORAGE_KEY = 'oxro_wallet_data_v2';
 
 function getAuthHeaders() {

@@ -33,6 +33,7 @@ const KNOWN_ROUTE_PATHS = new Set([
   "/",
   "/home",
   "/dineout",
+  "/about",
   "/privacy-policy",
   "/privacy",
   "/account-deletion",
@@ -164,7 +165,14 @@ export function App() {
                   "Discover top restaurants, reserve tables, and unlock dining offers on oxro Dineout.",
                 path: "/dineout",
               }
-            : {
+            : location.pathname === "/about"
+              ? {
+                  title: "About Us — Crave It. Tap It. Love It. | oxro",
+                  description:
+                    "Learn about OXRO — food delivery, zero-fee dineout reservations, hygiene-first kitchens and exclusive member offers in one simple app.",
+                  path: "/about",
+                }
+              : {
                 title: "oxro — Food Delivery, Order Food Online",
                 description:
                   "oxro - Your everyday food partner. Order delicious meals from top restaurants delivered hot in minutes.",
@@ -449,7 +457,14 @@ export function App() {
     0,
   );
 
-  const navActiveTab = location.pathname === "/dineout" ? "dineout" : activeTab;
+  const navActiveTab =
+    location.pathname === "/about"
+      ? "about"
+      : location.pathname === "/dineout"
+        ? "dineout"
+        : location.pathname === "/home" && activeTab === "about"
+          ? "home"
+          : activeTab;
 
   return (
     <div className="min-h-screen bg-white text-[#1E1E24] flex flex-col font-sans selection:bg-brand-orange selection:text-white relative w-full max-w-full overflow-x-hidden">
@@ -462,6 +477,11 @@ export function App() {
             setActiveTab(tab);
             if (tab === "dineout") {
               navigate("/dineout");
+              window.scrollTo({ top: 0, behavior: "smooth" });
+              return;
+            }
+            if (tab === "about") {
+              navigate("/about");
               window.scrollTo({ top: 0, behavior: "smooth" });
               return;
             }
@@ -558,6 +578,10 @@ export function App() {
           onResetHomeState={() => {
             resetHomeSubViews();
             setActiveTab("home");
+          }}
+          onOpenOffers={() => {
+            resetHomeSubViews();
+            handleSelectService("offers");
           }}
           onSearchFoodFrom404={(query) => {
             setSearchQuery(query);
@@ -757,6 +781,11 @@ export function App() {
             resetHomeSubViews();
             setActiveTab("dineout");
             navigate("/dineout");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }}
+          onOpenAboutUs={() => {
+            resetHomeSubViews();
+            navigate("/about");
             window.scrollTo({ top: 0, behavior: "smooth" });
           }}
           onOpen404={() => {

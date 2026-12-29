@@ -2,6 +2,7 @@ import React from "react";
 import { Routes, Route, Navigate, useNavigate } from "react-router-dom";
 import Home from "../pages/Home";
 import Dineout from "../pages/Dineout";
+import About from "../pages/About";
 import PrivacyPolicy from "../pages/PrivacyPolicy";
 import AccountDeletion from "../pages/AccountDeletion";
 import TermsPage from "../components/TermsPage";
@@ -11,6 +12,7 @@ export function AppRoutes({
   homeProps,
   dineoutProps,
   onResetHomeState,
+  onOpenOffers,
   onSearchFoodFrom404,
 }) {
   const navigate = useNavigate();
@@ -44,6 +46,15 @@ export function AppRoutes({
       <Route path="/" element={<Navigate to="/home" replace />} />
       <Route path="/home" element={<Home {...homeProps} />} />
       <Route path="/dineout" element={<Dineout {...dineoutProps} />} />
+      <Route
+        path="/about"
+        element={
+          <About
+            onResetHomeState={onResetHomeState}
+            onOpenOffers={onOpenOffers}
+          />
+        }
+      />
       <Route
         path="/privacy-policy"
         element={<PrivacyPolicy onResetHomeState={onResetHomeState} />}
