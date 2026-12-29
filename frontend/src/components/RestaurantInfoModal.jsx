@@ -11,6 +11,7 @@ import {
   ChevronRight
 } from 'lucide-react';
 import { localImages } from '../assets/images';
+import { API_ORIGIN } from '../utils/apiConfig';
 
 export const RestaurantInfoModal = ({ isOpen, onClose, restaurant }) => {
   const [info, setInfo] = useState(null);
@@ -43,7 +44,7 @@ export const RestaurantInfoModal = ({ isOpen, onClose, restaurant }) => {
     let isMounted = true;
     setIsLoading(true);
 
-    const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+    const API_BASE = API_ORIGIN;
     const fetchId = restaurant.id || encodeURIComponent(restaurant.name || '');
 
     fetch(`${API_BASE}/api/restaurants/${fetchId}/info`)

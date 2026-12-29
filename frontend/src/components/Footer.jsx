@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Home, Headphones, Store, Smartphone, Truck, ShieldCheck, Users, X, Clock, Heart, Award } from 'lucide-react';
 import Logo from './Logo';
 
@@ -17,14 +17,25 @@ export const Footer = ({
   onOpenDineout,
   onOpenAboutUs,
   onOpenTerms,
+  onOpenAIChat,
+  onNavigate,
+  // About / Foundation modal state is owned by App rather than local state so
+  // that /about and /foundation behave like real, reloadable routes. The
+  // setters are passed straight through so the handlers below are unchanged.
+  isAboutModalOpen,
+  setIsAboutModalOpen,
+  isFoundationModalOpen,
+  setIsFoundationModalOpen,
 }) => {
-  const [isAboutModalOpen, setIsAboutModalOpen] = useState(false);
-  const [isFoundationModalOpen, setIsFoundationModalOpen] = useState(false);
-
   const handleOpenTermsPage = (secId = 1) => {
     if (onOpenTerms) {
       onOpenTerms(secId);
     }
+  };
+
+  /** Navigate to a path listed in routes.js from a plain link. */
+  const go = (path) => {
+    if (onNavigate) onNavigate(path);
   };
   return (
     <footer className="w-full bg-gray-200 relative overflow-hidden text-black selection:bg-blue-900 selection:text-white border-t border-gray-300">
@@ -366,7 +377,15 @@ export const Footer = ({
               <span>Help & Support</span>
             </h4>
             <ul className="space-y-2 text-xs sm:text-sm text-black font-normal">
-              <li><a href="#" className="hover:text-[#0062E0] transition-colors">Help Center</a></li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => onOpenAIChat?.()}
+                  className="hover:text-[#0062E0] transition-colors cursor-pointer text-left"
+                >
+                  Help Center
+                </button>
+              </li>
               <li>
                 <button
                   type="button"
@@ -395,10 +414,42 @@ export const Footer = ({
               <span>For Restaurants</span>
             </h4>
             <ul className="space-y-2 text-xs sm:text-sm text-black font-normal">
-              <li><a href="#" className="hover:text-[#0062E0] transition-colors">Partner with Us</a></li>
-              <li><a href="#" className="hover:text-[#0062E0] transition-colors">Restaurant Login</a></li>
-              <li><a href="#" className="hover:text-[#0062E0] transition-colors">Business Solutions</a></li>
-              <li><a href="#" className="hover:text-[#0062E0] transition-colors">Restaurant Support</a></li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => go('/restaurant-partner')}
+                  className="hover:text-[#0062E0] transition-colors text-left"
+                >
+                  Partner with Us
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => go('/restaurant-partner')}
+                  className="hover:text-[#0062E0] transition-colors text-left"
+                >
+                  Restaurant Login
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => go('/business-solutions')}
+                  className="hover:text-[#0062E0] transition-colors text-left"
+                >
+                  Business Solutions
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => go('/support')}
+                  className="hover:text-[#0062E0] transition-colors text-left"
+                >
+                  Restaurant Support
+                </button>
+              </li>
             </ul>
           </div>
 

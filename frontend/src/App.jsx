@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Navbar from "./components/Navbar";
 import HeroSection from "./components/HeroSection";
 import CategoryBar from "./components/CategoryBar";
@@ -43,10 +43,32 @@ import DeliveryPartnerPortal from "./components/DeliveryPartnerPortal";
 import { getWalletBalance } from "./utils/walletService";
 import AIChatbot from "./components/AIChatbot";
 import { getWishlistItemKey } from "./utils/wishlist";
+import InfoPage from "./components/InfoPage";
+import {
+  routeFromPath,
+  pathFromView,
+  stateFromRoute,
+  normalizePath,
+} from "./routes";
+
+/**
+ * Resolved once at module load from the URL the visitor actually landed on.
+ * Legacy hash deep-links (#404, #terms) are honoured so existing shared links
+ * keep working after the move to real paths.
+ */
+const INITIAL_ROUTE = (() => {
+  if (typeof window === "undefined") return routeFromPath("/");
+  const hash = window.location.hash || "";
+  if (hash === "#404") return routeFromPath("/404");
+  if (hash.startsWith("#terms")) return routeFromPath("/terms");
+  return routeFromPath(window.location.pathname);
+})();
+
+const INITIAL_VIEW = stateFromRoute(INITIAL_ROUTE);
 
 export function App() {
   // Navigation & View state
-  const [activeTab, setActiveTab] = useState("home");
+  const [activeTab, setActiveTab] = useState(INITIAL_VIEW.activeTab);
   const [activeService, setActiveService] = useState("food");
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("all");
@@ -92,8 +114,12 @@ export function App() {
   const [selectedFoodCategory, setSelectedFoodCategory] = useState(null);
   const [selectedDineoutRestaurant, setSelectedDineoutRestaurant] =
     useState(null);
-  const [viewAllSection, setViewAllSection] = useState(null); // 'delivery' | 'dineout' | null
-  const [isAllCategoriesOpen, setIsAllCategoriesOpen] = useState(false);
+  const [viewAllSection, setViewAllSection] = useState(
+    INITIAL_VIEW.viewAllSection,
+  ); // 'delivery' | 'dineout' | 'offers' | null
+  const [isAllCategoriesOpen, setIsAllCategoriesOpen] = useState(
+    INITIAL_VIEW.isAllCategoriesOpen,
+  );
 
   // Modals & Auth state
   const [user, setUser] = useState(() => getStoredUser());
@@ -110,15 +136,26 @@ export function App() {
   const [selectedMenuRestaurant, setSelectedMenuRestaurant] = useState(null);
   const [isCheckoutModalOpen, setIsCheckoutModalOpen] = useState(false);
   const [checkoutData, setCheckoutData] = useState(null);
-  const [isNotFoundPageOpen, setIsNotFoundPageOpen] = useState(() => {
-    const p = window.location.pathname;
-    const h = window.location.hash;
-    return p === "/404" || h === "#404";
-  });
-  const [isTermsPageOpen, setIsTermsPageOpen] = useState(() => {
-    return window.location.hash.startsWith("#terms");
-  });
-  const [termsInitialSection, setTermsInitialSection] = useState(null);
+  const [isNotFoundPageOpen, setIsNotFoundPageOpen] = useState(
+    INITIAL_VIEW.isNotFoundPageOpen,
+  );
+  const [infoPage, setInfoPage] = useState(INITIAL_VIEW.infoPage);
+  const [isTermsPageOpen, setIsTermsPageOpen] = useState(
+    INITIAL_VIEW.isTermsPageOpen,
+  );
+  const [termsInitialSection, setTermsInitialSection] = useState(
+    INITIAL_VIEW.termsInitialSection,
+  );
+
+  // About / Foundation modals. These used to live inside Footer, which meant
+  // their URLs could not be deep-linked or restored on reload - state is
+  // lifted here so /about and /foundation behave like real routes.
+  const [isAboutModalOpen, setIsAboutModalOpen] = useState(
+    INITIAL_VIEW.isAboutModalOpen,
+  );
+  const [isFoundationModalOpen, setIsFoundationModalOpen] = useState(
+    INITIAL_VIEW.isFoundationModalOpen,
+  );
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark-theme", theme === "dark");
@@ -132,24 +169,104 @@ export function App() {
     useState(false);
   const [walletBalance, setWalletBalance] = useState(0);
 
-  // Listen for hash/URL changes for 404
+  // ---------------------------------------------------------------------------
+  // Routing: URL -> state
+  // ---------------------------------------------------------------------------
+  // Applies a pathname to the view state. `stateFromRoute` always returns a
+  // full patch, so navigating can never leave a stale modal or detail view
+  // behind on screen.
+  const applyRoute = (route) => {
+    const next = stateFromRoute(route);
+    setIsNotFoundPageOpen(next.isNotFoundPageOpen);
+    setInfoPage(next.infoPage);
+    setIsTermsPageOpen(next.isTermsPageOpen);
+    setTermsInitialSection(next.termsInitialSection);
+    setIsAboutModalOpen(next.isAboutModalOpen);
+    setIsFoundationModalOpen(next.isFoundationModalOpen);
+    setIsAllCategoriesOpen(next.isAllCategoriesOpen);
+    setIsSignupPageOpen(next.isSignupPageOpen);
+    setSelectedFoodCategory(next.selectedFoodCategory);
+    setSelectedMenuRestaurant(next.selectedMenuRestaurant);
+    setSelectedDineoutRestaurant(next.selectedDineoutRestaurant);
+    setViewAllSection(next.viewAllSection);
+    setActiveTab(next.activeTab);
+  };
+
+  // Legacy hash deep-links (#404, #terms) that were shared before this change.
   useEffect(() => {
-    const handleRoute = () => {
-      const p = window.location.pathname;
-      const h = window.location.hash;
-      if (p === "/404" || h === "#404") {
-        setIsNotFoundPageOpen(true);
-      } else if (h.startsWith("#terms")) {
-        setIsTermsPageOpen(true);
-      }
-    };
-    window.addEventListener("hashchange", handleRoute);
-    window.addEventListener("popstate", handleRoute);
-    return () => {
-      window.removeEventListener("hashchange", handleRoute);
-      window.removeEventListener("popstate", handleRoute);
-    };
+    const hash = window.location.hash || "";
+    if (hash === "#404") applyRoute(routeFromPath("/404"));
+    else if (hash.startsWith("#terms")) applyRoute(routeFromPath("/terms"));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  // Browser back / forward.
+  useEffect(() => {
+    const handlePopState = () => {
+      // A legacy hash deep-link may be the entry we are stepping back to.
+      const hash = window.location.hash || "";
+      if (hash === "#404") applyRoute(routeFromPath("/404"));
+      else if (hash.startsWith("#terms")) applyRoute(routeFromPath("/terms"));
+      else applyRoute(routeFromPath(window.location.pathname));
+    };
+    window.addEventListener("popstate", handlePopState);
+    window.addEventListener("hashchange", handlePopState);
+    return () => {
+      window.removeEventListener("popstate", handlePopState);
+      window.removeEventListener("hashchange", handlePopState);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // ---------------------------------------------------------------------------
+  // Routing: state -> URL
+  // ---------------------------------------------------------------------------
+  // The view state stays the single source of truth; this mirrors it onto the
+  // address bar. Because every setter change funnels through here, all
+  // existing navigation call sites (Navbar, Footer, in-page buttons) pick up
+  // correct URLs without being rewritten one by one.
+  const routeSynced = useRef(false);
+  useEffect(() => {
+    const path = pathFromView({
+      isNotFoundPageOpen,
+      infoPage,
+      isTermsPageOpen,
+      termsInitialSection,
+      isAboutModalOpen,
+      isFoundationModalOpen,
+      isAllCategoriesOpen,
+      viewAllSection,
+      activeTab,
+    });
+    const current = normalizePath(window.location.pathname);
+    if (path === current) {
+      routeSynced.current = true;
+      return;
+    }
+    // First pass: leave the URL the visitor landed on untouched, then start
+    // writing history entries from the next navigation onwards. The one
+    // exception is a legacy hash deep-link (#terms, #404), which we quietly
+    // rewrite to its canonical path so the address bar matches the screen.
+    if (!routeSynced.current) {
+      routeSynced.current = true;
+      const hash = window.location.hash || "";
+      if (hash === "#404" || hash.startsWith("#terms")) {
+        window.history.replaceState(null, "", path);
+      }
+      return;
+    }
+    window.history.pushState(null, "", path);
+  }, [
+    isNotFoundPageOpen,
+    infoPage,
+    isTermsPageOpen,
+    termsInitialSection,
+    isAboutModalOpen,
+    isFoundationModalOpen,
+    isAllCategoriesOpen,
+    viewAllSection,
+    activeTab,
+  ]);
 
   // Sync wallet balance in real-time
   useEffect(() => {
@@ -357,18 +474,17 @@ export function App() {
   const handleSelectService = (serviceId) => {
     setActiveService(serviceId);
     if (serviceId === "food") {
-      setViewAllSection(null);
+      // In-page jump: land on the home view first, because the section anchors
+      // only exist there and any routed overlay (info/terms/404) must clear.
+      applyRoute(routeFromPath("/"));
       const el = document.getElementById("food-section");
       if (el) el.scrollIntoView({ behavior: "smooth" });
     } else if (serviceId === "dineout") {
-      setViewAllSection(null);
+      applyRoute(routeFromPath("/"));
       const el = document.getElementById("dineout-section");
       if (el) el.scrollIntoView({ behavior: "smooth" });
     } else if (serviceId === "offers") {
-      setSelectedFoodCategory(null);
-      setSelectedDineoutRestaurant(null);
-      setViewAllSection("offers");
-      setActiveTab("offers");
+      applyRoute(routeFromPath("/offers"));
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
   };
@@ -436,7 +552,6 @@ export function App() {
               setViewAllSection(null);
               setSelectedFoodCategory(null);
               setSelectedDineoutRestaurant(null);
-              window.history.pushState(null, "", "/");
               window.scrollTo({ top: 0, behavior: "smooth" });
             }}
             onBack={() => {
@@ -445,7 +560,6 @@ export function App() {
                 window.history.back();
               } else {
                 setActiveTab("home");
-                window.history.pushState(null, "", "/");
               }
             }}
             onSearchFood={(query) => {
@@ -453,7 +567,6 @@ export function App() {
               setSearchQuery(query);
               setActiveTab("home");
               setViewAllSection(null);
-              window.history.pushState(null, "", "/");
               window.scrollTo({ top: 0, behavior: "smooth" });
             }}
           />
@@ -488,6 +601,16 @@ export function App() {
               setSelectedFoodCategory(null);
               setSelectedDineoutRestaurant(null);
               setIsSignupPageOpen(false);
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            }}
+          />
+        ) : infoPage ? (
+          <InfoPage
+            page={infoPage}
+            onGoHome={() => {
+              setInfoPage(null);
+              setActiveTab("home");
+              setViewAllSection(null);
               window.scrollTo({ top: 0, behavior: "smooth" });
             }}
           />
@@ -856,47 +979,42 @@ export function App() {
       {!isNotFoundPageOpen && (
         <Footer
           onGoHome={() => {
-            setActiveTab("home");
-            setViewAllSection(null);
-            setSelectedFoodCategory(null);
-            setSelectedDineoutRestaurant(null);
-            setIsSignupPageOpen(false);
+            applyRoute(routeFromPath("/"));
             window.scrollTo({ top: 0, behavior: "smooth" });
           }}
           onOpenRestaurants={() => {
-            setSelectedFoodCategory(null);
-            setSelectedDineoutRestaurant(null);
-            setIsSignupPageOpen(false);
-            setViewAllSection("delivery");
-            setActiveTab("food");
+            applyRoute(routeFromPath("/restaurants"));
             window.scrollTo({ top: 0, behavior: "smooth" });
           }}
           onOpenCuisines={() => {
-            setIsAllCategoriesOpen(true);
+            applyRoute(routeFromPath("/cuisines"));
           }}
+          onOpenAIChat={() => setAiChatOpenRequest((request) => request + 1)}
           onOpenOffers={() => {
             handleSelectService("offers");
           }}
           onOpenDineout={() => {
-            setSelectedFoodCategory(null);
-            setSelectedDineoutRestaurant(null);
-            setIsSignupPageOpen(false);
-            setViewAllSection("dineout");
-            setActiveTab("dineout");
+            applyRoute(routeFromPath("/dineout"));
             window.scrollTo({ top: 0, behavior: "smooth" });
           }}
           onOpen404={() => {
-            setIsNotFoundPageOpen(true);
-            window.history.pushState(null, "", "#404");
+            applyRoute(routeFromPath("/404"));
             window.scrollTo({ top: 0, behavior: "smooth" });
           }}
           onOpenTerms={(secId) => {
-            setIsTermsPageOpen(true);
-            setTermsInitialSection(secId || 1);
-            setSelectedFoodCategory(null);
-            setSelectedDineoutRestaurant(null);
-            setIsSignupPageOpen(false);
-            setViewAllSection(null);
+            applyRoute(routeFromPath(secId === 13 ? "/privacy" : "/terms"));
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }}
+          // About / Foundation modal state lives in App so /about and
+          // /foundation are real, reloadable routes.
+          isAboutModalOpen={isAboutModalOpen}
+          setIsAboutModalOpen={setIsAboutModalOpen}
+          isFoundationModalOpen={isFoundationModalOpen}
+          setIsFoundationModalOpen={setIsFoundationModalOpen}
+          // Generic route navigation for the Footer's "For Restaurants" links,
+          // which were dead href="#" anchors before the route table existed.
+          onNavigate={(path) => {
+            applyRoute(routeFromPath(path));
             window.scrollTo({ top: 0, behavior: "smooth" });
           }}
         />

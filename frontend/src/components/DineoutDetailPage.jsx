@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { ArrowLeft, Star, MapPin, Tag, Calendar, Clock, Users, Phone, CheckCircle2, Share2, Sparkles, Utensils, ShieldCheck, Heart, Plus, Minus, SlidersHorizontal, ChevronLeft, ChevronRight, Camera, Image as ImageIcon, User, FileText, ArrowRight, ChevronDown, Check, Loader2, X } from 'lucide-react';
 import { localImages } from '../assets/images';
+import { API_BASE_URL } from '../utils/apiConfig';
 
 function formatCustomTime(time24) {
   if (!time24) return '8:00 PM (Dinner)';
@@ -118,7 +119,7 @@ export const DineoutDetailPage = ({
     setIsConfirmingReservation(true);
     setBookingError('');
     try {
-      const API_BASE = (import.meta.env.VITE_API_URL || import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api').replace(/\/+$/, '');
+      const API_BASE = API_BASE_URL;
       const response = await fetch(`${API_BASE}/dineout/book`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -163,7 +164,7 @@ export const DineoutDetailPage = ({
     setIsCancellingReservation(true);
     setCancellationError('');
     try {
-      const API_BASE = (import.meta.env.VITE_API_URL || import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api').replace(/\/+$/, '');
+      const API_BASE = API_BASE_URL;
       const response = await fetch(`${API_BASE}/dineout/bookings/${reservation.bookingId}/cancel`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
