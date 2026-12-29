@@ -28,6 +28,7 @@ import AllDeliveryPage from "./components/AllDeliveryPage";
 import AllDineoutPage from "./components/AllDineoutPage";
 import HotOffersPage from "./components/HotOffersPage";
 import TermsPage from "./components/TermsPage";
+import AccountDeletionPage from "./components/AccountDeletionPage";
 import AllCategoriesModal from "./components/AllCategoriesModal";
 import FoodBackgroundAnimation from "./components/FoodBackgroundAnimation";
 import { Sparkles, CheckCircle2 } from "lucide-react";
@@ -43,6 +44,32 @@ import DeliveryPartnerPortal from "./components/DeliveryPartnerPortal";
 import { getWalletBalance } from "./utils/walletService";
 import AIChatbot from "./components/AIChatbot";
 import { getWishlistItemKey } from "./utils/wishlist";
+
+function syncRoutePath(nextPath) {
+  if (typeof window === "undefined") return;
+  const normalized = nextPath.startsWith("/") ? nextPath : `/${nextPath}`;
+  if (window.location.pathname !== normalized || window.location.hash) {
+    window.history.pushState(null, "", normalized);
+  }
+}
+
+function usePageMeta({ title, description, path = "/" }) {
+  useEffect(() => {
+    const normalizedPath = path.startsWith("/") ? path : `/${path}`;
+    const canonicalUrl = `https://oxro.in${normalizedPath === "/" ? "/" : normalizedPath}`;
+    if (title) document.title = title;
+    const descEl = document.querySelector('meta[name="description"]');
+    if (descEl && description) descEl.setAttribute("content", description);
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    if (ogTitle && title) ogTitle.setAttribute("content", title);
+    const ogDesc = document.querySelector('meta[property="og:description"]');
+    if (ogDesc && description) ogDesc.setAttribute("content", description);
+    const ogUrl = document.querySelector('meta[property="og:url"]');
+    if (ogUrl) ogUrl.setAttribute("content", canonicalUrl);
+    const canonicalEl = document.querySelector('link[rel="canonical"]');
+    if (canonicalEl) canonicalEl.setAttribute("href", canonicalUrl);
+  }, [title, description, path]);
+}
 
 export function App() {
   // Navigation & View state
@@ -116,9 +143,46 @@ export function App() {
     return p === "/404" || h === "#404";
   });
   const [isTermsPageOpen, setIsTermsPageOpen] = useState(() => {
-    return window.location.hash.startsWith("#terms");
+    const p = window.location.pathname;
+    const h = window.location.hash;
+    return p === "/terms" || h.startsWith("#terms");
   });
   const [termsInitialSection, setTermsInitialSection] = useState(null);
+  const [isAccountDeletionPageOpen, setIsAccountDeletionPageOpen] = useState(() => {
+    const p = window.location.pathname;
+    const h = window.location.hash;
+    return p === "/account-deletion" || h === "#account-deletion";
+  });
+
+  const activePageMeta = isNotFoundPageOpen
+    ? {
+        title: "Page Not Found — oxro",
+        description:
+          "The requested page could not be found on oxro. Explore local restaurants and order food online.",
+        path: "/404",
+      }
+    : isAccountDeletionPageOpen
+      ? {
+          title: "Account Deletion Policy — oxro",
+          description:
+            "Permanently delete your oxro account and personal data under Google Play, DPDP Act 2023, and IT (SPDI) Rules 2011 guidelines.",
+          path: "/account-deletion",
+        }
+      : isTermsPageOpen
+        ? {
+            title: "Terms of Service — oxro",
+            description:
+              "Read OXRO Private Limited's Terms of Service, Privacy Policy, cancellation rules, food safety standards, and grievance redressal policy.",
+            path: "/terms",
+          }
+        : {
+            title: "oxro — Food Delivery, Order Food Online",
+            description:
+              "oxro - Your everyday food partner. Order delicious meals from top restaurants delivered hot in minutes.",
+            path: "/",
+          };
+
+  usePageMeta(activePageMeta);
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark-theme", theme === "dark");
@@ -132,15 +196,27 @@ export function App() {
     useState(false);
   const [walletBalance, setWalletBalance] = useState(0);
 
-  // Listen for hash/URL changes for 404
+  // Listen for path/hash changes across routes
   useEffect(() => {
     const handleRoute = () => {
       const p = window.location.pathname;
       const h = window.location.hash;
       if (p === "/404" || h === "#404") {
         setIsNotFoundPageOpen(true);
-      } else if (h.startsWith("#terms")) {
+        setIsAccountDeletionPageOpen(false);
+        setIsTermsPageOpen(false);
+      } else if (p === "/account-deletion" || h === "#account-deletion") {
+        setIsAccountDeletionPageOpen(true);
+        setIsNotFoundPageOpen(false);
+        setIsTermsPageOpen(false);
+      } else if (p === "/terms" || h.startsWith("#terms")) {
         setIsTermsPageOpen(true);
+        setIsNotFoundPageOpen(false);
+        setIsAccountDeletionPageOpen(false);
+      } else {
+        setIsNotFoundPageOpen(false);
+        setIsAccountDeletionPageOpen(false);
+        setIsTermsPageOpen(false);
       }
     };
     window.addEventListener("hashchange", handleRoute);
@@ -388,6 +464,8 @@ export function App() {
           setActiveTab={(tab) => {
             setActiveTab(tab);
             setIsTermsPageOpen(false);
+            setIsAccountDeletionPageOpen(false);
+            syncRoutePath("/");
             setSelectedFoodCategory(null);
             setSelectedDineoutRestaurant(null);
             if (tab === "home") {
@@ -421,6 +499,7 @@ export function App() {
             !!viewAllSection ||
             isSignupPageOpen ||
             isTermsPageOpen ||
+            isAccountDeletionPageOpen ||
             activeTab === "wallet"
           }
         />
@@ -474,11 +553,37 @@ export function App() {
               window.scrollTo({ top: 0, behavior: "smooth" });
             }}
           />
+        ) : isAccountDeletionPageOpen ? (
+          <AccountDeletionPage
+            onBack={() => {
+              setIsAccountDeletionPageOpen(false);
+              syncRoutePath("/");
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            }}
+            onGoHome={() => {
+              setIsAccountDeletionPageOpen(false);
+              setActiveTab("home");
+              setViewAllSection(null);
+              setSelectedFoodCategory(null);
+              setSelectedDineoutRestaurant(null);
+              setIsSignupPageOpen(false);
+              syncRoutePath("/");
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            }}
+            onOpenPrivacyPolicy={() => {
+              setIsAccountDeletionPageOpen(false);
+              setIsTermsPageOpen(true);
+              setTermsInitialSection(13);
+              syncRoutePath("/terms");
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            }}
+          />
         ) : isTermsPageOpen ? (
           <TermsPage
             initialSectionId={termsInitialSection}
             onBack={() => {
               setIsTermsPageOpen(false);
+              syncRoutePath("/");
               window.scrollTo({ top: 0, behavior: "smooth" });
             }}
             onGoHome={() => {
@@ -488,6 +593,7 @@ export function App() {
               setSelectedFoodCategory(null);
               setSelectedDineoutRestaurant(null);
               setIsSignupPageOpen(false);
+              syncRoutePath("/");
               window.scrollTo({ top: 0, behavior: "smooth" });
             }}
           />
@@ -856,6 +962,9 @@ export function App() {
       {!isNotFoundPageOpen && (
         <Footer
           onGoHome={() => {
+            setIsAccountDeletionPageOpen(false);
+            setIsTermsPageOpen(false);
+            syncRoutePath("/");
             setActiveTab("home");
             setViewAllSection(null);
             setSelectedFoodCategory(null);
@@ -864,6 +973,9 @@ export function App() {
             window.scrollTo({ top: 0, behavior: "smooth" });
           }}
           onOpenRestaurants={() => {
+            setIsAccountDeletionPageOpen(false);
+            setIsTermsPageOpen(false);
+            syncRoutePath("/");
             setSelectedFoodCategory(null);
             setSelectedDineoutRestaurant(null);
             setIsSignupPageOpen(false);
@@ -875,9 +987,15 @@ export function App() {
             setIsAllCategoriesOpen(true);
           }}
           onOpenOffers={() => {
+            setIsAccountDeletionPageOpen(false);
+            setIsTermsPageOpen(false);
+            syncRoutePath("/");
             handleSelectService("offers");
           }}
           onOpenDineout={() => {
+            setIsAccountDeletionPageOpen(false);
+            setIsTermsPageOpen(false);
+            syncRoutePath("/");
             setSelectedFoodCategory(null);
             setSelectedDineoutRestaurant(null);
             setIsSignupPageOpen(false);
@@ -887,18 +1005,31 @@ export function App() {
           }}
           onOpen404={() => {
             setIsNotFoundPageOpen(true);
-            window.history.pushState(null, "", "#404");
+            syncRoutePath("/404");
             window.scrollTo({ top: 0, behavior: "smooth" });
           }}
           onOpenTerms={(secId) => {
             setIsTermsPageOpen(true);
+            setIsAccountDeletionPageOpen(false);
             setTermsInitialSection(secId || 1);
             setSelectedFoodCategory(null);
             setSelectedDineoutRestaurant(null);
             setIsSignupPageOpen(false);
             setViewAllSection(null);
+            syncRoutePath("/terms");
             window.scrollTo({ top: 0, behavior: "smooth" });
           }}
+          onOpenAccountDeletion={() => {
+            setIsAccountDeletionPageOpen(true);
+            setIsTermsPageOpen(false);
+            setSelectedFoodCategory(null);
+            setSelectedDineoutRestaurant(null);
+            setIsSignupPageOpen(false);
+            setViewAllSection(null);
+            syncRoutePath("/account-deletion");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }}
+          onOpenAIChat={() => setAiChatOpenRequest((request) => request + 1)}
         />
       )}
 

@@ -17,6 +17,8 @@ export const Footer = ({
   onOpenDineout,
   onOpenAboutUs,
   onOpenTerms,
+  onOpenAccountDeletion,
+  onOpenAIChat,
 }) => {
   const [isAboutModalOpen, setIsAboutModalOpen] = useState(false);
   const [isFoundationModalOpen, setIsFoundationModalOpen] = useState(false);
@@ -24,6 +26,12 @@ export const Footer = ({
   const handleOpenTermsPage = (secId = 1) => {
     if (onOpenTerms) {
       onOpenTerms(secId);
+    }
+  };
+
+  const handleOpenAccountDeletionPage = () => {
+    if (onOpenAccountDeletion) {
+      onOpenAccountDeletion();
     }
   };
   return (
@@ -220,7 +228,9 @@ export const Footer = ({
             <div className="flex items-center gap-3 pt-1">
               {/* Facebook */}
               <a
-                href="#"
+                href="https://www.facebook.com/share/1A4nRvmQvv/?mibextid=wwXIfr"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="w-8 h-8 rounded-full bg-[#1877F2] text-white flex items-center justify-center shadow-sm hover:scale-110 hover:shadow-md transition-transform"
                 aria-label="Facebook"
               >
@@ -231,7 +241,9 @@ export const Footer = ({
 
               {/* Instagram */}
               <a
-                href="#"
+                href="https://www.instagram.com/oxro.in?lqvp=dW42dnZkYjlraDJ5&utm_source=qr"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="w-8 h-8 rounded-full bg-gradient-to-tr from-[#F58529] via-[#DD2A7B] to-[#8134AF] text-white flex items-center justify-center shadow-sm hover:scale-110 hover:shadow-md transition-transform"
                 aria-label="Instagram"
               >
@@ -253,7 +265,9 @@ export const Footer = ({
 
               {/* YouTube */}
               <a
-                href="#"
+                href="https://www.youtube.com/channel/UC2Kj3PpTc8K5Fh3HW1tUBkw"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="w-8 h-8 rounded-full bg-[#FF0000] text-white flex items-center justify-center shadow-sm hover:scale-110 hover:shadow-md transition-transform"
                 aria-label="YouTube"
               >
@@ -366,7 +380,15 @@ export const Footer = ({
               <span>Help & Support</span>
             </h4>
             <ul className="space-y-2 text-xs sm:text-sm text-black font-normal">
-              <li><a href="#" className="hover:text-[#0062E0] transition-colors">Help Center</a></li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => onOpenAIChat?.()}
+                  className="hover:text-[#0062E0] transition-colors cursor-pointer text-left"
+                >
+                  Help Center
+                </button>
+              </li>
               <li>
                 <button
                   type="button"
@@ -385,6 +407,15 @@ export const Footer = ({
                   Privacy Policy
                 </button>
               </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={handleOpenAccountDeletionPage}
+                  className="hover:text-[#0062E0] transition-colors cursor-pointer text-left"
+                >
+                  Account Deletion
+                </button>
+              </li>
             </ul>
           </div>
 
@@ -397,8 +428,6 @@ export const Footer = ({
             <ul className="space-y-2 text-xs sm:text-sm text-black font-normal">
               <li><a href="#" className="hover:text-[#0062E0] transition-colors">Partner with Us</a></li>
               <li><a href="#" className="hover:text-[#0062E0] transition-colors">Restaurant Login</a></li>
-              <li><a href="#" className="hover:text-[#0062E0] transition-colors">Business Solutions</a></li>
-              <li><a href="#" className="hover:text-[#0062E0] transition-colors">Restaurant Support</a></li>
             </ul>
           </div>
 
