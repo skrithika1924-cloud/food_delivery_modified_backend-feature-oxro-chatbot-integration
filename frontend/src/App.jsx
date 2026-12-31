@@ -33,6 +33,7 @@ const KNOWN_ROUTE_PATHS = new Set([
   "/",
   "/home",
   "/dineout",
+  "/account",
   "/about",
   "/privacy-policy",
   "/privacy",
@@ -40,7 +41,7 @@ const KNOWN_ROUTE_PATHS = new Set([
   "/terms",
 ]);
 
-function usePageMeta({ title, description, path = "/home" }) {
+function usePageMeta({ title, description, path = "/home", noindex = false }) {
   useEffect(() => {
     const normalizedPath = path.startsWith("/") ? path : `/${path}`;
     const canonicalUrl = `https://oxro.in${normalizedPath === "/" ? "/home" : normalizedPath}`;
@@ -55,7 +56,20 @@ function usePageMeta({ title, description, path = "/home" }) {
     if (ogUrl) ogUrl.setAttribute("content", canonicalUrl);
     const canonicalEl = document.querySelector('link[rel="canonical"]');
     if (canonicalEl) canonicalEl.setAttribute("href", canonicalUrl);
-  }, [title, description, path]);
+
+    let robotsEl = document.querySelector('meta[name="robots"]');
+    if (noindex) {
+      if (!robotsEl) {
+        robotsEl = document.createElement("meta");
+        robotsEl.setAttribute("name", "robots");
+        robotsEl.setAttribute("data-oxro-managed", "true");
+        document.head.appendChild(robotsEl);
+      }
+      robotsEl.setAttribute("content", "noindex, nofollow");
+    } else if (robotsEl && robotsEl.getAttribute("data-oxro-managed") === "true") {
+      robotsEl.remove();
+    }
+  }, [title, description, path, noindex]);
 }
 
 export function App() {
@@ -137,7 +151,15 @@ export function App() {
           "The requested page could not be found on oxro. Explore local restaurants and order food online.",
         path: "/404",
       }
-    : location.pathname === "/account-deletion"
+    : location.pathname === "/account"
+      ? {
+          title: "My Account — Sign In & Manage Your OXRO Account | oxro",
+          description:
+            "Sign in to your OXRO account to view orders, manage saved addresses, check your wallet and update your profile.",
+          path: "/account",
+          noindex: true,
+        }
+      : location.pathname === "/account-deletion"
       ? {
           title: "Account Deletion Policy — oxro",
           description:
@@ -348,6 +370,38 @@ export function App() {
     showToast(`Added "${item.name}" to cart`);
   };
 
+  const handleReorder = (order) => {
+    const items = Array.isArray(order?.items)
+      ? order.items.filter(Boolean)
+      : [];
+    if (items.length === 0) {
+      showToast("No items available to reorder from this order.");
+      return;
+    }
+    setCartItems((prev) => {
+      const next = [...prev];
+      items.forEach((item) => {
+        const quantity = Math.max(1, Number(item.quantity) || 1);
+        const existingIndex = next.findIndex((ci) =>
+          item.id ? ci.id === item.id : ci.name === item.name,
+        );
+        if (existingIndex >= 0) {
+          next[existingIndex] = {
+            ...next[existingIndex],
+            quantity: (Number(next[existingIndex].quantity) || 0) + quantity,
+          };
+        } else {
+          next.push({ ...item, quantity });
+        }
+      });
+      return next;
+    });
+    setIsCartOpen(true);
+    showToast(
+      `Added ${items.length} item${items.length > 1 ? "s" : ""} from order #${order.orderId || order.id || ""} to cart`,
+    );
+  };
+
   const handleUpdateQuantity = (itemId, change) => {
     setCartItems((prev) =>
       prev
@@ -458,13 +512,15 @@ export function App() {
   );
 
   const navActiveTab =
-    location.pathname === "/about"
-      ? "about"
-      : location.pathname === "/dineout"
-        ? "dineout"
-        : location.pathname === "/home" && activeTab === "about"
-          ? "home"
-          : activeTab;
+    location.pathname === "/account"
+      ? "account"
+      : location.pathname === "/about"
+        ? "about"
+        : location.pathname === "/dineout"
+          ? "dineout"
+          : location.pathname === "/home" && activeTab === "about"
+            ? "home"
+            : activeTab;
 
   return (
     <div className="min-h-screen bg-white text-[#1E1E24] flex flex-col font-sans selection:bg-brand-orange selection:text-white relative w-full max-w-full overflow-x-hidden">
@@ -574,6 +630,15 @@ export function App() {
             selectedDineoutRestaurant,
             setSelectedDineoutRestaurant,
             showToast,
+          }}
+          accountProps={{
+            user,
+            onUserChange: setUser,
+            showToast,
+            onOpenWallet: () => setIsWalletModalOpen(true),
+            onOpenLocationModal: () => setIsLocationModalOpen(true),
+            onOpenAIChat: () => setAiChatOpenRequest((request) => request + 1),
+            onReorder: handleReorder,
           }}
           onResetHomeState={() => {
             resetHomeSubViews();

@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import {
   MapPin,
   ChevronDown,
@@ -221,20 +222,21 @@ export const Navbar = ({
               {/* Desktop Sign In / Profile */}
               <div className="hidden md:flex items-center">
                 {user ? (
-                  <button
-                    onClick={() => onOpenAuthModal('login')}
+                  <Link
+                    to="/account"
                     className="flex items-center gap-2 cursor-pointer bg-white text-brand-orange px-4 py-2 rounded-full font-bold text-sm shadow-md hover:bg-gray-100 transition active:scale-95"
+                    aria-label="Open my account"
                   >
                     <User className="w-4 h-4" />
-                    <span className="max-w-[100px] truncate">{user.name.split(' ')[0]}</span>
-                  </button>
+                    <span className="max-w-[100px] truncate">{(user.name || 'Account').split(' ')[0]}</span>
+                  </Link>
                 ) : (
-                  <button
-                    onClick={() => onOpenAuthModal('login')}
+                  <Link
+                    to="/account"
                     className="px-4 lg:px-5 py-2 rounded-full font-bold text-sm text-white bg-transparent border-2 border-white/80 hover:bg-white hover:text-brand-orange transition-all duration-200 shadow-sm active:scale-95 cursor-pointer"
                   >
                     Sign In
-                  </button>
+                  </Link>
                 )}
               </div>
 
@@ -305,13 +307,14 @@ export const Navbar = ({
               
               {/* User / Authentication Card */}
               {user ? (
-                <div
-                  onClick={handleAuthClick}
+                <Link
+                  to="/account"
+                  onClick={() => setIsMobileMenuOpen(false)}
                   className="p-3.5 rounded-2xl bg-white/10 border border-white/15 flex items-center justify-between cursor-pointer hover:bg-white/15 transition active:scale-98"
                 >
                   <div className="flex items-center gap-3">
                     <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-brand-orange to-amber-500 text-white font-black text-sm flex items-center justify-center shadow-md">
-                      {user.name.charAt(0)}
+                      {(user.name || 'U').charAt(0)}
                     </div>
                     <div>
                       <h4 className="font-bold text-sm text-white truncate max-w-[140px]">{user.name}</h4>
@@ -319,7 +322,7 @@ export const Navbar = ({
                     </div>
                   </div>
                   <ChevronRight className="w-4 h-4 text-white/60" />
-                </div>
+                </Link>
               ) : (
                 <div className="p-3.5 rounded-2xl bg-gradient-to-r from-[#1E3A8A] to-[#0A2540] shadow-lg text-white">
                   <div className="flex items-center gap-2.5 mb-2">
@@ -329,12 +332,13 @@ export const Navbar = ({
                   <p className="text-xs text-white/90 mb-3">
                     Sign in to track orders, save favorites & unlock 50% discounts!
                   </p>
-                  <button
-                    onClick={() => handleAuthClick('login')}
+                  <Link
+                    to="/account"
+                    onClick={() => setIsMobileMenuOpen(false)}
                     className="w-full py-2.5 rounded-xl bg-white text-brand-orange font-black text-xs shadow hover:bg-gray-100 transition active:scale-95 text-center block cursor-pointer"
                   >
                     Sign In
-                  </button>
+                  </Link>
                 </div>
               )}
 

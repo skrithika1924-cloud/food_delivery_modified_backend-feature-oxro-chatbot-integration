@@ -2,6 +2,7 @@ import React from "react";
 import { Routes, Route, Navigate, useNavigate } from "react-router-dom";
 import Home from "../pages/Home";
 import Dineout from "../pages/Dineout";
+import Account from "../pages/Account";
 import About from "../pages/About";
 import PrivacyPolicy from "../pages/PrivacyPolicy";
 import AccountDeletion from "../pages/AccountDeletion";
@@ -11,6 +12,7 @@ import NotFoundPage from "../components/NotFoundPage";
 export function AppRoutes({
   homeProps,
   dineoutProps,
+  accountProps,
   onResetHomeState,
   onOpenOffers,
   onSearchFoodFrom404,
@@ -46,6 +48,7 @@ export function AppRoutes({
       <Route path="/" element={<Navigate to="/home" replace />} />
       <Route path="/home" element={<Home {...homeProps} />} />
       <Route path="/dineout" element={<Dineout {...dineoutProps} />} />
+      <Route path="/account" element={<Account {...accountProps} />} />
       <Route
         path="/about"
         element={
